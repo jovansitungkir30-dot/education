@@ -1,9 +1,10 @@
 /** Photos and recordings, with their provenance. Edit the JSON files to add or correct an item. */
 import areaPhotos from './landmark-photos.json';
 import heritagePhotos from './heritage-photos.json';
+import atlasPhotos from './atlas-photos.json';
 import audio from './audio.json';
 import { CONTENT_LINKS } from './atlas';
-import { photo } from './photos';
+import { photo, type PhotoId } from './photos';
 import { regionById } from './regions';
 
 /** What a photograph actually shows in relation to the area it appears under. */
@@ -32,9 +33,10 @@ export interface MediaItem {
   title?: string;
 }
 
-export const HERITAGE_PHOTOS = heritagePhotos as unknown as Record<string, MediaItem>;
-
 export const AREA_PHOTOS = areaPhotos as unknown as Record<string, MediaItem[]>;
+
+/** Photos added with the regional enrichment. Keys with a slash belong to one area; others to a food or tradition. */
+export const ATLAS_PHOTOS = atlasPhotos as unknown as Record<string, MediaItem>;
 
 /** An area's own photographs, then those of linked community pages, labelled as such. */
 export function photosFor(id: string): MediaItem[] {
@@ -69,3 +71,19 @@ export const AREA_LANGUAGES: Record<string, Language[]> = {
   samosir: ['bbc'], toba: ['bbc'], 'tapanuli-utara': ['bbc'], karo: ['btx'], 'mandailing-natal': ['btm'],
   nias: ['nia'], 'nias-selatan': ['nia'], 'nias-utara': ['nia'], 'nias-barat': ['nia'], 'kota-gunungsitoli': ['nia'],
 };
+
+export const HERITAGE_PHOTOS: Record<string, MediaItem> = {
+  ...Object.fromEntries(Object.entries(ATLAS_PHOTOS).filter(([k]) => !k.includes('/'))),
+  ...(heritagePhotos as unknown as Record<string, MediaItem>),
+  rambutan: AREA_PHOTOS['kota-binjai'][4],
+};
+
+/** Resolves the photo reference of a place or a daily-life topic (see data/regional/types.ts). */
+export function photoRef(areaId: string, ref?: string): MediaItem | undefined {
+  if (!ref) return undefined;
+  const [kind, value] = ref.split(':');
+  if (kind === 'own') return AREA_PHOTOS[areaId]?.[Number(value)];
+  if (kind === 'heritage') return HERITAGE_PHOTOS[value];
+  if (kind === 'pic') return { ...photo(value as PhotoId), relation: 'komunitas', verification: 'keterangan' };
+  return ATLAS_PHOTOS[ref];
+}
