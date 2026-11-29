@@ -9,6 +9,9 @@ import { AREAS } from '../data/area-content';
 import { CUSTOMS, FOODS } from '../data/heritage';
 import CulturalGallery from '../components/region/CulturalGallery';
 import CulturalQuiz from '../components/region/CulturalQuiz';
+import LifeStories from '../components/region/LifeStories';
+import PlacesExplorer from '../components/region/PlacesExplorer';
+import RegionHero from '../components/region/RegionHero';
 import ExplorationProgress from '../components/region/ExplorationProgress';
 import PronunciationDeck from '../components/region/PronunciationDeck';
 import RegionalLandmark3D from '../components/region/RegionalLandmark3D';
@@ -17,7 +20,7 @@ import { ADMIN, CONTENT_LINKS, districtById, fullName, type District } from '../
 import { ARTIFACTS } from '../data/artifacts';
 import { GLOSSARY } from '../data/glossary';
 import { LANDMARKS, type Section as LandmarkSection } from '../data/landmarks';
-import { AREA_LANGUAGES, HERITAGE_PHOTOS, RECORDINGS, photosFor } from '../data/media';
+import { AREA_LANGUAGES, AREA_PHOTOS, HERITAGE_PHOTOS, RECORDINGS, photoRef, photosFor, type MediaItem } from '../data/media';
 import { THEMES, zoneOf } from '../data/pathways';
 import { regionById, type Region, type TopicKey } from '../data/regions';
 import { SCENES } from '../data/scenes';
@@ -56,7 +59,7 @@ function Entries({ groups }: { groups: Group[] }) {
           )}
           {g.facts.map((f) => (
             <div key={f.text} className="grid gap-2 border-t border-ink/12 py-5 first:border-t-0 first:pt-0 md:grid-cols-[11.5rem_minmax(0,1fr)] md:gap-6">
-              <div className="md:pt-1"><KindTag kind={f.kind} /></div>
+              <div className="md:pt-1">{f.kind !== 'history' && f.kind !== 'contemporary' && <KindTag kind={f.kind} />}</div>
               <div className="max-w-[62ch]">
                 <p className="m-0 text-[1.05rem] leading-[1.75]">{f.text}</p>
                 <SourceLinks ids={f.sources} />
@@ -158,7 +161,10 @@ function RegionalExplorer({ district }: { district: District }) {
   const recorded = split((f) => !told(f));
 
   const area = AREAS[id];
-  const photos = photosFor(id);
+  // Every picture used by this page, once each: the area's own, then those of its places and daily-life stories.
+  const photos: MediaItem[] = [...new Map(
+    [...photosFor(id), ...[...area.places, ...area.life].flatMap((x) => photoRef(id, x.photo) ?? [])].map((p) => [p.file, p] as const),
+  ).values()];
   const terms = GLOSSARY[id] ?? [];
   const languages = AREA_LANGUAGES[id] ?? [];
   const heritagePhotos = [...area.foods.map((f) => f[0] as string), ...area.traditions.map((t) => t[0] as string)].flatMap((k) => (HERITAGE_PHOTOS[k] ? [HERITAGE_PHOTOS[k]] : []));
@@ -168,6 +174,7 @@ function RegionalExplorer({ district }: { district: District }) {
   const references = useMemo(() => [
     ...new Set<SourceId>([
       ...area.people.sources,
+      ...area.places.flatMap((x) => x.sources),
       ...area.timeline.flatMap((x) => x.sources),
       ...scene.spots.flatMap((s) => s.info.sources),
       ...[history, architecture].flatMap((groups) => groups.flatMap((g) => g.facts.flatMap((f) => f.sources))),
@@ -175,7 +182,7 @@ function RegionalExplorer({ district }: { district: District }) {
       ...[traditions, arts].flatMap((groups) => groups.flatMap((g) => g.facts.flatMap((f) => f.sources))),
       ...area.foods.flatMap(([k]) => FOODS[k].sources),
       ...[culinary, stories].flatMap((groups) => groups.flatMap((g) => g.facts.flatMap((f) => f.sources))),
-      ...area.places.flatMap((x) => x.sources),
+      ...area.life.flatMap((x) => x.sources),
       ...terms.flatMap((t) => t.sources),
     ]),
   ], [id]);
@@ -183,19 +190,21 @@ function RegionalExplorer({ district }: { district: District }) {
   const citations = useMemo(() => ({ number: (s: SourceId) => references.indexOf(s) + 1, open: (focus?: SourceId) => setPanel({ focus }) }), [references]);
 
   const topics: [string, string, boolean][] = [
-    ['sejarah', 'Sejarah', area.timeline.length > 0],
-    ['arsitektur', 'Arsitektur', architecture.length > 0],
-    ['tradisi', 'Tradisi', area.traditions.length > 0 || traditions.length > 0],
-    ['seni', 'Seni dan bahasa', arts.length > 0 || languages.length > 0],
+    ['tempat', 'Tempat dan landmark', area.places.length > 0],
+    ['sejarah', 'Sejarah daerah', area.timeline.length > 0],
+    ['tradisi', 'Warisan budaya', area.traditions.length > 0 || traditions.length > 0],
     ['kuliner', 'Kuliner', area.foods.length > 0 || culinary.length > 0],
-    ['tempat', 'Tempat', area.places.length > 0],
-    ['cerita', 'Cerita', stories.length > 0],
+    ['kehidupan', 'Tradisi dan kehidupan', area.life.length > 0],
+    ['arsitektur', 'Arsitektur', architecture.length > 0],
+    ['seni', 'Seni dan bahasa', arts.length > 0 || languages.length > 0],
+    ['cerita', 'Cerita dari daerah', stories.length > 0],
   ];
-  const missing = topics.filter((t) => !t[2]).map((t) => t[1].toLowerCase());
+  // Only the sections every area is expected to have are reported as gaps.
+  const missing = topics.slice(0, 5).filter((t) => !t[2]).map((t) => t[1].toLowerCase());
   const present = (key: string) => topics.find((t) => t[0] === key)![2];
 
   const contents: [string, string][] = [
-    ['gambaran', 'Gambaran wilayah'],
+    ['gambaran', 'Mengenal daerah'],
     ['landmark', 'Jelajah 3D'],
     ...topics.filter((t) => t[2]).map(([key, label]) => [key, label] as [string, string]),
     ...(terms.length ? [['istilah', 'Istilah lokal'] as [string, string]] : []),
@@ -214,29 +223,23 @@ function RegionalExplorer({ district }: { district: District }) {
   return (
     <CitationContext.Provider value={citations}>
     <article className="paper text-ink">
-      <header className="relative overflow-hidden bg-forest-900 pt-24 text-ivory">
-        <div className={`${body} grid gap-8 pb-9 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-end`}>
-          <div>
-            <a className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-gold-300 underline-offset-4 hover:underline" href={href('/explore')}>← Kembali ke peta</a>
-            <p className="eyebrow mt-4 mb-0 opacity-75">
-              Koleksi {String(number).padStart(2, '0')} / {ADMIN.length} · {district.type === 'kota' ? 'Kota' : 'Kabupaten'} · {zone.name}
-            </p>
-            <h1 className="display mt-2 mb-3">{district.name}</h1>
-            <p className="m-0 max-w-2xl text-xl leading-relaxed opacity-90">{area.lead}</p>
-            <div className="mt-3 flex flex-wrap gap-x-6 text-gold-300">
-              <button type="button" className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-bold underline-offset-4 hover:underline" onClick={() => setPanel({})}>
-                <span aria-hidden="true">❐</span>Sumber &amp; Kredit ({references.length})
-              </button>
-              <AboutExperience />
-            </div>
-          </div>
-          <dl className="m-0 grid gap-3 text-sm">
-            <div className="border-t border-ivory/25 pt-2"><dt className="text-xs font-bold tracking-wider text-gold-300 uppercase">Landmark · {landmark.category}</dt><dd className="m-0 font-display text-xl">{landmark.name}</dd></div>
-            <div className="border-t border-ivory/25 pt-3"><ExplorationProgress compact /></div>
-          </dl>
+      <RegionHero
+        district={district}
+        eyebrow={`Koleksi ${String(number).padStart(2, '0')} / ${ADMIN.length} · ${district.type === 'kota' ? 'Kota' : 'Kabupaten'} · ${zone.name}`}
+        lead={area.lead}
+        identity={area.identity}
+        terrain={area.terrain}
+        landmark={{ name: landmark.name, category: landmark.category, photo: AREA_PHOTOS[id]?.find((p) => p.relation === 'objek') }}
+        onLandmark={() => jump('landmark')}
+      >
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 text-gold-300">
+          <button type="button" className="inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-bold underline-offset-4 hover:underline" onClick={() => setPanel({})}>
+            <span aria-hidden="true">❐</span>Sumber &amp; Kredit ({references.length})
+          </button>
+          <AboutExperience />
         </div>
-        <div className="weave" aria-hidden="true" />
-      </header>
+        <div className="mt-2 max-w-xs"><ExplorationProgress compact /></div>
+      </RegionHero>
 
       <nav className="sticky top-18 z-30 border-b border-ink/15 bg-ivory/97 lg:hidden" aria-label="Daftar isi halaman">
         <Contents items={contents} current={current} />
@@ -248,10 +251,10 @@ function RegionalExplorer({ district }: { district: District }) {
         </nav>
 
         <div className="min-w-0">
-          <Part id="gambaran" title="Gambaran wilayah">
+          <Part id="gambaran" title="Mengenal daerah">
             <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_18rem]">
               <dl className="m-0 max-w-[62ch] space-y-5">
-                <div><dt className="font-extrabold">Geografi</dt><dd className="m-0 leading-relaxed">{landmark.place}</dd></div>
+                <div><dt className="font-extrabold">Geografi</dt><dd className="m-0 leading-relaxed">{landmark.place} <span className="opacity-80">Ciri bentang alam: {area.terrain.join(' · ')}.</span></dd></div>
                 <div><dt className="font-extrabold">Masyarakat dan bahasa</dt><dd className="m-0 leading-relaxed">{area.people.text}<SourceLinks ids={area.people.sources} /></dd></div>
                 <div>
                   <dt className="font-extrabold">Mengapa {landmark.name}</dt>
@@ -262,7 +265,7 @@ function RegionalExplorer({ district }: { district: District }) {
                 <Narrate text={narration} />
                 <nav aria-label="Yang bisa dijelajahi" className="border-t-2 border-ink/80 pt-2">
                   <ul className="m-0 p-0">
-                    {([['sejarah', `${area.timeline.length} titik waktu`], ['tradisi', `${area.traditions.length} tradisi untuk ditelusuri`], ['kuliner', `${area.foods.length} sajian`], ['galeri', `${photos.length} foto`]] as const)
+                    {([['tempat', `${area.places.length} tempat`], ['sejarah', `${area.timeline.length} titik waktu`], ['tradisi', `${area.traditions.length} warisan budaya`], ['kuliner', `${area.foods.length} sajian dan hasil bumi`], ['kehidupan', `${area.life.length} cerita kehidupan`], ['galeri', `${photos.length} foto`]] as const)
                       .filter(([key, label]) => !label.startsWith('0 ') && contents.some((c) => c[0] === key))
                       .map(([key, label]) => <li key={key} className="list-none"><button type="button" className="flex min-h-11 w-full cursor-pointer items-center justify-between text-left text-sm font-bold hover:text-terracotta-700" onClick={() => jump(key)}>{label}<span aria-hidden="true">↓</span></button></li>)}
                   </ul>
@@ -286,8 +289,13 @@ function RegionalExplorer({ district }: { district: District }) {
             )}
           </section>
 
+          {present('tempat') && (
+            <Part id="tempat" title="Tempat dan landmark" lead="Pilih sebuah tempat untuk melihat foto, lokasi, dan ceritanya.">
+              <PlacesExplorer areaId={id} places={area.places} />
+            </Part>
+          )}
           {present('sejarah') && (
-            <Part id="sejarah" title="Sejarah" lead="Telusuri dari waktu ke waktu. Label membedakan catatan sejarah, penafsiran, dan penuturan.">
+            <Part id="sejarah" title="Sejarah dan perjalanan daerah" lead="Telusuri dari waktu ke waktu. Penuturan dan penafsiran diberi tanda.">
               <HistoryTimeline moments={area.timeline} />
               {history.length > 0 && (
                 <details className="mt-6">
@@ -297,13 +305,24 @@ function RegionalExplorer({ district }: { district: District }) {
               )}
             </Part>
           )}
-          {present('arsitektur') && <Part id="arsitektur" title="Arsitektur dan peninggalan"><Entries groups={architecture} /></Part>}
           {present('tradisi') && (
-            <Part id="tradisi" title="Tradisi dan kehidupan">
+            <Part id="tradisi" title="Warisan budaya" lead="Setiap kartu menyebut seberapa dekat kaitannya dengan daerah ini.">
               {area.traditions.length > 0 && <CustomExplorer links={area.traditions} />}
               {traditions.length > 0 && <div className={area.traditions.length ? 'mt-9' : ''}><Entries groups={traditions} /></div>}
             </Part>
           )}
+          {present('kuliner') && (
+            <Part id="kuliner" title="Kuliner dan hasil bumi" lead="Dari dapur dan kebun. Label menunjukkan apakah sumber menyebut daerah ini atau komunitas yang lebih luas.">
+              {area.foods.length > 0 && <FoodExplorer links={area.foods} />}
+              {culinary.length > 0 && <div className={area.foods.length ? 'mt-9' : ''}><Entries groups={culinary} /></div>}
+            </Part>
+          )}
+          {present('kehidupan') && (
+            <Part id="kehidupan" title="Tradisi dan kehidupan" lead="Bagaimana alam, pekerjaan, dan adat bertemu dalam keseharian warga.">
+              <LifeStories areaId={id} topics={area.life} />
+            </Part>
+          )}
+          {present('arsitektur') && <Part id="arsitektur" title="Arsitektur dan peninggalan"><Entries groups={architecture} /></Part>}
           {present('seni') && (
             <Part id="seni" title="Seni, kerajinan, dan bahasa">
               <Entries groups={arts} />
@@ -311,28 +330,10 @@ function RegionalExplorer({ district }: { district: District }) {
               <div className="space-y-4">{languages.map((l) => <PronunciationDeck key={l} language={l} />)}</div>
             </Part>
           )}
-          {present('kuliner') && (
-            <Part id="kuliner" title="Kuliner dan hasil bumi">
-              {area.foods.length > 0 && <FoodExplorer links={area.foods} />}
-              {culinary.length > 0 && <div className={area.foods.length ? 'mt-9' : ''}><Entries groups={culinary} /></div>}
-            </Part>
-          )}
-          {present('tempat') && (
-            <Part id="tempat" title="Tempat yang layak dikenal">
-              <ul className="m-0 grid gap-x-10 p-0 md:grid-cols-2">
-                {area.places.map((x, i) => (
-                  <li key={x.name} className="grid list-none grid-cols-[3rem_minmax(0,1fr)] gap-3 border-t border-ink/15 py-4">
-                    <span aria-hidden="true" className="font-display text-3xl text-terracotta-700">{i + 1}</span>
-                    <span><span className="block font-display text-2xl leading-tight">{x.name}</span><span className="block leading-relaxed">{x.text}<SourceLinks ids={x.sources} /></span></span>
-                  </li>
-                ))}
-              </ul>
-            </Part>
-          )}
           {present('cerita') && (
-            <Part id="cerita" title="Cerita budaya" lead="Cerita tutur dipisahkan dari catatan sejarah dan keadaan masa kini.">
+            <Part id="cerita" title="Cerita dari daerah" lead="Cerita tutur ditempatkan terpisah dari uraian lainnya.">
               {spoken.length > 0 && <><h3 className="mt-0 mb-4 text-2xl">Cerita rakyat dan tradisi tutur</h3><Entries groups={spoken} /></>}
-              {recorded.length > 0 && <><h3 className="mt-8 mb-4 text-2xl first:mt-0">Catatan sejarah dan masa kini</h3><Entries groups={recorded} /></>}
+              {recorded.length > 0 && <><h3 className="mt-8 mb-4 text-2xl first:mt-0">Catatan lain</h3><Entries groups={recorded} /></>}
               {links.includes('lake-toba') && <a className="btn btn-terra mt-5" href={href('/gallery')}>Baca cerita Danau Toba di Galeri</a>}
             </Part>
           )}
@@ -395,7 +396,7 @@ function RegionalExplorer({ district }: { district: District }) {
         </div>
       </div>
     </article>
-    <SourcesPanel open={!!panel} focus={panel?.focus} onClose={() => setPanel(null)} references={references} photos={[...photos, ...heritagePhotos]} audio={audio} />
+    <SourcesPanel open={!!panel} focus={panel?.focus} onClose={() => setPanel(null)} references={references} photos={[...new Map([...photos, ...heritagePhotos].map((p) => [p.file, p] as const)).values()]} audio={audio} />
     </CitationContext.Provider>
   );
 }
