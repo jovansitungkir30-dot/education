@@ -1,24 +1,15 @@
 /** Shared photo viewer: uncropped picture with caption, credit, and provenance. Arrow keys move between items. */
 import { useEffect, useRef, useState } from 'react';
-import { RELATIONS, type MediaItem } from '../../data/media';
+import type { MediaItem } from '../../data/media';
+import SafeImage, { IllustrationBadge } from './SafeImage';
 
 export function Attribution({ item }: { item: MediaItem }) {
+  if (!item.page) return <span className="text-xs leading-snug opacity-75">Gambar buatan RuangNusantara</span>;
   return (
     <span className="text-xs leading-snug opacity-75">
       Foto: <a className="underline" href={item.page} target="_blank" rel="noreferrer">{item.author}</a>,{' '}
-      {item.licenseUrl ? <a className="underline" href={item.licenseUrl} target="_blank" rel="noreferrer">{item.license}</a> : item.license}, via Wikimedia Commons (ukuran diubah)
+      {item.licenseUrl ? <a className="underline" href={item.licenseUrl} target="_blank" rel="noreferrer">{item.license}</a> : item.license}, via {item.source ?? 'Wikimedia Commons'} (ukuran diubah)
     </span>
-  );
-}
-
-function Provenance({ item }: { item: MediaItem }) {
-  return (
-    <dl className="m-0 mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
-      <dt className="font-bold">Jenis</dt><dd className="m-0">{RELATIONS[item.relation].label}. {RELATIONS[item.relation].hint}</dd>
-      {item.place && <><dt className="font-bold">Tempat</dt><dd className="m-0">{item.place}</dd></>}
-      <dt className="font-bold">Pengecekan</dt>
-      <dd className="m-0">{item.verification === 'koordinat' ? 'Koordinat pada berkas berada di dalam wilayah ini.' : 'Berdasarkan keterangan pengunggah; tidak kami cek di lapangan.'}</dd>
-    </dl>
   );
 }
 
@@ -46,12 +37,11 @@ export default function Lightbox({ items, at, onChange }: { items: MediaItem[]; 
         <div className="p-4">
           <div className="max-h-[62dvh] overflow-auto">
             <button type="button" className={`mx-auto block ${zoomed ? 'w-[180%] max-w-none cursor-zoom-out' : 'cursor-zoom-in'}`} onClick={() => setZoomed(!zoomed)} aria-label={zoomed ? 'Perkecil foto' : 'Perbesar rincian foto'}>
-              <img src={`./${current.file}`} alt={current.alt} className={`mx-auto block ${zoomed ? 'w-full' : 'max-h-[60dvh] max-w-full'}`} />
+              <SafeImage key={current.file} src={`./${current.file}`} alt={current.alt} loading="eager" className={`mx-auto block ${zoomed ? 'w-full' : 'max-h-[60dvh] max-w-full'}`} />
             </button>
           </div>
           <p className="mt-3 mb-1" aria-live="polite">{current.alt}</p>
           <Attribution item={current} />
-          <Provenance item={current} />
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {items.length > 1 && (
               <>
@@ -73,11 +63,11 @@ export function Figure({ item, className = '', imgClass = 'aspect-[4/3]' }: { it
   const [at, setAt] = useState<number | null>(null);
   return (
     <figure className={`m-0 ${className}`}>
-      <button type="button" className="block w-full cursor-zoom-in overflow-hidden rounded-md bg-ink/10" onClick={() => setAt(0)} aria-label={`Perbesar foto: ${item.alt}`}>
-        <img src={`./${item.file}`} alt={item.alt} loading="lazy" decoding="async" className={`block w-full object-cover transition-transform duration-500 hover:scale-[1.03] ${imgClass}`} />
+      <button type="button" className="relative block w-full cursor-zoom-in overflow-hidden rounded-md bg-ink/10" onClick={() => setAt(0)} aria-label={`Perbesar foto: ${item.alt}`}>
+        <SafeImage src={`./${item.file}`} alt={item.alt} className={`block w-full object-cover transition-transform duration-500 hover:scale-[1.03] ${imgClass}`} />
+        {item.relation === 'ilustrasi' && <IllustrationBadge />}
       </button>
       <figcaption className="mt-2 border-l-2 border-gold-500 pl-3">
-        <span className="block text-[11px] font-extrabold tracking-wider text-terracotta-700 uppercase">{RELATIONS[item.relation].label}</span>
         <span className="block text-sm leading-snug">{item.alt}</span>
         <Attribution item={item} />
       </figcaption>

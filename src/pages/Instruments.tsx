@@ -133,7 +133,10 @@ export default function Instruments({ params }: { params: URLSearchParams }) {
                 <figcaption className="mt-1.5 text-xs"><strong>{RELATIONS[photo.relation].label}:</strong> {photo.alt}</figcaption>
               </figure>
             ) : (
-              <p className="m-0 rounded-lg border border-dashed border-ink/35 p-4 text-sm">Belum ada foto {instrument.name} berlisensi terbuka yang kami pastikan.</p>
+              <figure className="relative m-0">
+                <img src="./illustrations/musik.svg" alt={`Ilustrasi alat musik, bukan gambar ${instrument.name}`} className="block w-full rounded-lg" />
+                <figcaption className="mt-1.5 text-xs"><strong>Ilustrasi</strong> alat musik</figcaption>
+              </figure>
             )}
           </div>
         </div>

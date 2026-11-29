@@ -27,7 +27,9 @@ interface Props {
   focus?: SourceId;
 }
 
-export default function SourcesPanel({ open, onClose, references, photos, audio = [], focus }: Props) {
+export default function SourcesPanel({ open, onClose, references, photos: all, audio = [], focus }: Props) {
+  // Drawn illustrations carry no external credit.
+  const photos = all.filter((p) => p.page);
   const [tab, setTab] = useState<Tab>('ref');
 
   useEffect(() => {
@@ -49,7 +51,7 @@ export default function SourcesPanel({ open, onClose, references, photos, audio 
 
       {tab === 'ref' && (
         <div className="mt-4">
-          <p className="mt-0 text-sm">Status menunjukkan sejauh mana sumber sudah kami periksa. Belum ada yang ditinjau ahli.</p>
+          <p className="mt-0 text-sm">Status pemeriksaan tertera di tiap sumber. Belum ditinjau ahli.</p>
           {GROUPS.map(([label, types]) => {
             const list = references.filter((r) => types.includes(SOURCES[r].type));
             if (!list.length) return null;
@@ -82,7 +84,7 @@ export default function SourcesPanel({ open, onClose, references, photos, audio 
                 <span className="block text-xs">{RELATIONS[p.relation].label}{p.place ? ` · ${p.place}` : ''}</span>
                 <span className="block text-xs opacity-80">
                   <a className="underline" href={p.page} target="_blank" rel="noreferrer">{p.author} (berkas asli)</a>,{' '}
-                  {p.licenseUrl ? <a className="underline" href={p.licenseUrl} target="_blank" rel="noreferrer">{p.license}</a> : p.license}, via Wikimedia Commons, ukuran diubah
+                  {p.licenseUrl ? <a className="underline" href={p.licenseUrl} target="_blank" rel="noreferrer">{p.license}</a> : p.license}, via {p.source ?? 'Wikimedia Commons'}, ukuran diubah
                 </span>
               </span>
             </li>
@@ -93,7 +95,7 @@ export default function SourcesPanel({ open, onClose, references, photos, audio 
 
       {tab === 'audio' && (
         <div className="mt-4">
-          <p className="mt-0 text-sm">Rekaman asli di bawah ini adalah pelafalan kata oleh penutur, bukan musik. Bunyi pada simulasi alat musik dan narasi disintesis komputer, bukan rekaman.</p>
+          <p className="mt-0 text-sm">Rekaman berisi pelafalan kata oleh penutur. Bunyi alat musik dan narasi dibuat komputer.</p>
           <ul className="m-0 p-0">
             {audio.map((a) => (
               <li key={a.file} className="list-none border-t border-ink/15 py-2.5 text-sm">

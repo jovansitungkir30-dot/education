@@ -20,7 +20,7 @@ import { ADMIN, CONTENT_LINKS, districtById, fullName, type District } from '../
 import { ARTIFACTS } from '../data/artifacts';
 import { GLOSSARY } from '../data/glossary';
 import { LANDMARKS, type Section as LandmarkSection } from '../data/landmarks';
-import { AREA_LANGUAGES, AREA_PHOTOS, HERITAGE_PHOTOS, RECORDINGS, photoRef, photosFor, type MediaItem } from '../data/media';
+import { AREA_LANGUAGES, AREA_PHOTOS, HERITAGE_PHOTOS, RECORDINGS, galleryFor } from '../data/media';
 import { THEMES, zoneOf } from '../data/pathways';
 import { regionById, type Region, type TopicKey } from '../data/regions';
 import { SCENES } from '../data/scenes';
@@ -46,24 +46,17 @@ function collect(id: string, communities: Region[], own: LandmarkSection[], topi
   ].filter((g) => g.facts.length);
 }
 
-/** Catalogue entries: the knowledge label sits in the margin, the text keeps a comfortable measure. */
+/** Catalogue entries at a comfortable measure. Folklore and interpretation carry a label. */
 function Entries({ groups }: { groups: Group[] }) {
   return (
     <>
       {groups.map((g) => (
         <div key={g.from ?? 'landmark'} className="mb-8 last:mb-0">
-          {g.from && (
-            <p className="mt-0 mb-4 max-w-[62ch] border-l-4 border-terracotta-500 bg-cream py-2 pr-3 pl-3 text-sm">
-              <strong>Dari materi komunitas: {g.from}.</strong> Berlaku untuk komunitas atau tempat itu, belum tentu khas atau hanya ada di wilayah ini.
-            </p>
-          )}
           {g.facts.map((f) => (
-            <div key={f.text} className="grid gap-2 border-t border-ink/12 py-5 first:border-t-0 first:pt-0 md:grid-cols-[11.5rem_minmax(0,1fr)] md:gap-6">
-              <div className="md:pt-1">{f.kind !== 'history' && f.kind !== 'contemporary' && <KindTag kind={f.kind} />}</div>
-              <div className="max-w-[62ch]">
-                <p className="m-0 text-[1.05rem] leading-[1.75]">{f.text}</p>
-                <SourceLinks ids={f.sources} />
-              </div>
+            <div key={f.text} className="max-w-[68ch] border-t border-ink/12 py-4 first:border-t-0 first:pt-0">
+              {(f.kind === 'folklore' || f.kind === 'interpretation') && <p className="mt-0 mb-2"><KindTag kind={f.kind} /></p>}
+              <p className="m-0 text-[1.05rem] leading-[1.75]">{f.text}</p>
+              <SourceLinks ids={f.sources} />
             </div>
           ))}
         </div>
@@ -161,10 +154,8 @@ function RegionalExplorer({ district }: { district: District }) {
   const recorded = split((f) => !told(f));
 
   const area = AREAS[id];
-  // Every picture used by this page, once each: the area's own, then those of its places and daily-life stories.
-  const photos: MediaItem[] = [...new Map(
-    [...photosFor(id), ...[...area.places, ...area.life].flatMap((x) => photoRef(id, x.photo) ?? [])].map((p) => [p.file, p] as const),
-  ).values()];
+  // Every picture this page can show, each original once.
+  const photos = useMemo(() => galleryFor(id), [id]);
   const terms = GLOSSARY[id] ?? [];
   const languages = AREA_LANGUAGES[id] ?? [];
   const heritagePhotos = [...area.foods.map((f) => f[0] as string), ...area.traditions.map((t) => t[0] as string)].flatMap((k) => (HERITAGE_PHOTOS[k] ? [HERITAGE_PHOTOS[k]] : []));
@@ -199,8 +190,6 @@ function RegionalExplorer({ district }: { district: District }) {
     ['seni', 'Seni dan bahasa', arts.length > 0 || languages.length > 0],
     ['cerita', 'Cerita dari daerah', stories.length > 0],
   ];
-  // Only the sections every area is expected to have are reported as gaps.
-  const missing = topics.slice(0, 5).filter((t) => !t[2]).map((t) => t[1].toLowerCase());
   const present = (key: string) => topics.find((t) => t[0] === key)![2];
 
   const contents: [string, string][] = [
@@ -217,7 +206,7 @@ function RegionalExplorer({ district }: { district: District }) {
   const number = ADMIN.findIndex((d) => d.id === id) + 1;
   const zone = zoneOf(id);
   const themes = THEMES.filter((t) => t.areas.includes(id));
-  const narration = `${fullName(district)}. ${area.lead} Landmark pilihan: ${landmark.name}. ${landmark.why}`;
+  const narration = `${fullName(district)}. ${area.lead} Landmark pilihan: ${landmark.name}.`;
   const body = 'mx-auto w-full max-w-7xl px-5 sm:px-8';
 
   return (
@@ -227,7 +216,6 @@ function RegionalExplorer({ district }: { district: District }) {
         district={district}
         eyebrow={`Koleksi ${String(number).padStart(2, '0')} / ${ADMIN.length} · ${district.type === 'kota' ? 'Kota' : 'Kabupaten'} · ${zone.name}`}
         lead={area.lead}
-        identity={area.identity}
         terrain={area.terrain}
         landmark={{ name: landmark.name, category: landmark.category, photo: AREA_PHOTOS[id]?.find((p) => p.relation === 'objek') }}
         onLandmark={() => jump('landmark')}
@@ -254,12 +242,8 @@ function RegionalExplorer({ district }: { district: District }) {
           <Part id="gambaran" title="Mengenal daerah">
             <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_18rem]">
               <dl className="m-0 max-w-[62ch] space-y-5">
-                <div><dt className="font-extrabold">Geografi</dt><dd className="m-0 leading-relaxed">{landmark.place} <span className="opacity-80">Ciri bentang alam: {area.terrain.join(' · ')}.</span></dd></div>
+                <div><dt className="font-extrabold">Geografi</dt><dd className="m-0 leading-relaxed">{landmark.place}</dd></div>
                 <div><dt className="font-extrabold">Masyarakat dan bahasa</dt><dd className="m-0 leading-relaxed">{area.people.text}<SourceLinks ids={area.people.sources} /></dd></div>
-                <div>
-                  <dt className="font-extrabold">Mengapa {landmark.name}</dt>
-                  <dd className="m-0 leading-relaxed">{landmark.why}{landmark.evidence === 'terbatas' && <strong> Dasar pemilihannya masih lemah dan perlu ditinjau warga atau ahli.</strong>}</dd>
-                </div>
               </dl>
               <div className="space-y-4">
                 <Narrate text={narration} />
@@ -270,7 +254,6 @@ function RegionalExplorer({ district }: { district: District }) {
                       .map(([key, label]) => <li key={key} className="list-none"><button type="button" className="flex min-h-11 w-full cursor-pointer items-center justify-between text-left text-sm font-bold hover:text-terracotta-700" onClick={() => jump(key)}>{label}<span aria-hidden="true">↓</span></button></li>)}
                   </ul>
                 </nav>
-                {missing.length > 0 && <p className="m-0 text-xs opacity-75">Belum diriset untuk {district.name}: {missing.join(', ')}.</p>}
               </div>
             </div>
           </Part>
@@ -278,7 +261,7 @@ function RegionalExplorer({ district }: { district: District }) {
           <section id="landmark" className="scroll-mt-34 pb-14 lg:scroll-mt-24" aria-labelledby="landmark-h">
             <div className="border-t-2 border-ink/80 pt-4 pb-5">
               <h2 id="landmark-h" className="m-0 text-3xl sm:text-4xl">{scene.title}</h2>
-              <p className="mt-1 mb-0 max-w-[62ch] opacity-75">Putar modelnya, lalu buka titik bernomor satu per satu. Daftar di sebelahnya memuat isi yang sama tanpa perlu menyentuh model.</p>
+              <p className="mt-1 mb-0 max-w-[62ch] opacity-75">Putar model, lalu buka titik bernomor.</p>
             </div>
             <div className="-mx-5 overflow-hidden sm:mx-0 sm:rounded-lg"><RegionalLandmark3D scene={scene} /></div>
             {artifacts.length > 0 && (
@@ -290,12 +273,12 @@ function RegionalExplorer({ district }: { district: District }) {
           </section>
 
           {present('tempat') && (
-            <Part id="tempat" title="Tempat dan landmark" lead="Pilih sebuah tempat untuk melihat foto, lokasi, dan ceritanya.">
+            <Part id="tempat" title="Tempat dan landmark">
               <PlacesExplorer areaId={id} places={area.places} />
             </Part>
           )}
           {present('sejarah') && (
-            <Part id="sejarah" title="Sejarah dan perjalanan daerah" lead="Telusuri dari waktu ke waktu. Penuturan dan penafsiran diberi tanda.">
+            <Part id="sejarah" title="Sejarah dan perjalanan daerah">
               <HistoryTimeline moments={area.timeline} />
               {history.length > 0 && (
                 <details className="mt-6">
@@ -306,19 +289,19 @@ function RegionalExplorer({ district }: { district: District }) {
             </Part>
           )}
           {present('tradisi') && (
-            <Part id="tradisi" title="Warisan budaya" lead="Setiap kartu menyebut seberapa dekat kaitannya dengan daerah ini.">
+            <Part id="tradisi" title="Warisan budaya">
               {area.traditions.length > 0 && <CustomExplorer links={area.traditions} />}
               {traditions.length > 0 && <div className={area.traditions.length ? 'mt-9' : ''}><Entries groups={traditions} /></div>}
             </Part>
           )}
           {present('kuliner') && (
-            <Part id="kuliner" title="Kuliner dan hasil bumi" lead="Dari dapur dan kebun. Label menunjukkan apakah sumber menyebut daerah ini atau komunitas yang lebih luas.">
+            <Part id="kuliner" title="Kuliner dan hasil bumi">
               {area.foods.length > 0 && <FoodExplorer links={area.foods} />}
               {culinary.length > 0 && <div className={area.foods.length ? 'mt-9' : ''}><Entries groups={culinary} /></div>}
             </Part>
           )}
           {present('kehidupan') && (
-            <Part id="kehidupan" title="Tradisi dan kehidupan" lead="Bagaimana alam, pekerjaan, dan adat bertemu dalam keseharian warga.">
+            <Part id="kehidupan" title="Tradisi dan kehidupan">
               <LifeStories areaId={id} topics={area.life} />
             </Part>
           )}
@@ -331,7 +314,7 @@ function RegionalExplorer({ district }: { district: District }) {
             </Part>
           )}
           {present('cerita') && (
-            <Part id="cerita" title="Cerita dari daerah" lead="Cerita tutur ditempatkan terpisah dari uraian lainnya.">
+            <Part id="cerita" title="Cerita dari daerah">
               {spoken.length > 0 && <><h3 className="mt-0 mb-4 text-2xl">Cerita rakyat dan tradisi tutur</h3><Entries groups={spoken} /></>}
               {recorded.length > 0 && <><h3 className="mt-8 mb-4 text-2xl first:mt-0">Catatan lain</h3><Entries groups={recorded} /></>}
               {links.includes('lake-toba') && <a className="btn btn-terra mt-5" href={href('/gallery')}>Baca cerita Danau Toba di Galeri</a>}
@@ -351,15 +334,8 @@ function RegionalExplorer({ district }: { district: District }) {
             </Part>
           )}
 
-          <Part id="galeri" title="Galeri" lead="Label menunjukkan apa yang sebenarnya diperlihatkan. Ketuk foto untuk memperbesar.">
-            {photos.length > 0 && !photos.some((p) => p.relation === 'objek') && (
-              <p className="mt-0 mb-6 max-w-[62ch] border border-dashed border-ink/40 p-3 text-sm"><strong>Belum ada foto {landmark.name}</strong> berlisensi terbuka yang bisa kami pastikan. Foto di bawah memperlihatkan hal lain, sesuai labelnya.</p>
-            )}
-            {photos.length ? <CulturalGallery items={photos} /> : (
-              <div className="grid aspect-[16/6] min-h-44 place-items-center border border-dashed border-ink/40 p-6 text-center">
-                <p className="m-0 max-w-md"><strong className="block font-display text-2xl">Belum ada foto terverifikasi</strong>Kami tidak memakai foto tempat lain atau gambar buatan mesin sebagai pengganti.</p>
-              </div>
-            )}
+          <Part id="galeri" title="Galeri pameran">
+            <CulturalGallery items={photos} />
           </Part>
 
           <Part id="kuis" title="Kuis pemahaman"><CulturalQuiz areaId={id} onJump={jump} /></Part>
@@ -387,8 +363,7 @@ function RegionalExplorer({ district }: { district: District }) {
           </div>
           <div>
             <h2 className="mt-0 mb-3 text-3xl">Atau ikuti jalur tema</h2>
-            <p className="mt-0 text-sm opacity-75">Jalur menunjukkan wilayah yang sudah punya materi di atlas ini, bukan batas sebaran budayanya.</p>
-            <div className="flex flex-wrap gap-2">
+                        <div className="flex flex-wrap gap-2">
               {themes.map((t) => <a key={t.id} className="chip" href={href('/wilayah', { tema: t.id })}>{t.name} ({t.areas.length})</a>)}
             </div>
             <a className="btn btn-gold mt-6" href={href('/explore')}>Kembali ke peta</a>

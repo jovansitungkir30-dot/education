@@ -1,28 +1,29 @@
 /** Daily life told as short illustrated stories, alternating sides on wide screens. */
+import { useMemo } from 'react';
 import type { Topic } from '../../data/area-content';
-import { photoRef } from '../../data/media';
+import { substitute } from '../../data/fallbacks';
+import { COLLECTION, photoRef } from '../../data/media';
 import { Reveal, SourceLinks } from '../ui';
 import { Figure } from './Lightbox';
 
 export default function LifeStories({ areaId, topics }: { areaId: string; topics: Topic[] }) {
+  const pictures = useMemo(() => {
+    const taken = new Set<string>();
+    return topics.map((t) => photoRef(areaId, t.photo) ?? COLLECTION[areaId]?.find((p) => p.spot === t.title) ?? substitute(areaId, t.title, taken));
+  }, [areaId, topics]);
   return (
     <div className="space-y-12">
-      {topics.map((t, i) => {
-        const picture = photoRef(areaId, t.photo);
-        return (
-          <Reveal key={t.title}>
-            <article className={`grid items-start gap-5 ${picture ? 'md:grid-cols-2 md:gap-8' : ''}`}>
-              {picture && <Figure item={picture} className={i % 2 ? 'md:order-2' : ''} />}
-              <div className={picture ? '' : 'rounded-md border-l-4 border-terracotta-500 bg-cream/70 p-5'}>
-                <p aria-hidden="true" className="m-0 font-display text-4xl text-terracotta-700/50">{String(i + 1).padStart(2, '0')}</p>
-                <h3 className="mt-1 mb-2 text-2xl sm:text-3xl">{t.title}</h3>
-                <p className="mt-0 max-w-[60ch] text-[1.05rem] leading-[1.75]">{t.text}<SourceLinks ids={t.sources} /></p>
-                <p className="mb-0 max-w-[60ch] border-t border-ink/20 pt-2 text-sm leading-relaxed italic">{t.link}</p>
-              </div>
-            </article>
-          </Reveal>
-        );
-      })}
+      {topics.map((t, i) => (
+        <Reveal key={t.title}>
+          <article className="grid items-start gap-5 md:grid-cols-2 md:gap-8">
+            <Figure item={pictures[i]} className={i % 2 ? 'md:order-2' : ''} />
+            <div>
+              <h3 className="mt-0 mb-2 text-2xl sm:text-3xl">{t.title}</h3>
+              <p className="my-0 max-w-[60ch] text-[1.05rem] leading-[1.75]">{t.text}<SourceLinks ids={t.sources} /></p>
+            </div>
+          </article>
+        </Reveal>
+      ))}
     </div>
   );
 }

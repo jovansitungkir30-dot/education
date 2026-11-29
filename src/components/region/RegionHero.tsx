@@ -5,7 +5,9 @@
 import { useMemo, type ReactNode } from 'react';
 import { DISTRICTS, fullName, type District } from '../../data/atlas';
 import frames from '../../data/geo/header-frames.json';
+import { substitute } from '../../data/fallbacks';
 import type { MediaItem } from '../../data/media';
+import SafeImage from './SafeImage';
 import { svgPath } from '../../lib/geo';
 import { href } from '../../lib/router';
 
@@ -46,8 +48,6 @@ interface Props {
   district: District;
   eyebrow: string;
   lead: string;
-  /** One sentence on what sets the area apart. */
-  identity: string;
   /** Short geographic characteristics shown as tags. */
   terrain: string[];
   landmark: { name: string; category: string; photo?: MediaItem };
@@ -55,10 +55,11 @@ interface Props {
   children: ReactNode;
 }
 
-export default function RegionHero({ district, eyebrow, lead, identity, terrain, landmark, onLandmark, children }: Props) {
+export default function RegionHero({ district, eyebrow, lead, terrain, landmark, onLandmark, children }: Props) {
   const id = district.id;
   const frame = (frames as unknown as Record<string, Frame>)[id];
   const own = pathIn(district, frame);
+  const picture = landmark.photo ?? substitute(id, `${landmark.name} ${landmark.category}`, new Set());
   // Neighbours whose own extent overlaps this frame.
   const around = DISTRICTS.filter((d) => {
     if (d.id === id) return false;
@@ -84,9 +85,10 @@ export default function RegionHero({ district, eyebrow, lead, identity, terrain,
             <Locator id={id} />
           </div>
           <button type="button" onClick={onLandmark} className="group mx-5 mt-3 flex cursor-pointer items-center gap-3 rounded-lg bg-forest-950/88 p-2 pr-4 text-left ring-1 ring-gold-500/50 hover:ring-gold-300 sm:absolute sm:bottom-3 sm:left-3 sm:m-0 sm:max-w-[20rem]">
-            {landmark.photo
-              ? <img src={`./${landmark.photo.file}`} alt="" className="size-16 shrink-0 rounded object-cover sm:size-20" />
-              : <span aria-hidden="true" className="grid size-16 shrink-0 place-items-center rounded bg-forest-800 font-display text-2xl text-gold-300 sm:size-20">3D</span>}
+            <span className="relative shrink-0">
+              <SafeImage src={`./${picture.file}`} alt="" loading="eager" className="size-16 rounded object-cover sm:size-20" />
+              {picture.relation === 'ilustrasi' && <span className="absolute inset-x-0 bottom-0 rounded-b bg-forest-950/85 text-center text-[9px] font-extrabold tracking-wider text-gold-300 uppercase">Ilustrasi</span>}
+            </span>
             <span className="min-w-0">
               <span className="block text-[10px] font-extrabold tracking-widest text-gold-300 uppercase">{landmark.category}</span>
               <span className="block font-display text-base leading-tight sm:text-lg">{landmark.name}</span>
@@ -99,7 +101,6 @@ export default function RegionHero({ district, eyebrow, lead, identity, terrain,
           <p className="eyebrow mt-2 mb-0 opacity-75">{eyebrow}</p>
           <h1 className="display mt-2 mb-3 xl:text-7xl">{district.name}</h1>
           <p className="m-0 max-w-xl text-lg leading-relaxed">{lead}</p>
-          <p className="mt-4 mb-0 max-w-xl border-l-2 border-gold-500 pl-3 text-sm leading-relaxed opacity-90">{identity}</p>
           <ul className="mt-4 mb-0 flex flex-wrap gap-2 p-0" aria-label="Ciri bentang alam">
             {terrain.map((t) => <li key={t} className="list-none rounded-full border border-ivory/30 bg-forest-950/60 px-3 py-1 text-xs font-bold">{t}</li>)}
           </ul>

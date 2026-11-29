@@ -38,7 +38,7 @@ export default function PronunciationDeck({ language }: { language: Language }) 
     <div className="rounded-lg border border-ink/15 bg-cream p-5">
       <p className="eyebrow m-0 text-terracotta-700">Rekaman asli penutur · bukan musik</p>
       <h3 className="mt-1 mb-1 text-2xl">Dengar bahasa {LANGUAGES[language]}</h3>
-      <p className="m-0 max-w-2xl text-sm">Ketuk sebuah kata untuk mendengar pelafalannya. Arti kata tidak dicantumkan karena belum kami verifikasi. Bahasa ini dituturkan melampaui batas satu kabupaten atau kota.</p>
+      <p className="m-0 max-w-2xl text-sm">Ketuk kata untuk mendengar pelafalannya. Artinya belum diverifikasi.</p>
       <ul className="mt-4 flex flex-wrap gap-2 p-0">
         {list.map((r) => {
           const on = now.file === r.file;
@@ -55,7 +55,7 @@ export default function PronunciationDeck({ language }: { language: Language }) 
       </ul>
       <p className="m-0 min-h-5 text-sm" role="status">
         {now.status === 'loading' && 'Memuat rekaman…'}
-        {now.status === 'error' && 'Rekaman ini tidak dapat diputar di perangkat Anda. Coba lagi atau buka halaman sumbernya.'}
+        {now.status === 'error' && 'Rekaman tidak bisa diputar. Coba lagi atau buka sumbernya.'}
       </p>
       <label className="mt-2 flex items-center gap-3 text-sm font-semibold">
         Volume

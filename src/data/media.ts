@@ -3,6 +3,8 @@ import areaPhotos from './landmark-photos.json';
 import heritagePhotos from './heritage-photos.json';
 import atlasPhotos from './atlas-photos.json';
 import audio from './audio.json';
+import galleryPhotos from './gallery-photos.json';
+import { AREAS } from './area-content';
 import { CONTENT_LINKS } from './atlas';
 import { photo, type PhotoId } from './photos';
 import { regionById } from './regions';
@@ -31,6 +33,10 @@ export interface MediaItem {
   licenseUrl: string;
   page: string;
   title?: string;
+  /** Repository the file came from. Absent means Wikimedia Commons. */
+  source?: string;
+  /** Date the file and its licence were retrieved. */
+  accessed?: string;
 }
 
 export const AREA_PHOTOS = areaPhotos as unknown as Record<string, MediaItem[]>;
@@ -76,6 +82,12 @@ export const HERITAGE_PHOTOS: Record<string, MediaItem> = {
   ...Object.fromEntries(Object.entries(ATLAS_PHOTOS).filter(([k]) => !k.includes('/'))),
   ...(heritagePhotos as unknown as Record<string, MediaItem>),
   rambutan: AREA_PHOTOS['kota-binjai'][4],
+  // Pictures already in the project that show these very items.
+  moyo: AREA_PHOTOS.nias[0],
+  kopiSidikalang: AREA_PHOTOS.dairi[0],
+  faluaya: { ...photo('nias-dance'), relation: 'komunitas', verification: 'keterangan' },
+  omoHada: { ...photo('nias-house'), relation: 'komunitas', verification: 'keterangan' },
+  bagasGodang: { ...photo('mandailing-house'), relation: 'komunitas', verification: 'keterangan' },
 };
 
 /** Resolves the photo reference of a place or a daily-life topic (see data/regional/types.ts). */
@@ -86,4 +98,65 @@ export function photoRef(areaId: string, ref?: string): MediaItem | undefined {
   if (kind === 'heritage') return HERITAGE_PHOTOS[value];
   if (kind === 'pic') return { ...photo(value as PhotoId), relation: 'komunitas', verification: 'keterangan' };
   return ATLAS_PHOTOS[ref];
+}
+
+export const GALLERY_CATEGORIES = {
+  lanskap: 'Bentang alam',
+  landmark: 'Tempat dan landmark',
+  tradisi: 'Tradisi dan seni',
+  kuliner: 'Kuliner',
+  kehidupan: 'Kehidupan warga',
+  sejarah: 'Sejarah dan benda budaya',
+} as const;
+
+export type GalleryCategory = keyof typeof GALLERY_CATEGORIES;
+
+export interface GalleryItem extends MediaItem {
+  category: GalleryCategory;
+  width?: number;
+  height?: number;
+  /** Set for pictures shared between areas because they show a dish or practice, not this place. */
+  shared?: boolean;
+  /** Name of the place, or title of the daily-life story, that the picture shows. */
+  spot?: string;
+  /** Catalogue id of a dish or practice this picture shows. */
+  heritage?: string;
+}
+
+/** Pictures collected for one area, with their provenance (see gallery-photos.json). */
+export const COLLECTION = galleryPhotos as unknown as Record<string, (GalleryItem & { id: string })[]>;
+
+const sameOriginal = (p: MediaItem) => (p.page ? decodeURIComponent(p.page).replaceAll(' ', '_') : p.file);
+
+/**
+ * Everything the area's page can show, each original once: the collected pictures, those already attached to
+ * places and daily-life stories, and finally dish and tradition pictures, marked as shared material.
+ */
+export function galleryFor(id: string): GalleryItem[] {
+  const area = AREAS[id];
+  const tag = (items: (MediaItem | undefined)[], category: GalleryCategory): GalleryItem[] =>
+    items.flatMap((p) => (p ? [{ ...p, category }] : []));
+  const shared = (keys: string[], category: GalleryCategory): GalleryItem[] =>
+    keys.flatMap((k) => {
+      const p = HERITAGE_PHOTOS[k];
+      if (!p) return [];
+      return [{ ...p, category, shared: true, relation: p.relation === 'ilustrasi' ? ('ilustrasi' as const) : ('komunitas' as const) }];
+    });
+  const all: GalleryItem[] = [
+    ...(COLLECTION[id] ?? []),
+    ...tag(area.places.map((x) => photoRef(id, x.photo)), 'landmark'),
+    ...tag(area.life.map((x) => photoRef(id, x.photo)), 'kehidupan'),
+    ...photosFor(id).map((p) => ({ ...p, category: p.relation === 'arsip' ? ('sejarah' as const) : ('landmark' as const) })),
+    ...shared(area.traditions.map((x) => x[0]), 'tradisi'),
+    ...shared(area.foods.map((x) => x[0]), 'kuliner'),
+  ];
+  const seen = new Set<string>();
+  return all.filter((p) => !seen.has(sameOriginal(p)) && !!seen.add(sameOriginal(p)));
+}
+
+// Collected pictures that show a dish or practice also fill its card, where the project had none.
+for (const item of Object.values(COLLECTION).flat()) {
+  if (item.heritage && !HERITAGE_PHOTOS[item.heritage]) {
+    HERITAGE_PHOTOS[item.heritage] = item.relation === 'objek' || item.relation === 'ilustrasi' ? item : { ...item, relation: 'komunitas' };
+  }
 }
