@@ -26,7 +26,7 @@ export default function HistoryTimeline({ moments }: { moments: Moment[] }) {
         <div aria-live="polite">
           <p className="m-0 font-display text-4xl leading-none text-terracotta-700 sm:text-5xl">{m.when}</p>
           <h3 className="mt-3 mb-2 text-2xl">{m.title}</h3>
-          <KindTag kind={m.kind} />
+          {m.kind !== 'history' && m.kind !== 'contemporary' && <KindTag kind={m.kind} />}
           <p className="mt-3 mb-0 max-w-[60ch] text-[1.05rem] leading-[1.75]">{m.text}<SourceLinks ids={m.sources} /></p>
         </div>
         <div className="mt-5 flex items-center gap-2">
