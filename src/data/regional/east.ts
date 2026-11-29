@@ -31,8 +31,8 @@ export const EAST: Record<string, Enrichment> = {
     terrain: ['Dataran pantai Selat Malaka', 'Iklim pesisir 24–34 °C'],
     places: [
       place('Istana Niat Lima Laras', 'Bangunan bersejarah', 'Tanjung Tiram, di kawasan perkampungan nelayan', 'Istana Kerajaan Lima Laras yang pembangunannya berawal dari niat (nazar) Datuk Matyoeda. Bangunannya punya anjungan ke empat arah, 28 pintu, dan 66 pasang jendela. Lantai bawah beton berornamen Tionghoa dipakai bermusyawarah; lantai atas dari kayu menjadi tempat tinggal keluarga.', 'Peninggalan utama kerajaan Melayu pesisir di Batu Bara. Kisah nazarnya terkait larangan berdagang dari pemerintah kolonial.', ['xLimaLaras', 'limaLaras']),
-      place('Pantai Sejarah', 'Pesisir', 'Desa Perupuk, Kecamatan Lima Puluh Pesisir', 'Kawasan pantai dengan konservasi tanaman tepi laut. Namanya dikaitkan dengan masa pendudukan Jepang, ketika lokasi ini dipakai sebagai pertahanan. Keterangan ini baru kami lihat sebagai ringkasan pencarian.', 'Tempat ingatan perang dan wisata pesisir bertemu; sebagian pantai di Batu Bara dikelola masyarakat.', ['sPantaiSejarah']),
-      place('Pulau Pandang', 'Pulau', 'Selat Malaka, sekitar 15 mil laut dari Tanjung Tiram', 'Pulau berpantai batu besar yang dicapai dengan perahu motor sekitar dua jam. Keterangan ini baru kami lihat sebagai ringkasan pencarian.', 'Bagian laut dari wilayah Batu Bara.', ['sPulauPandang']),
+      place('Pantai Sejarah', 'Pesisir', 'Desa Perupuk, Kecamatan Lima Puluh Pesisir', 'Kawasan pantai dengan konservasi tanaman tepi laut. Namanya dikaitkan dengan masa pendudukan Jepang, ketika lokasi ini dipakai sebagai pertahanan.', 'Tempat ingatan perang dan wisata pesisir bertemu; sebagian pantai di Batu Bara dikelola masyarakat.', ['sPantaiSejarah']),
+      place('Pulau Pandang', 'Pulau', 'Selat Malaka, sekitar 15 mil laut dari Tanjung Tiram', 'Pulau berpantai batu besar yang dicapai dengan perahu motor sekitar dua jam.', 'Bagian laut dari wilayah Batu Bara.', ['sPulauPandang']),
       place('Desa Dahari Selebar', 'Pasar budaya musiman', 'Kecamatan Talawi', 'Di tepi jalan desa inilah pedagang Pesta Tapai berjualan selama sekitar sebulan sebelum Ramadan.', 'Tempat tradisi pasar yang dituturkan sudah berlangsung sejak sekitar 1760-an.', ['xPestaTapai'], 'batu-bara/dahari'),
     ],
     traditions: [
@@ -97,7 +97,7 @@ export const EAST: Record<string, Enrichment> = {
     identity: 'Pesisir dan kebun di bekas wilayah Serdang, dikenal lewat Masjid Raya Sulaimaniyah, pulau-pulau pantai timur, dan dodol Pasar Bengkel.',
     terrain: ['Pantai timur', 'Dataran rendah', 'Pulau kecil di Selat Malaka'],
     places: [
-      place('Masjid Raya Sulaimaniyah', 'Tempat ibadah bersejarah', 'Perbaungan', 'Masjid peninggalan Kesultanan Serdang, yang pusat pemerintahannya berada di Perbaungan. Foto yang kami punya memperlihatkan papan keterangan di lokasi, bukan bangunan utuhnya.', 'Penanda sejarah Kesultanan Serdang di wilayah ini.', ['sulaimaniyah', 'wDeliSerdang'], 'own:0'),
+      place('Masjid Raya Sulaimaniyah', 'Tempat ibadah bersejarah', 'Perbaungan', 'Masjid peninggalan Kesultanan Serdang, yang pusat pemerintahannya berada di Perbaungan.', 'Penanda sejarah Kesultanan Serdang di wilayah ini.', ['sulaimaniyah', 'wDeliSerdang'], 'own:0'),
       place('Replika Istana Kesultanan Serdang', 'Bangunan budaya', 'Perbaungan', 'Bangunan tiruan istana, bukan istana asli. Tercantum dalam daftar wisata religi dan budaya kabupaten.', 'Cara masa kini membayangkan kembali pusat kesultanan.', ['wSergai']),
       place('Pulau Berhala', 'Pulau terluar', 'Selat Malaka', 'Pulau kecil yang tercantum sebagai wisata alam kabupaten. Jangan tertukar dengan pulau bernama sama di Sabah, Malaysia.', 'Bagian laut dari wilayah Serdang Bedagai.', ['wSergai'], 'serdang-bedagai/berhala'),
       place('Pasar Bengkel', 'Sentra oleh-oleh', 'Desa Bengkel, Perbaungan', 'Deretan toko di tepi jalan yang hampir semuanya menjual dodol, ditambah halua, keripik, dan penganan lain.', 'Contoh bagaimana satu kampung dikenal lewat satu olahan.', ['rDodolBengkel'], 'dodolBengkel'),
@@ -119,10 +119,10 @@ export const EAST: Record<string, Enrichment> = {
     identity: 'Daerah aliran Sungai Bilah dan Barumun dengan Rantauprapat sebagai pusatnya, tempat jejak Kerajaan Bilah dan Panai.',
     terrain: ['Sungai Bilah dan Barumun', 'Muara dan pesisir Panai', 'Perkebunan', 'Air terjun di perbukitan'],
     places: [
-      place('Masjid Agung Rantauprapat', 'Tempat ibadah', 'Jalan Ahmad Yani, Rantauprapat', 'Masjid utama kota yang dalam kajian dikaitkan dengan sejarah Kesultanan Bilah. Kajian itu baru kami lihat sebagian, sehingga riwayat rincinya tidak kami uraikan.', 'Landmark kota dan pintu masuk untuk mengenal Kesultanan Bilah.', ['rantauprapat', 'bilahSejarah'], 'own:0'),
-      place('Labuhan Bilik', 'Kota sungai lama', 'Kawasan Panai di muara', 'Permukiman tepi air yang foto arsipnya memperlihatkan deretan rumah dan perahu. Satu sumber menyebut peninggalan lamanya masih bisa dilihat.', 'Mengingatkan bahwa sungai dahulu menjadi jalan utama perdagangan.', ['wLabuhanbatu'], 'labuhanbatu/labuhan-bilik'),
+      place('Masjid Agung Rantauprapat', 'Tempat ibadah', 'Jalan Ahmad Yani, Rantauprapat', 'Masjid utama kota yang dalam kajian dikaitkan dengan sejarah Kesultanan Bilah.', 'Landmark kota dan pintu masuk untuk mengenal Kesultanan Bilah.', ['rantauprapat', 'bilahSejarah'], 'own:0'),
+      place('Labuhan Bilik', 'Kota sungai lama', 'Kawasan Panai di muara', 'Permukiman tepi air dengan deretan rumah dan perahu pada masa lalu. Sebagian peninggalan lamanya disebut masih ada.', 'Mengingatkan bahwa sungai dahulu menjadi jalan utama perdagangan.', ['wLabuhanbatu'], 'labuhanbatu/labuhan-bilik'),
       place('Air Terjun Linggahara', 'Bentang alam', 'Kecamatan Rantau Selatan', 'Juga disebut Air Terjun Baru; tercantum sebagai objek wisata kabupaten.', 'Ruang alam yang dekat dengan pusat kabupaten.', ['wLabuhanbatu']),
-      place('Pulau Sikantan', 'Pulau sungai', 'Desa Tanjung Sarang Elang, Panai Hulu', 'Pulau di aliran sungai yang tercantum sebagai objek wisata. Kami belum menemukan sumber yang cukup untuk menguraikannya lebih jauh.', 'Bagian dari bentang sungai di kawasan Panai.', ['wLabuhanbatu']),
+      place('Pulau Sikantan', 'Pulau sungai', 'Desa Tanjung Sarang Elang, Panai Hulu', 'Pulau di aliran sungai yang tercantum sebagai objek wisata.', 'Bagian dari bentang sungai di kawasan Panai.', ['wLabuhanbatu']),
     ],
     traditions: [['tepungTawar', 'daerah', 'Kajian yang kami lihat berlokasi di Rantauprapat.']],
     foods: [['anyangPakis', 'daerah', 'Sumber menyebut anyang pakis berasal dari Melayu Labuhanbatu.'], ['buburPedas', 'komunitas', 'Pasangan anyang pada tradisi Melayu pesisir timur.']],
@@ -135,10 +135,10 @@ export const EAST: Record<string, Enrichment> = {
     identity: 'Bekas pusat Kesultanan Kotapinang di pedalaman pantai timur, kini daerah perkebunan yang berbatasan dengan Tapanuli bagian selatan.',
     terrain: ['Dataran pedalaman', 'Aliran sungai', 'Perkebunan'],
     places: [
-      place('Istana Bahran', 'Puing istana', 'Jalan Istana, Kotapinang', 'Sisa istana penguasa Kotapinang: tangga dan lengkung beton yang kini tinggal reruntuhan. Foto arsip memperlihatkan bentuknya ketika masih utuh.', 'Bukti paling nyata Kesultanan Kota Pinang, yang menurut keturunannya berdiri sejak sekitar abad ke-16 atau ke-17.', ['bahran', 'rKotapinang', 'sKotapinangJurnal'], 'own:0'),
+      place('Istana Bahran', 'Puing istana', 'Jalan Istana, Kotapinang', 'Sisa istana penguasa Kotapinang: tangga dan lengkung beton yang kini tinggal reruntuhan.', 'Bukti paling nyata Kesultanan Kota Pinang, yang menurut keturunannya berdiri sejak sekitar abad ke-16 atau ke-17.', ['bahran', 'rKotapinang', 'sKotapinangJurnal'], 'own:0'),
       place('Pemandian Pandayangan Indah (Sampuran)', 'Wisata air', 'Desa Ulumahuam, Kecamatan Silangkitang', 'Pemandian alam yang tercantum dalam daftar objek wisata kabupaten.', 'Ruang rekreasi air warga.', ['wLabusel']),
       place('Danau Simatahari', 'Danau buatan', 'Desa Padangri, Kecamatan Kotapinang', 'Danau buatan yang tercantum dalam daftar objek wisata.', 'Contoh ruang wisata yang dibentuk manusia di dekat ibu kota.', ['wLabusel']),
-      place('Pusat Pelatihan Gajah', 'Konservasi', 'Desa Bukit Tujuh, Kecamatan Torgamba', 'Tercantum sebagai objek wisata. Kami belum menemukan keterangan tentang pengelolaan atau keadaannya sekarang.', 'Terkait hubungan manusia dengan satwa di kawasan perkebunan.', ['wLabusel']),
+      place('Pusat Pelatihan Gajah', 'Konservasi', 'Desa Bukit Tujuh, Kecamatan Torgamba', 'Tercantum sebagai objek wisata.', 'Terkait hubungan manusia dengan satwa di kawasan perkebunan.', ['wLabusel']),
     ],
     traditions: [
       ['tepungTawar', 'komunitas', 'Ritus Melayu; kajian yang kami lihat berlokasi di Rantauprapat.'],
@@ -154,7 +154,7 @@ export const EAST: Record<string, Enrichment> = {
     identity: 'Wilayah Kualuh, bekas Kesultanan Kualuh, dari muara di timur sampai air terjun dan bukit kapur di pedalaman.',
     terrain: ['Aliran Sungai Kualuh', 'Dataran perkebunan', 'Bukit kapur dan gua'],
     places: [
-      place('Masjid peninggalan Kesultanan Kualuh', 'Tempat ibadah bersejarah', 'Kawasan Kualuh', 'Masjid yang dikaji sebagai peninggalan Kesultanan Kualuh. Kami baru membaca abstraknya, dan belum punya foto bangunannya.', 'Landmark yang menghubungkan daerah ini dengan sejarah kesultanan.', ['kualuh', 'wLabura']),
+      place('Masjid peninggalan Kesultanan Kualuh', 'Tempat ibadah bersejarah', 'Kawasan Kualuh', 'Masjid yang dikaji sebagai peninggalan Kesultanan Kualuh.', 'Landmark yang menghubungkan daerah ini dengan sejarah kesultanan.', ['kualuh', 'wLabura']),
       place('Gua Tapak Tilas', 'Gua', 'Desa Kuala Beringin, Kualuh Hulu', 'Gua yang tercantum dalam daftar tempat wisata kabupaten.', 'Bagian dari bentang batu di pedalaman.', ['wLabura']),
       place('Air Terjun Tombak Tampayan', 'Bentang alam', 'Pindoan, Kecamatan Na IX-X', 'Salah satu dari beberapa air terjun di Na IX-X yang tercantum dalam daftar wisata.', 'Kecamatan Na IX-X menjadi pusat air terjun, bukit, dan gua kabupaten ini.', ['wLabura']),
       place('Bukit Kapur dan Gua Kaca', 'Bentang batuan', 'Desa Meranti Omas, Na IX-X', 'Dua lokasi berdekatan yang tercantum dalam daftar wisata kabupaten.', 'Menunjukkan wajah pedalaman yang berbeda dari pesisir.', ['wLabura']),
@@ -199,17 +199,17 @@ export const EAST: Record<string, Enrichment> = {
     foods: [['anyangPakis', 'komunitas', 'Anyang Deli adalah variasi Melayu Deli yang mudah ditemui di sekitar Medan.']],
     life: [
       topic('Makanan langka yang muncul saat Ramadan', 'Anyang Deli disebut makin jarang, kecuali pada bulan puasa ketika pedagang berjualan di halaman Istana Maimun menjelang berbuka.', 'Ruang bersejarah menjadi pasar musiman yang menjaga resep tetap beredar.', ['rAnyangDeli']),
-      topic('Adat Melayu Deli dalam pernikahan', 'Foto ini memperlihatkan pengantin berbusana Melayu Deli saling menyuapi manisan. Tata cara tiap keluarga dapat berbeda, dan kami tidak menguraikan urutan upacaranya tanpa sumber.', 'Busana dan suapan menjadi cara terlihat bagaimana adat hadir di kota modern.', ['wMedanKota'], 'kota-medan/pengantin-melayu'),
-      topic('Dapur banyak komunitas', 'Satu kota menyajikan masakan Batak, Minangkabau, Aceh, Tionghoa, India, dan Melayu. Daerah sekitar Jalan Zainul Arifin dikenal sebagai permukiman warga keturunan India; sumber yang kami baca masih memakai sebutan lama “Kampung Keling”.', 'Keragaman Medan paling mudah dikenali di meja makan.', ['wMedanKota']),
+      topic('Adat Melayu Deli dalam pernikahan', 'Pengantin berbusana Melayu Deli, dengan suapan manisan di antara rangkaian acaranya. Tata cara tiap keluarga berbeda.', 'Busana dan suapan menjadi cara terlihat bagaimana adat hadir di kota modern.', ['wMedanKota'], 'kota-medan/pengantin-melayu'),
+      topic('Dapur banyak komunitas', 'Satu kota menyajikan masakan Batak, Minangkabau, Aceh, Tionghoa, India, dan Melayu. Daerah sekitar Jalan Zainul Arifin dikenal sebagai permukiman warga keturunan India, dulu disebut “Kampung Keling”.', 'Keragaman Medan paling mudah dikenali di meja makan.', ['wMedanKota']),
     ],
   },
   'kota-tanjungbalai': {
     identity: 'Kota pelabuhan di pertemuan Sungai Silau dan Sungai Asahan yang dijuluki Kota Kerang.',
     terrain: ['Pesisir datar 0–3 mdpl', 'Pertemuan Sungai Silau dan Asahan', 'Pelabuhan Teluk Nibung'],
     places: [
-      place('Masjid Raya Sultan Ahmadsyah', 'Tempat ibadah bersejarah', 'Tanjungbalai', 'Masjid Kesultanan Asahan yang dibangun atas gagasan Sultan Ahmadsyah; sumber menyebut pengerjaan sekitar 1884–1886. Dahulu juga berfungsi sebagai bagian dari kerajaan, kini cagar budaya.', 'Disebut lebih tua daripada Masjid Raya Al-Mashun di Medan.', ['xAhmadsyah', 'ahmadsyah']),
+      place('Masjid Raya Sultan Ahmadsyah', 'Tempat ibadah bersejarah', 'Tanjungbalai', 'Masjid Kesultanan Asahan yang dibangun atas gagasan Sultan Ahmadsyah; dikerjakan sekitar 1884–1886. Dahulu juga berfungsi sebagai bagian dari kerajaan, kini cagar budaya.', 'Disebut lebih tua daripada Masjid Raya Al-Mashun di Medan.', ['xAhmadsyah', 'ahmadsyah']),
       place('Pelabuhan Teluk Nibung', 'Pelabuhan', 'Kecamatan Teluk Nibung', 'Disebut pelabuhan tertua kedua di Sumatra Utara setelah Belawan, ramai sejak masa kolonial karena dekat Malaysia, Singapura, dan Thailand.', 'Menjelaskan mengapa kota ini lama menjadi kota dagang.', ['wTanjungbalai']),
-      place('Water Front Sungai Asahan', 'Ruang tepi sungai', 'Ujung kota, di tepi Sungai Asahan', 'Ruang terbuka tepi sungai yang tercantum sebagai objek wisata kota. Foto arsip memperlihatkan kota dan sungainya pada masa lalu.', 'Tempat melihat hubungan kota dengan sungainya.', ['wTanjungbalai'], 'own:1'),
+      place('Water Front Sungai Asahan', 'Ruang tepi sungai', 'Ujung kota, di tepi Sungai Asahan', 'Ruang terbuka tepi sungai yang tercantum sebagai objek wisata kota.', 'Tempat melihat hubungan kota dengan sungainya.', ['wTanjungbalai'], 'own:1'),
     ],
     traditions: [['tepungTawar', 'komunitas', 'Ritus Melayu; kajian yang kami lihat berlokasi di Rantauprapat.']],
     foods: [
@@ -227,8 +227,8 @@ export const EAST: Record<string, Enrichment> = {
     terrain: ['Dataran rendah', 'Empat sungai, antara lain Sungai Padang dan Bahilang'],
     places: [
       place('Deretan penjual lemang', 'Sentra kuliner', 'Jalan K.H. Ahmad Dahlan (dikenal sebagai Jalan Tjong A Fie), seberang Masjid Raya', 'Pusat penjualan lemang kota, tempat ruas bambu berisi ketan dibakar dan dijajakan.', 'Wajah paling mudah dikenali dari julukan Kota Lemang.', ['wTebing']),
-      place('Stasiun Tebing Tinggi', 'Warisan transportasi', 'Pusat kota', 'Stasiun di persimpangan jalur kereta. Foto memperlihatkan peron dan emplasemennya.', 'Kota ini tumbuh sebagai simpul jalan dan rel lintas Sumatra.', ['wTebing'], 'own:1'),
-      place('Masjid Raya Nur Addin', 'Tempat ibadah', 'Pusat kota', 'Masjid raya kota. Kami hanya memiliki foto menaranya.', 'Patokan kawasan pusat kota dan sentra lemang.', ['wTebing'], 'own:2'),
+      place('Stasiun Tebing Tinggi', 'Warisan transportasi', 'Pusat kota', 'Stasiun di persimpangan jalur kereta.', 'Kota ini tumbuh sebagai simpul jalan dan rel lintas Sumatra.', ['wTebing'], 'own:1'),
+      place('Masjid Raya Nur Addin', 'Tempat ibadah', 'Pusat kota', 'Masjid raya kota.', 'Patokan kawasan pusat kota dan sentra lemang.', ['wTebing'], 'own:2'),
     ],
     traditions: [['tepungTawar', 'komunitas', 'Ritus Melayu; kajian yang kami lihat berlokasi di Rantauprapat.']],
     foods: [['mieRebusTebing', 'daerah', 'Namanya dalam daftar warisan menyebut Tebing Tinggi.']],

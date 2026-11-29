@@ -67,7 +67,7 @@ const BASE: Record<string, BaseContent> = {
     people: people('Orang Melayu disebut sebagai penduduk asli, banyak tinggal di pesisir. Kabupaten ini majemuk: ada berbagai komunitas Batak (termasuk Batak Pardembanan di Bandar Pasir Mandoge), Tionghoa, dan Jawa, yang jumlahnya terbanyak.', 'wAsahan'),
     timeline: [
       m('1612', 'Perjalanan Sultan Iskandar Muda', 'Kisah asal-usul Asahan bermula dari persinggahan Sultan Aceh di hulu sungai dalam perjalanan ke Johor dan Melaka. Di pertemuan Sungai Asahan dan Sungai Silau didirikan “balai” yang dikaitkan dengan nama Tanjungbalai.', 'tradition', 'wAsahan'),
-      m('Abad ke-17', 'Kesultanan Asahan', 'Abdul Jalil disebut sebagai sultan pertama. Sumber menyebut 1630 sebagai awal pemerintahannya, sedangkan artikel Kota Tanjungbalai menyebut 1620.', 'interpretation', 'wAsahan', 'wTanjungbalai'),
+      m('Abad ke-17', 'Kesultanan Asahan', 'Abdul Jalil disebut sebagai sultan pertama. Awal pemerintahannya disebut 1620 atau 1630.', 'interpretation', 'wAsahan', 'wTanjungbalai'),
       m('1865', 'Dikuasai Belanda', 'Pada 22 September 1865 Belanda menguasai kesultanan, lalu menempatkan seorang kontroler.', 'history', 'wAsahan'),
       m('Akhir abad ke-19', 'Era perkebunan', 'Asahan menjadi bagian Keresidenan Sumatera Timur, kawasan yang dipadati perusahaan perkebunan asing.', 'history', 'wAsahan'),
     ],
@@ -167,10 +167,10 @@ const BASE: Record<string, BaseContent> = {
   },
   'labuhanbatu-utara': {
     lead: 'Bekas pusat Kesultanan Kualuh, dengan perbukitan berair terjun dan gua di bagian pedalamannya.',
-    people: people('Penduduk kabupaten ini beragam. Rincian komunitas belum kami baca dari sumber yang memadai.', 'wLabura'),
+    people: people('Penduduk kabupaten ini beragam.', 'wLabura'),
     timeline: [
       m('Sebelum 1945', 'Kesultanan Kualuh', 'Berkedudukan di Tanjung Pasir, satu dari empat kesultanan di wilayah Labuhanbatu.', 'history', 'wLabura'),
-      m('1934 – 1937', 'Masjid Tanjung Pasir', 'Masjid peninggalan Kualuh dibangun; sumber lain menyebut tahun berbeda.', 'interpretation', 'kualuh'),
+      m('1934 – 1937', 'Masjid Tanjung Pasir', 'Masjid peninggalan Kualuh dibangun; tahun pembangunannya disebut berbeda-beda.', 'interpretation', 'kualuh'),
       m('1946', 'Masuk Labuhanbatu', 'Wilayah kesultanan menjadi bagian kabupaten.', 'history', 'wLabura'),
       m('2008', 'Kabupaten sendiri', 'Labuhanbatu Utara dibentuk dengan ibu kota Aek Kanopan.', 'history', 'wLabura'),
     ],
@@ -259,7 +259,7 @@ const BASE: Record<string, BaseContent> = {
   },
   'padang-lawas': {
     lead: 'Hamparan percandian bata di lembah Barumun, jejak masa ketika agama Buddha meninggalkan bangunan besar di pedalaman Sumatra.',
-    people: people('Penduduk kabupaten ini beragam. Rincian komunitas belum kami baca dari sumber yang memadai; kabupaten ini dahulu bagian Tapanuli Selatan.', 'wPalas'),
+    people: people('Penduduk kabupaten ini beragam. Kabupaten ini dahulu bagian Tapanuli Selatan.', 'wPalas'),
     timeline: [
       m('Sekitar abad ke-11', 'Biaro-biaro Padang Lawas', 'Biaro Sipamutung diperkirakan berasal dari masa ini dan dikaitkan dengan Kerajaan Pannai.', 'interpretation', 'sipamutung'),
       m('2007', 'Kabupaten sendiri', 'Padang Lawas dibentuk pada 10 Agustus 2007, dimekarkan dari Tapanuli Selatan, beribu kota Sibuhuan.', 'history', 'wPalas'),

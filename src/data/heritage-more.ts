@@ -80,7 +80,7 @@ export const MORE_CUSTOMS = {
   parmalim: {
     name: 'Ugamo Malim', community: 'Parmalim, penghayat kepercayaan Batak', kind: 'contemporary',
     about: 'Kepercayaan yang melanjutkan sistem religi Batak sebelum masuknya agama lain, dengan Tuhan yang disebut Mulajadi Nabolon. Ini keyakinan yang hidup, bukan atraksi.',
-    meaning: 'Sumber menyebut penghayatnya terutama tersebar di sekitar Danau Toba, antara lain Samosir, Toba, Tapanuli Utara, Humbang Hasundutan, dan Simalungun.',
+    meaning: 'Penghayatnya terutama tersebar di sekitar Danau Toba, antara lain Samosir, Toba, Tapanuli Utara, Humbang Hasundutan, dan Simalungun.',
     today: 'Upacara Sipaha Lima tercatat sebagai Warisan Budaya Takbenda Indonesia (2016).',
     sources: ['xMalim', 'wbtbList'],
   },
@@ -127,7 +127,7 @@ export const MORE_CUSTOMS = {
   },
   famato: {
     name: 'Famatö Harimao', community: 'Maenamölö, Nias Selatan', kind: 'tradition',
-    about: 'Upacara dengan patung berbentuk harimau yang diarak lalu dilepas ke sungai. Sumber menyebutnya diadakan berkala, antara lain tiap tujuh tahun, menjelang purnama ketika musim panen hampir berakhir.',
+    about: 'Upacara dengan patung berbentuk harimau yang diarak lalu dilepas ke sungai. Diadakan berkala, antara lain tiap tujuh tahun, menjelang purnama ketika musim panen hampir berakhir.',
     practice: ['Patung harimau disiapkan', 'Diarak dalam prosesi', 'Dipatahkan atau dibuang ke sungai'],
     meaning: 'Dipahami sebagai pelepasan hal buruk dan peneguhan aturan adat.',
     today: 'Disebut kini sering hadir dalam bentuk yang disesuaikan, termasuk pada pergelaran budaya. Tercatat sebagai Warisan Budaya Takbenda Indonesia (2024).',
@@ -158,7 +158,6 @@ export const MORE_CUSTOMS = {
   famasulo: {
     name: 'Famasulö', community: 'Masyarakat Sirombu, Nias Barat', kind: 'contemporary',
     about: 'Kebiasaan meminjam kepada kerabat untuk membiayai pesta perkawinan, yang menjadi bahan kajian etnografi di Sirombu.',
-    today: 'Kami baru melihat ringkasan kajiannya, jadi rincian praktiknya belum kami uraikan.',
     sources: ['sFamasulo'],
   },
   bolaNafo: {
@@ -170,7 +169,7 @@ export const MORE_CUSTOMS = {
   sinandong: {
     name: 'Sinandong Asahan', community: 'Melayu Asahan', kind: 'contemporary',
     about: 'Karya budaya lisan Melayu dari pesisir Asahan.',
-    today: 'Tercatat sebagai Warisan Budaya Takbenda Indonesia (2018). Uraian tentang cara penyajiannya belum kami baca dari sumber yang cukup.',
+    today: 'Tercatat sebagai Warisan Budaya Takbenda Indonesia (2018).',
     sources: ['wbtbList'],
   },
 } satisfies Record<string, Custom>;
@@ -211,7 +210,7 @@ export const MORE_FOODS = {
     name: 'Kopi Sidikalang', from: 'Sidikalang, Dairi',
     about: 'Kopi dari dataran tinggi Dairi, dikenal terutama lewat robustanya; arabika juga ditanam.',
     ingredients: ['Biji kopi robusta atau arabika'],
-    context: 'Kopi Robusta Sidikalang memperoleh sertifikat Indikasi Geografis pada 2018 menurut sumber yang kami baca.',
+    context: 'Kopi Robusta Sidikalang memperoleh sertifikat Indikasi Geografis pada 2018.',
     sources: ['xKopiSidikalang'],
   },
   kopiMandailing: {
@@ -241,7 +240,7 @@ export const MORE_FOODS = {
     about: 'Urap Melayu dari pucuk pakis rebus yang diaduk dengan kelapa sangrai berbumbu.',
     ingredients: ['Pakis', 'Kelapa sangrai', 'Bumbu'],
     steps: ['Pakis direbus', 'Dicampur kelapa sangrai dan bumbu'],
-    context: 'Lazim mendampingi bubur pedas, terutama saat Ramadan. Satu sumber menyebutnya tercatat sebagai Kekayaan Intelektual Komunal dari Melayu Labuhanbatu; hidangan serupa juga dikenal di Serdang Bedagai, Asahan, dan Tanjungbalai.',
+    context: 'Lazim mendampingi bubur pedas, terutama saat Ramadan. Tercatat sebagai Kekayaan Intelektual Komunal Melayu Labuhanbatu; hidangan serupa juga dikenal di Serdang Bedagai, Asahan, dan Tanjungbalai.',
     sources: ['rAnyangPakis', 'rAnyangDeli'],
   },
   gulaiMasam: {
@@ -324,7 +323,7 @@ export const MORE_FOODS = {
     name: 'Mi rebus Tebing Tinggi', from: 'Tebing Tinggi',
     about: 'Sajian mi berkuah yang melekat pada kota ini.',
     ingredients: [],
-    context: 'Tercatat sebagai Warisan Budaya Takbenda Indonesia (2025). Bahan dan sejarahnya belum kami temukan dalam sumber yang cukup kuat.',
+    context: 'Tercatat sebagai Warisan Budaya Takbenda Indonesia (2025).',
     sources: ['wbtbList'],
   },
   ikanSale: {
@@ -338,7 +337,7 @@ export const MORE_FOODS = {
     name: 'Anyang babiat', from: 'Padang Bolak',
     about: 'Sajian yang disebut dalam kajian adat perkawinan Angkola di Padang Bolak.',
     ingredients: [],
-    context: 'Kajian itu mencatat sebagian keluarga tidak lagi menyajikannya karena dinilai bertentangan dengan ajaran agama. Tercatat sebagai Warisan Budaya Takbenda Indonesia (2025). Bahannya tidak kami uraikan karena baru melihat ringkasan.',
+    context: 'Kajian itu mencatat sebagian keluarga tidak lagi menyajikannya karena dinilai bertentangan dengan ajaran agama. Tercatat sebagai Warisan Budaya Takbenda Indonesia (2025).',
     sources: ['sAnyangBabiat', 'wbtbList'],
   },
   andaliman: {

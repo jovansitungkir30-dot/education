@@ -58,7 +58,7 @@ export const WEST: Record<string, Enrichment> = {
     places: [
       place('Candi Sipamutung', 'Situs arkeologi', 'Desa Siparau, Barumun Tengah, tepi Sungai Barumun', 'Biaro Buddha terbesar di kompleks Padang Lawas, dari bata. Halamannya berpagar bata berukuran sekitar 74 × 74 meter dengan satu candi induk setinggi sekitar 13 meter, enam perwara, dan 16 stupa. Diperkirakan dari abad ke-11.', 'Bukti utama jaringan keagamaan dan dagang di pedalaman Sumatra.', ['xSipamutung', 'sipamutung'], 'own:0'),
       place('Candi Tandihat', 'Situs arkeologi', 'Desa Tandihat, Barumun Tengah', 'Bagian dari gugusan percandian Padang Lawas yang tercantum sebagai objek wisata budaya.', 'Menunjukkan bahwa situsnya tersebar, bukan satu bangunan.', ['wPalas']),
-      place('Candi Sangkilon', 'Situs arkeologi', 'Desa Sangkilon, Lubuk Barumun', 'Biaro lain dalam gugusan yang sama. Kami belum punya rincian bangunannya.', 'Memperluas peta peninggalan di sepanjang Barumun.', ['wPalas']),
+      place('Candi Sangkilon', 'Situs arkeologi', 'Desa Sangkilon, Lubuk Barumun', 'Biaro lain dalam gugusan yang sama.', 'Memperluas peta peninggalan di sepanjang Barumun.', ['wPalas']),
       place('Pemandian Air Panas Paringgonan', 'Mata air panas', 'Desa Paringgonan, Ulu Barumun', 'Aek Milas yang tercantum sebagai wisata alam.', 'Ruang rekreasi warga di hulu Barumun.', ['wPalas']),
     ],
     traditions: [['marsialapari', 'komunitas', 'Adat Angkola dan Mandailing yang banyak di wilayah ini.'], ['mangupa', 'komunitas', 'Adat Angkola-Mandailing.'], ['dalihan', 'komunitas', 'Kerangka kekerabatan komunitas Batak setempat.']],
@@ -89,7 +89,7 @@ export const WEST: Record<string, Enrichment> = {
     places: [
       place('Kompleks Makam Mahligai', 'Situs arkeologi', 'Barus', 'Pemakaman kuno dengan nisan berinskripsi yang dikaji sebagai jejak Islam di Barus. Penanggalan awal Islam di sini masih diperdebatkan. Ziarah dan adab makam perlu dihormati.', 'Sumber penting untuk sejarah pelabuhan Barus.', ['mahligai'], 'tapanuli-tengah/mahligai'),
       place('Barus', 'Kota pelabuhan lama', 'Pesisir utara kabupaten', 'Nama Barus lekat dengan kamper, getah pohon Dryobalanops aromatica yang sejak lama diperdagangkan ke Timur Tengah.', 'Menempatkan pesisir ini dalam jaringan dagang Samudra Hindia.', ['xKapur', 'wTapteng'], 'own:0'),
-      place('Pulau Mursala', 'Pulau', 'Kecamatan Tapian Nauli, sekitar 22,5 km dari Pandan', 'Pulau sekitar 8.000 hektare, berbukit, berpantai pasir dan batu; dicapai dengan kapal melintasi Teluk Tapanuli. Foto menunjukkan pulau kecil di gugusan Mursala Kalimantung.', 'Gugusan pulau paling dikenal di Tapanuli Tengah.', ['xMursala'], 'tapanuli-tengah/mursala'),
+      place('Pulau Mursala', 'Pulau', 'Kecamatan Tapian Nauli, sekitar 22,5 km dari Pandan', 'Pulau sekitar 8.000 hektare, berbukit, berpantai pasir dan batu; dicapai dengan kapal melintasi Teluk Tapanuli.', 'Gugusan pulau paling dikenal di Tapanuli Tengah.', ['xMursala'], 'tapanuli-tengah/mursala'),
       place('Pulau Poncan', 'Pulau', 'Sekitar 7 km dari Sibolga', 'Pulau wisata di teluk. Asal namanya diceritakan dari istilah dagang masa penjajahan; itu penjelasan tutur, bukan hasil kajian bahasa.', 'Bagian sejarah dagang Teluk Tapanuli.', ['xPoncan']),
     ],
     traditions: [['gordang', 'komunitas', 'Dibawa komunitas Mandailing; tidak khas seluruh pesisir.']],
@@ -105,8 +105,8 @@ export const WEST: Record<string, Enrichment> = {
     places: [
       place('Teluk Tapian Nauli dari Tor Simarbarimbing', 'Panorama', 'Perbukitan di atas kota', 'Dari bukit terlihat kota yang terjepit antara lereng dan teluk, dengan pulau-pulau kecil di depannya.', 'Cara terbaik memahami mengapa kota ini hidup dari laut.', ['wSibolga'], 'own:0'),
       place('Pelabuhan perikanan', 'Pelabuhan', 'Pantai kota', 'Tempat kapal ikan bersandar. Hasil utamanya antara lain kerapu, tuna, kakap, kembung, layang, dan teri.', 'Urat nadi ekonomi kota.', ['wSibolga'], 'own:1'),
-      place('Pasar utama Sibolga', 'Pasar', 'Pusat kota', 'Pasar induk kota. Foto 2013 memperlihatkan keramaiannya.', 'Tempat hasil laut dan hasil darat dari sekitar teluk bertemu.', ['wSibolga'], 'kota-sibolga/pasar'),
-      place('Tangga Seratus', 'Landmark kota', 'Bukit dekat pusat kota', 'Tangga menuju titik pandang kota yang menjadi pilihan landmark atlas ini. Kami belum punya foto tangganya yang terverifikasi.', 'Penanda hubungan kota dengan lerengnya.', ['tanggaDetik', 'tanggaGnfi']),
+      place('Pasar utama Sibolga', 'Pasar', 'Pusat kota', 'Pasar induk kota.', 'Tempat hasil laut dan hasil darat dari sekitar teluk bertemu.', ['wSibolga'], 'kota-sibolga/pasar'),
+      place('Tangga Seratus', 'Landmark kota', 'Bukit dekat pusat kota', 'Tangga menuju titik pandang di atas kota.', 'Penanda hubungan kota dengan lerengnya.', ['tanggaDetik', 'tanggaGnfi']),
     ],
     traditions: [['gordang', 'komunitas', 'Dibawa komunitas Mandailing di kota; bukan khas Pesisir.']],
     foods: [['ikanPacak', 'daerah', 'Disebut makanan khas Sibolga.'], ['arsik', 'komunitas', 'Masakan komunitas Batak yang tinggal di kota.']],
@@ -119,8 +119,8 @@ export const WEST: Record<string, Enrichment> = {
     identity: 'Kabupaten di tengah-timur Pulau Nias, bagian dari tanah Ono Niha dengan rumah adat, megalit, dan Tari Maena.',
     terrain: ['Pulau Nias, Samudra Hindia', 'Perbukitan dan sungai', 'Rawan gempa'],
     places: [
-      place('Pantai Bozihona', 'Pantai', 'Desa Bozihona, Kecamatan Idanogawo', 'Disebut sebagai salah satu pantai yang dikenal di kabupaten ini. Keterangan yang kami lihat baru ringkasan pencarian, sehingga uraiannya singkat.', 'Wajah pesisir timur Kabupaten Nias.', ['sNiasWisata']),
-      place('Air Terjun Handro-handro', 'Air terjun', 'Kabupaten Nias (kecamatannya perlu dicek ulang)', 'Tercantum pada portal pemerintah kabupaten sebagai objek wisata. Sumber berbeda soal kecamatannya, dan halaman portalnya belum bisa kami buka penuh.', 'Bagian pedalaman kabupaten.', ['sNiasPemkab']),
+      place('Pantai Bozihona', 'Pantai', 'Desa Bozihona, Kecamatan Idanogawo', 'Disebut sebagai salah satu pantai yang dikenal di kabupaten ini.', 'Wajah pesisir timur Kabupaten Nias.', ['sNiasWisata']),
+      place('Air Terjun Handro-handro', 'Air terjun', 'Kabupaten Nias (kecamatannya perlu dicek ulang)', 'Tercantum pada portal pemerintah kabupaten sebagai objek wisata. Letak kecamatannya belum pasti.', 'Bagian pedalaman kabupaten.', ['sNiasPemkab']),
       place('Lanskap Pulau Nias dan gempa 2005', 'Konteks wilayah', 'Pulau Nias', 'Gempa besar 28 Maret 2005 merusak berat pulau ini, termasuk bangunan dan kehidupan warga.', 'Pemulihan sesudah gempa membentuk Nias masa kini dan membuat ketahanan rumah adat kayu diperhatikan.', ['niasQuake']),
     ],
     traditions: [['hoho', 'komunitas', 'Tradisi lisan Ono Niha.'], ['omoHada', 'komunitas', 'Arsitektur Ono Niha; bentuknya berbeda antarbagian pulau.']],
@@ -136,8 +136,8 @@ export const WEST: Record<string, Enrichment> = {
     places: [
       place('Desa Bawomataluo', 'Permukiman tradisional', 'Kecamatan Fanayama, di atas 324 mdpl', 'Desa dengan jalan batu lebar, deretan rumah adat, rumah besar raja (omo nifolasara), megalit, dan batu lompat. Diusulkan masuk daftar tentatif Warisan Dunia UNESCO pada 2009. Ini desa yang dihuni, bukan museum.', 'Salah satu permukiman adat paling utuh di Indonesia; menggelar pekan budaya, termasuk Bawomataluo Expo IV pada 2026.', ['xBawomataluo', 'rBawomataluoExpo'], 'pic:nias-house'),
       place('Omo Sebua', 'Arsitektur adat', 'Desa-desa adat Nias Selatan', 'Rumah kepala desa dengan tiang kayu besar dan atap curam yang bisa mencapai sekitar 16 meter. Dahulu akses masuknya sempit untuk pertahanan, dan konstruksinya dikenal tahan gempa.', 'Puncak keterampilan pertukangan kayu Nias.', ['xOmoSebua']),
-      place('Pantai Sorake', 'Selancar', 'Kecamatan Luahagundre Maniamolo', 'Pantai di sebelah Lagundri yang terkenal di kalangan peselancar; ombak terbaik disebut antara April dan September dan lomba internasional pernah digelar. Foto menunjukkan pantai saat surut.', 'Membuat Nias Selatan dikenal di dunia selancar.', ['xSorake'], 'nias-selatan/sorake'),
-      place('Desa Hilinawalö', 'Permukiman tradisional', 'Kabupaten Nias Selatan', 'Nama ini merujuk beberapa desa adat; Museum Pusaka Nias mencatat rumah adat, rumah besar, dan megalit di sana. Kami baru melihat ringkasan halamannya.', 'Mengingatkan bahwa warisan tidak hanya ada di Bawomataluo.', ['sMuseumNiasSites']),
+      place('Pantai Sorake', 'Selancar', 'Kecamatan Luahagundre Maniamolo', 'Pantai di sebelah Lagundri yang terkenal di kalangan peselancar; ombak terbaik disebut antara April dan September dan lomba internasional pernah digelar.', 'Membuat Nias Selatan dikenal di dunia selancar.', ['xSorake'], 'nias-selatan/sorake'),
+      place('Desa Hilinawalö', 'Permukiman tradisional', 'Kabupaten Nias Selatan', 'Nama ini merujuk beberapa desa adat; Museum Pusaka Nias mencatat rumah adat, rumah besar, dan megalit di sana.', 'Mengingatkan bahwa warisan tidak hanya ada di Bawomataluo.', ['sMuseumNiasSites']),
     ],
     traditions: [['faluaya', 'daerah', 'Tari perang yang tercatat dari Nias Selatan.'], ['famato', 'daerah', 'Upacara masyarakat Maenamölö di Nias Selatan.'], ['hoho', 'komunitas', 'Hoho mengiringi tari perang dan daur hidup.']],
     foods: [['gowi', 'luas', 'Pangan Nias lintas wilayah.'], ['lehedalo', 'luas', 'Masakan Nias lintas wilayah.']],
@@ -168,7 +168,7 @@ export const WEST: Record<string, Enrichment> = {
     places: [
       place('Kepulauan Hinako', 'Gugusan pulau', 'Kecamatan Sirombu', 'Delapan pulau kecil, antara lain Hinako, Bawa, Asu, Imana, dan Bogi, berpantai putih, berkarang, dan ditanami kelapa. Sebagian tak berpenghuni. Ombak Pulau Bawa dikenal dunia selancar sejak liputan 1994.', 'Identitas bahari Nias Barat.', ['wNibar', 'xHinako']),
       place('Rumah adat dan megalit Sisarahili', 'Permukiman tradisional', 'Desa Sisarahili', 'Rumah adat beratap rumbia berdampingan dengan arca batu.', 'Warisan arsitektur dan batu yang hidup di tengah kampung.', ['wNibar', 'sMuseumNiasSites'], 'nias-barat/sisarahili'),
-      place('Situs Onolimbu', 'Rumah adat dan megalit', 'Desa Onolimbu, Sirombu', 'Disebut sebagai lokasi rumah adat dan peninggalan megalit. Keterangan yang kami lihat baru ringkasan.', 'Tujuan budaya di pesisir Sirombu.', ['sMuseumNiasSites']),
+      place('Situs Onolimbu', 'Rumah adat dan megalit', 'Desa Onolimbu, Sirombu', 'Disebut sebagai lokasi rumah adat dan peninggalan megalit.', 'Tujuan budaya di pesisir Sirombu.', ['sMuseumNiasSites']),
       place('Pelabuhan nelayan Sirombu', 'Pesisir', 'Sirombu', 'Tempat nelayan mendaratkan tangkapan dan penghubung ke pulau-pulau.', 'Gerbang laut Nias Barat.', ['rGurita', 'wNibar']),
     ],
     traditions: [['famasulo', 'daerah', 'Kajiannya berlokasi di Sirombu.'], ['bolaNafo', 'daerah', 'Dikaji di Desa Fadorosifulubanua, Mandrehe Barat.'], ['hoho', 'komunitas', 'Tradisi lisan Ono Niha.']],
@@ -190,7 +190,7 @@ export const WEST: Record<string, Enrichment> = {
     traditions: [['hoho', 'komunitas', 'Tradisi lisan Ono Niha.'], ['omoHada', 'daerah', 'Rumah adat masih ada di Tumöri.']],
     foods: [['gowi', 'luas', 'Pangan Nias lintas wilayah.'], ['hambaeNititi', 'luas', 'Lauk Nias lintas wilayah.'], ['lehedalo', 'luas', 'Masakan Nias lintas wilayah.']],
     life: [
-      topic('Pasar di pintu masuk pulau', 'Kota ini punya pelabuhan dan bandara yang menjadi pintu masuk Pulau Nias. Foto memperlihatkan los pasarnya yang ramai.', 'Barang dan orang dari seluruh pulau bertemu di sini.', ['wGunungsitoli'], 'kota-gunungsitoli/pasar'),
+      topic('Pasar di pintu masuk pulau', 'Kota ini punya pelabuhan dan bandara yang menjadi pintu masuk Pulau Nias.', 'Barang dan orang dari seluruh pulau bertemu di sini.', ['wGunungsitoli'], 'kota-gunungsitoli/pasar'),
       topic('Salam Ya’ahowu', 'Ya’ahowu menjadi salam khas Nias yang juga dipakai sebagai nama pesta dan taman. Ya’ahowu tercatat sebagai warisan budaya takbenda pada 2025.', 'Salam sehari-hari mengandung doa baik bagi lawan bicara.', ['wbtbList', 'wGunungsitoli']),
       topic('Pertanian dan laut', 'Sebagian besar warga bekerja di pertanian, perkebunan, kehutanan, perikanan, dan perdagangan. Padi sawah tanaman pangan terbesar; banyak yang menanam ubi jalar untuk daunnya sebagai pakan ternak. Data ini dari sekitar 2012.', 'Status kota tidak menghapus akar agraris.', ['wGunungsitoli']),
     ],

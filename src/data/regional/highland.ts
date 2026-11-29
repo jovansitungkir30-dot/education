@@ -68,7 +68,7 @@ export const HIGHLAND: Record<string, Enrichment> = {
     life: [
       topic('Lumbung pangan provinsi', 'Pada 2020 Simalungun menghasilkan padi, jagung, dan ubi kayu terbesar di Sumatra Utara, di samping karet, sawit, kopi, teh, dan aren.', 'Skala pertanian memberi bahan bagi pesta panen dan dapur warga.', ['wSimalungun']),
       topic('Rondang Bintang: pesta di bawah purnama', 'Pesta syukur ini diadakan sesudah panen raya atau sebagai ajang muda-mudi berkenalan, pada malam terang bulan. Sejak 1981 menjadi agenda wisata tahunan yang bergilir antarkecamatan.', 'Tradisi kampung berubah menjadi acara kabupaten tanpa melepas hubungan dengan panen.', ['xRondang']),
-      topic('Acara adat di rumah keluarga', 'Foto memperlihatkan keluarga Simalungun dalam acara adat sesudah pernikahan. Susunan dan tata caranya mengikuti keluarga masing-masing.', 'Adat paling sering hidup di ruang keluarga, bukan panggung.', ['simalungunAdat'], 'simalungun/adat'),
+      topic('Acara adat di rumah keluarga', 'Acara adat sesudah pernikahan digelar di rumah keluarga, dengan tata cara yang mengikuti keluarga masing-masing.', 'Adat paling sering hidup di ruang keluarga, bukan panggung.', ['simalungunAdat'], 'simalungun/adat'),
     ],
   },
   'kota-pematangsiantar': {
@@ -99,7 +99,7 @@ export const HIGHLAND: Record<string, Enrichment> = {
     foods: [['tipatipa', 'daerah', 'Sumber menyebut asalnya dari Porsea.'], ['sangsang', 'komunitas', 'Masakan adat Batak.']],
     life: [
       topic('Sawah, kebun, dan keramba', 'Sebagian besar warga bertani; Toba sentra padi dan jagung, kopi tanaman rakyat terluas, dan ikan dibudidayakan di kolam, sawah, serta jaring apung selain ditangkap di danau.', 'Danau dan dataran tinggi sama-sama menjadi dapur.', ['wToba']),
-      topic('Pasar bergilir', 'Pasar mingguan (onan) tersebar di hampir semua kecamatan dengan hari yang berbeda-beda. Foto arsip memperlihatkan los pasar di Balige.', 'Hari pasar mengatur ritme jual beli dan pertemuan antarkampung.', ['wToba'], 'own:0'),
+      topic('Pasar bergilir', 'Pasar mingguan (onan) tersebar di hampir semua kecamatan dengan hari yang berbeda-beda.', 'Hari pasar mengatur ritme jual beli dan pertemuan antarkampung.', ['wToba'], 'own:0'),
       topic('Menenun sebagai industri rumah', 'Pada 2016 usaha sandang dan kulit merupakan jenis industri kecil terbanyak, terutama di Uluan dan Tampahan.', 'Tenun bukan hanya warisan; ia pekerjaan sehari-hari.', ['wToba'], 'pic:ulos-weaving'),
     ],
   },
@@ -116,7 +116,7 @@ export const HIGHLAND: Record<string, Enrichment> = {
     traditions: [['gorga', 'komunitas', 'Ragam hias rumah Batak Toba.'], ['pustaha', 'daerah', 'Pustaha laklak termasuk koleksi museum di Simanindo.'], ['parmalim', 'luas', 'Sumber menyebut penghayat Malim tersebar antara lain di Samosir.']],
     foods: [['sasagun', 'luas', 'Camilan masyarakat Batak.'], ['andaliman', 'luas', 'Bumbu masakan Batak.']],
     life: [
-      topic('Sawah di antara tebing', 'Di Ronggur Ni Huta, petak sawah terhampar di dasar lembah yang diapit tebing, dengan rumah-rumah di tepinya, seperti terlihat pada foto. Kami belum punya sumber tertulis tentang cara warga mengelolanya.', 'Pariwisata bukan satu-satunya wajah pulau; lahan pangan tetap bagian dari lanskapnya.', ['wSamosir'], 'samosir/sawah'),
+      topic('Sawah di antara tebing', 'Di Ronggur Ni Huta, petak sawah terhampar di dasar lembah yang diapit tebing, dengan rumah-rumah di tepinya.', 'Pariwisata bukan satu-satunya wajah pulau; lahan pangan tetap bagian dari lanskapnya.', ['wSamosir'], 'samosir/sawah'),
       topic('Kampung Ulos Huta Raja', 'Di Pangururan, kampung penenun ditata dan diresmikan pada 2022 bersama Huta Siallagan sebagai wisata adat.', 'Penenun mendapat ruang kerja sekaligus pengunjung; makna adat ulos tidak sama dengan suvenir.', ['wSamosir'], 'pic:ulos-weaving'),
       topic('Rumah dengan ukiran gorga', 'Rumah Batak Toba berhias gorga tiga warna masih terlihat di kampung-kampung.', 'Rumah menjadi penanda keluarga dan marga.', ['xGorga'], 'pic:gorga-house'),
     ],
@@ -134,7 +134,7 @@ export const HIGHLAND: Record<string, Enrichment> = {
     foods: [['andaliman', 'daerah', 'Andaliman tercatat sebagai komoditas kabupaten.']],
     life: [
       topic('Hutan kemenyan', 'Kemenyan disadap dengan melukai kulit batang lalu menunggu getahnya mengeras. Data 2007 yang dikutip mencatat sekitar 5.235 hektare lahan kemenyan. Sejumlah komunitas adat berjuang mempertahankan hutan kemenyan mereka.', 'Nafkah, hutan, dan hak adat saling terkait.', ['wHumbahas', 'rKemenyan', 'sHaminjon'], 'haminjon'),
-      topic('Petani kopi dan cabai', 'Mayoritas warga bertani. Kopi menjadi komoditas terbesar, disusul sayur dan cabai; angka yang kami baca berasal dari 2007.', 'Ketinggian menentukan tanaman yang bisa hidup.', ['wHumbahas']),
+      topic('Petani kopi dan cabai', 'Mayoritas warga bertani. Kopi menjadi komoditas terbesar, disusul sayur dan cabai; angkanya dari 2007.', 'Ketinggian menentukan tanaman yang bisa hidup.', ['wHumbahas']),
       topic('Dua komunitas', 'Batak Toba menjadi mayoritas, sedangkan wilayah Pakkat, Parlilitan, dan Tarabintang punya komunitas Pakpak yang besar.', 'Satu kabupaten tidak berarti satu adat.', ['wHumbahas']),
     ],
   },
@@ -143,8 +143,8 @@ export const HIGHLAND: Record<string, Enrichment> = {
     terrain: ['Lembah Silindung', 'Perbukitan', 'Tepi Danau Toba di Muara'],
     places: [
       place('Salib Kasih', 'Wisata rohani', 'Bukit Siatas Barita, sekitar 2 km dari Tarutung', 'Monumen yang dibangun sejak 1993 dan diresmikan 1997 untuk mengenang misionaris Jerman I.L. Nommensen, di tempat beliau diceritakan memandang Lembah Silindung. Nommensen tiba di Barus pada 1861.', 'Penanda sejarah penyebaran Kristen di Tano Batak.', ['xSalibKasih', 'salibKasih'], 'own:0'),
-      place('Panatapan Huta Ginjang', 'Titik pandang', 'Desa Huta Ginjang, Kecamatan Muara', 'Titik untuk melihat Danau Toba dari ketinggian. Foto memperlihatkan jalan desa dan sawah di kawasan ini, bukan panorama danaunya.', 'Wajah Tapanuli Utara di tepi danau.', ['wTaput'], 'tapanuli-utara/huta-ginjang'),
-      place('Pemandian Air Soda Sirara', 'Mata air', 'Kecamatan Tarutung', 'Kolam mata air yang airnya bergelembung seperti air soda. Klaim bahwa hanya ada dua tempat serupa di dunia tidak kami anggap terbukti.', 'Fenomena alam yang menjadi bagian identitas Tarutung.', ['wTaput'], 'tapanuli-utara/air-soda'),
+      place('Panatapan Huta Ginjang', 'Titik pandang', 'Desa Huta Ginjang, Kecamatan Muara', 'Titik untuk melihat Danau Toba dari ketinggian.', 'Wajah Tapanuli Utara di tepi danau.', ['wTaput'], 'tapanuli-utara/huta-ginjang'),
+      place('Pemandian Air Soda Sirara', 'Mata air', 'Kecamatan Tarutung', 'Kolam mata air yang airnya bergelembung seperti air soda.', 'Fenomena alam yang menjadi bagian identitas Tarutung.', ['wTaput'], 'tapanuli-utara/air-soda'),
       place('Sopo Partungkoan', 'Gedung budaya', 'Tarutung', 'Gedung kesenian dan kebudayaan daerah yang tercantum sebagai tempat wisata.', 'Ruang kegiatan budaya masa kini.', ['wTaput']),
     ],
     traditions: [['gorga', 'komunitas', 'Ragam hias rumah Batak Toba.'], ['opera', 'komunitas', 'Pertunjukan Batak Toba.']],
