@@ -2,6 +2,7 @@
  * Shared catalogues of food and of cultural practices. An area links to an entry with the reason for the
  * link, so the same food or tradition is written once and never silently claimed by a single area.
  */
+import { MORE_CUSTOMS, MORE_FOODS } from './heritage-more';
 import type { SourceId } from './sources';
 import type { Knowledge } from './types';
 
@@ -20,6 +21,7 @@ export interface Food {
 }
 
 export const FOODS = {
+  ...MORE_FOODS,
   arsik: {
     name: 'Arsik', from: 'Masyarakat Batak, lekat dengan kawasan Danau Toba',
     about: 'Ikan berbumbu kuning yang dimasak sampai hampir kering. Namanya dikaitkan dengan “mangarsik”, yaitu mengguyur ikan dengan kuah selagi dimasak.',
@@ -200,6 +202,7 @@ export interface Custom {
 }
 
 export const CUSTOMS = {
+  ...MORE_CUSTOMS,
   tortor: {
     name: 'Tortor', community: 'Berbagai komunitas Batak', kind: 'tradition',
     about: 'Tarian seremonial yang ditarikan bersama musik gondang atau gordang. Menarikannya disebut manortor, dan gerakannya menjadi cara berkomunikasi antarpeserta upacara.',
