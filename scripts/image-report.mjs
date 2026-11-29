@@ -51,7 +51,7 @@ Dibuat otomatis oleh \`node scripts/image-report.mjs\`.
 - **Sebelum**: jumlah gambar unik di halaman wilayah sebelum pencarian ini (termasuk gambar hidangan dan tradisi bersama).
 - **Foto daerah**: foto yang melekat pada materi daerah itu, tanpa ilustrasi dan tanpa gambar bersama. Sebagian berupa materi komunitas atau foto arsip.
 - **Bersama/ilustrasi**: gambar hidangan atau tradisi yang dipakai lintas wilayah, ditambah foto berlabel ilustrasi.
-- **Slot terisi**: kartu tempat, cerita, tradisi, dan kuliner yang punya foto. Sisanya memakai gambar pengganti bertanda "Ilustrasi".
+- **Slot terisi**: kartu tempat, cerita, tradisi, dan kuliner yang punya foto. Sisanya disembunyikan dari halaman sampai ada fotonya.
 - Peringkat hanya menghitung foto daerah: 20+ sangat baik, 10–19 baik, 5–9 sedang, di bawah 5 terbatas. Peringkat tidak menilai mutu foto.
 
 | Wilayah | Sebelum | Foto daerah | Bersama/ilustrasi | Landmark | Bentang alam | Tradisi | Kuliner | Kehidupan | Sejarah dan benda | Slot terisi | Peringkat |
@@ -79,9 +79,8 @@ ${count(licences)}
 - \`verification: koordinat\` berarti koordinat berkas berada di dalam batas wilayah. \`keterangan\` berarti bersandar pada kategori dan deskripsi pengunggah.
 - Foto dicek secara visual terhadap keterangannya. Tidak ada pengecekan lapangan dan belum ada tinjauan ahli.
 - Kredit tampil di bawah foto, di penampil foto, dan di panel "Sumber & Kredit".
-- Gambar di \`public/illustrations\` digambar oleh \`scripts/make-illustrations.py\`.
 
-## Slot yang masih memakai gambar pengganti
+## Entri yang disembunyikan karena belum ada foto
 ${gaps.join('\n\n')}
 `);
 console.log('slots', totals.slots, 'with photo', totals.slots - totals.empty);

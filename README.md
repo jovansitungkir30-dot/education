@@ -36,11 +36,12 @@ research target. `python scripts/header-images.py` rebuilds missing header backd
 | File | What to edit there |
 | --- | --- |
 | `src/data/gallery-photos.json` | Collected photos with full provenance (`public/assets/regions/<area>/<category>`) |
-| `src/data/fallbacks.ts` | Substitute pictures: similar scenery for waterfalls and beaches, drawn illustrations otherwise |
-| `scripts/make-illustrations.py` | Draws `public/illustrations` |
 
-`node scripts/missing-pictures.mjs` lists slots without a real photo. `node scripts/image-report.mjs` writes
-`docs/image-coverage.md`. Substitutes are always badged "Ilustrasi" and are never captioned as the real object.
+Area pages and quizzes list only places, stories, traditions, and dishes that have a picture (`shownArea` in
+`src/data/media.ts`). Hidden entries stay in the data and appear once a picture is added.
+`node scripts/missing-pictures.mjs` lists them and `node scripts/image-report.mjs` writes `docs/image-coverage.md`.
+Photos of a similar object are badged "Ilustrasi" and captioned as what they actually show.
+`public/illustrations/lanskap.svg` is only the backup for an image file that fails to load.
 
 ## Pages
 
