@@ -57,7 +57,7 @@ export default function About() {
           </details>
           <details className="border-t border-ink/15">
             <summary className="min-h-11 cursor-pointer py-3 font-extrabold">Data peta dan huruf</summary>
-            <p className="mt-0 text-sm">Batas wilayah: geoBoundaries (sumber BPS, WFP, OCHA ROAP; data 2020), CC BY 3.0 IGO, disederhanakan. Citra peta: Sentinel-2 cloudless 2016, https://s2maps.eu oleh EOX IT Services GmbH (memuat data Copernicus Sentinel 2016 &amp; 2017 yang dimodifikasi), CC BY 4.0; warna diubah, awan diredam, dan laut digambar ulang. Ketinggian: AWS Terrain Tiles (Mapzen; SRTM, USGS). Huruf: Fraunces dan Manrope (SIL Open Font License).</p>
+            <p className="mt-0 text-sm">Batas wilayah: geoBoundaries (sumber BPS, WFP, OCHA ROAP; data 2020), CC BY 3.0 IGO, disederhanakan. Citra peta: Sentinel-2 cloudless 2016, https://s2maps.eu oleh EOX IT Services GmbH (memuat data Copernicus Sentinel 2016 &amp; 2017 yang dimodifikasi), CC BY 4.0; warna diubah, awan diredam, dan laut digambar ulang. Latar header halaman wilayah dipotong dari citra yang sama dengan bagian terang diredam. Ketinggian: AWS Terrain Tiles (Mapzen; SRTM, USGS). Huruf: Fraunces dan Manrope (SIL Open Font License).</p>
           </details>
           <p className="mb-0">Anda bagian dari salah satu komunitas ini dan menemukan yang keliru? Pengetahuan Anda patut diutamakan dalam perbaikan.</p>
         </section>
