@@ -5,6 +5,10 @@
  * which does NOT make it exclusive to, or typical of, the whole area.
  */
 import type { CustomId, FoodId } from './heritage';
+import { EAST } from './regional/east';
+import { HIGHLAND } from './regional/highland';
+import type { Enrichment } from './regional/types';
+import { WEST } from './regional/west';
 import type { SourceId } from './sources';
 import type { Knowledge } from './types';
 
@@ -43,7 +47,7 @@ export interface Topic {
   photo?: string;
 }
 
-export interface AreaContent {
+interface BaseContent {
   /** What makes this area worth opening, in its own words. */
   lead: string;
   people: { text: string; sources: SourceId[] };
@@ -57,7 +61,7 @@ const m = (when: string, title: string, text: string, kind: Knowledge, ...source
 const people = (text: string, ...sources: SourceId[]) => ({ text, sources });
 const sight = (name: string, text: string, ...sources: SourceId[]): Sight => ({ name, text, sources });
 
-export const AREAS: Record<string, AreaContent> = {
+const BASE: Record<string, BaseContent> = {
   asahan: {
     lead: 'Dari air terjun di hulu sampai pesisir Selat Malaka, Asahan tumbuh bersama sungainya: jalur dagang, pusat kesultanan, lalu salah satu kantong perkebunan besar Sumatra Timur.',
     people: people('Orang Melayu disebut sebagai penduduk asli, banyak tinggal di pesisir. Kabupaten ini majemuk: ada berbagai komunitas Batak (termasuk Batak Pardembanan di Bandar Pasir Mandoge), Tionghoa, dan Jawa, yang jumlahnya terbanyak.', 'wAsahan'),
@@ -483,3 +487,17 @@ export const AREAS: Record<string, AreaContent> = {
     places: [sight('Deretan penjual lemang', 'Satu ruas jalan menjadi pusat penjualan lemang.', 'wTebing')],
   },
 };
+
+export type AreaContent = BaseContent & Required<Pick<Enrichment, 'identity' | 'terrain' | 'life'>>;
+
+const EXTRA: Record<string, Enrichment> = { ...EAST, ...HIGHLAND, ...WEST };
+
+/** Appends links, letting the newer entry win when both name the same item. */
+const merge = <T>(base: Link<T>[], extra: Link<T>[] = []) => [...base.filter(([id]) => !extra.some(([x]) => x === id)), ...extra];
+
+export const AREAS: Record<string, AreaContent> = Object.fromEntries(
+  Object.entries(BASE).map(([id, b]) => {
+    const x = EXTRA[id];
+    return [id, { ...b, identity: x.identity, terrain: x.terrain, life: x.life, places: x.places, traditions: merge(b.traditions, x.traditions), foods: merge(b.foods, x.foods) }];
+  }),
+);
