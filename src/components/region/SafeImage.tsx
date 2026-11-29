@@ -29,8 +29,3 @@ function Image({ alt, src, backup = BACKUP, className = '', ...rest }: Props) {
 export default function SafeImage(props: Props) {
   return <Image key={props.src} {...props} />;
 }
-
-/** Small mark on any picture that is not a photograph of the thing named. */
-export function IllustrationBadge() {
-  return <span className="pointer-events-none absolute top-1.5 left-1.5 rounded bg-forest-950/85 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider text-gold-300 uppercase">Ilustrasi</span>;
-}

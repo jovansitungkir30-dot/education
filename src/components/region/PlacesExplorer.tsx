@@ -4,7 +4,7 @@ import type { Sight } from '../../data/area-content';
 import { placePictures, type MediaItem } from '../../data/media';
 import { SourceLinks } from '../ui';
 import { Figure } from './Lightbox';
-import SafeImage, { IllustrationBadge } from './SafeImage';
+import SafeImage from './SafeImage';
 
 function Pictures({ items }: { items: MediaItem[] }) {
   const [at, setAt] = useState(0);
@@ -56,7 +56,6 @@ export default function PlacesExplorer({ areaId, places }: { areaId: string; pla
             <li key={p.name} className="list-none">
               <button type="button" aria-pressed={i === at} onClick={() => pick(i)} className={`relative flex h-full w-full cursor-pointer flex-col overflow-hidden rounded-md border-2 bg-white/70 text-left transition ${i === at ? 'border-terracotta-500 shadow-lg' : 'border-transparent hover:border-ink/30'}`}>
                 <SafeImage src={`./${thumb.file}`} alt="" className="block aspect-[4/3] w-full object-cover" />
-                {thumb.relation === 'ilustrasi' && <IllustrationBadge />}
                 <span className="block grow p-2.5">
                   <span className="block font-display text-lg leading-tight">{p.name}</span>
                   {p.kind && <span className="mt-1 block text-xs opacity-70">{p.kind}</span>}

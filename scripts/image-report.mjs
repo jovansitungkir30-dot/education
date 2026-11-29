@@ -49,12 +49,12 @@ writeFileSync('docs/image-coverage.md', `# Cakupan gambar per wilayah
 Dibuat otomatis oleh \`node scripts/image-report.mjs\`.
 
 - **Sebelum**: jumlah gambar unik di halaman wilayah sebelum pencarian ini (termasuk gambar hidangan dan tradisi bersama).
-- **Foto daerah**: foto yang melekat pada materi daerah itu, tanpa ilustrasi dan tanpa gambar bersama. Sebagian berupa materi komunitas atau foto arsip.
-- **Bersama/ilustrasi**: gambar hidangan atau tradisi yang dipakai lintas wilayah, ditambah foto berlabel ilustrasi.
+- **Foto daerah**: foto yang melekat pada materi daerah itu, tanpa foto pembanding dan tanpa gambar bersama. Sebagian berupa materi komunitas atau foto arsip.
+- **Bersama/pembanding**: gambar hidangan atau tradisi yang dipakai lintas wilayah, ditambah foto objek sejenis atau tempat lain.
 - **Slot terisi**: kartu tempat, cerita, tradisi, dan kuliner yang punya foto. Sisanya disembunyikan dari halaman sampai ada fotonya.
 - Peringkat hanya menghitung foto daerah: 20+ sangat baik, 10–19 baik, 5–9 sedang, di bawah 5 terbatas. Peringkat tidak menilai mutu foto.
 
-| Wilayah | Sebelum | Foto daerah | Bersama/ilustrasi | Landmark | Bentang alam | Tradisi | Kuliner | Kehidupan | Sejarah dan benda | Slot terisi | Peringkat |
+| Wilayah | Sebelum | Foto daerah | Bersama/pembanding | Landmark | Bentang alam | Tradisi | Kuliner | Kehidupan | Sejarah dan benda | Slot terisi | Peringkat |
 | --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --- |
 ${table}
 

@@ -5,7 +5,7 @@ import { CUSTOMS, FOODS, type Custom, type CustomId, type Food, type FoodId } fr
 import { HERITAGE_PHOTOS } from '../../data/media';
 import { KindTag, SourceLinks } from '../ui';
 import { Figure } from './Lightbox';
-import SafeImage, { IllustrationBadge } from './SafeImage';
+import SafeImage from './SafeImage';
 
 /** Picture cards. */
 function Picker({ ids, names, at, onPick, label }: { ids: string[]; names: string[]; at: number; onPick: (i: number) => void; label: string }) {
@@ -16,7 +16,6 @@ function Picker({ ids, names, at, onPick, label }: { ids: string[]; names: strin
         return (
           <button key={id} type="button" aria-pressed={i === at} onClick={() => onPick(i)} className={`relative flex cursor-pointer flex-col overflow-hidden rounded-lg border-2 bg-white/70 text-left transition ${i === at ? 'border-terracotta-500 shadow-lg' : 'border-transparent hover:border-ink/30'}`}>
             <SafeImage src={`./${photo.file}`} alt="" className="block aspect-[4/3] w-full object-cover" />
-            {photo.relation === 'ilustrasi' && <IllustrationBadge />}
             <span className="block grow px-2.5 py-2 text-sm leading-tight font-extrabold">{names[i]}</span>
           </button>
         );

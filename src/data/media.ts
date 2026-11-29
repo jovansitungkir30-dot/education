@@ -16,7 +16,7 @@ export const RELATIONS: Record<Relation, { label: string; hint: string }> = {
   objek: { label: 'Objek yang dibahas', hint: 'Memperlihatkan landmark atau benda yang dibahas, atau bagiannya.' },
   wilayah: { label: 'Suasana wilayah', hint: 'Diambil di wilayah ini, tetapi bukan foto landmarknya.' },
   arsip: { label: 'Foto arsip', hint: 'Foto lama. Keadaan sekarang bisa sudah berbeda.' },
-  ilustrasi: { label: 'Ilustrasi', hint: 'Subjeknya berkaitan, tetapi difoto di tempat lain atau tempatnya tidak diketahui.' },
+  ilustrasi: { label: 'Foto terkait', hint: 'Subjeknya berkaitan, tetapi difoto di tempat lain atau tempatnya tidak diketahui.' },
   komunitas: { label: 'Materi komunitas', hint: 'Berasal dari halaman komunitas terkait. Belum tentu diambil di wilayah ini.' },
 };
 

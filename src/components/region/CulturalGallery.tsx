@@ -5,7 +5,7 @@
 import { useState } from 'react';
 import { GALLERY_CATEGORIES, type GalleryCategory, type GalleryItem } from '../../data/media';
 import Lightbox from './Lightbox';
-import SafeImage, { IllustrationBadge } from './SafeImage';
+import SafeImage from './SafeImage';
 
 const STEP = 12;
 
@@ -20,7 +20,6 @@ function Tile({ item, onOpen, lead = false }: { item: GalleryItem; onOpen: () =>
           height={item.height}
           className={`block w-full transition-transform duration-500 hover:scale-[1.03] ${lead ? 'max-h-[32rem] object-cover' : 'h-auto'}`}
         />
-        {item.relation === 'ilustrasi' && <IllustrationBadge />}
       </button>
       <figcaption className="mt-2 border-l-2 border-gold-500 pl-3">
         <span className="block text-[11px] font-extrabold tracking-wider text-terracotta-700 uppercase">{GALLERY_CATEGORIES[item.category]}{item.relation === 'arsip' ? ' · Arsip' : ''}</span>

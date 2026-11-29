@@ -11,7 +11,7 @@ import { href } from '../lib/router';
 const MORE = [
   'Banyak materi berasal dari ensiklopedia dan pers. Status tertera pada tiap sumber.',
   'Kelengkapan materi tiap wilayah belum sama.',
-  'Gambar bertanda “Ilustrasi” bukan foto objek yang dibahas.',
+  'Sebagian foto memperlihatkan objek sejenis atau tempat lain. Baca keterangan di bawah foto.',
   'Empat pilihan landmark masih lemah dasarnya: Labuhanbatu, Labuhanbatu Utara, Nias Utara, dan Serdang Bedagai.',
   'Belum ada rekaman musik tradisional berlisensi terbuka. Bunyi alat musik disintesis; rekaman asli yang ada hanya pelafalan kata.',
   'Batas wilayah (data 2020) disederhanakan, bukan untuk hukum atau navigasi. Relief diperbesar sekitar 11 kali; garis putus-putus bukan jalan.',

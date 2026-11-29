@@ -40,7 +40,7 @@ research target. `python scripts/header-images.py` rebuilds missing header backd
 Area pages and quizzes list only places, stories, traditions, and dishes that have a picture (`shownArea` in
 `src/data/media.ts`). Hidden entries stay in the data and appear once a picture is added.
 `node scripts/missing-pictures.mjs` lists them and `node scripts/image-report.mjs` writes `docs/image-coverage.md`.
-Photos of a similar object are badged "Ilustrasi" and captioned as what they actually show.
+Photos of a similar object carry no badge, so their caption must say what they actually show.
 `public/illustrations/lanskap.svg` is only the backup for an image file that fails to load.
 
 ## Pages

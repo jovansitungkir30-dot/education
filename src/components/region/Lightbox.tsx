@@ -1,7 +1,7 @@
 /** Shared photo viewer: uncropped picture with caption, credit, and provenance. Arrow keys move between items. */
 import { useEffect, useRef, useState } from 'react';
 import type { MediaItem } from '../../data/media';
-import SafeImage, { IllustrationBadge } from './SafeImage';
+import SafeImage from './SafeImage';
 
 export function Attribution({ item }: { item: MediaItem }) {
   if (!item.page) return <span className="text-xs leading-snug opacity-75">Gambar buatan RuangNusantara</span>;
@@ -65,7 +65,6 @@ export function Figure({ item, className = '', imgClass = 'aspect-[4/3]' }: { it
     <figure className={`m-0 ${className}`}>
       <button type="button" className="relative block w-full cursor-zoom-in overflow-hidden rounded-md bg-ink/10" onClick={() => setAt(0)} aria-label={`Perbesar foto: ${item.alt}`}>
         <SafeImage src={`./${item.file}`} alt={item.alt} className={`block w-full object-cover transition-transform duration-500 hover:scale-[1.03] ${imgClass}`} />
-        {item.relation === 'ilustrasi' && <IllustrationBadge />}
       </button>
       <figcaption className="mt-2 border-l-2 border-gold-500 pl-3">
         <span className="block text-sm leading-snug">{item.alt}</span>
