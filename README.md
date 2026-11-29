@@ -15,6 +15,22 @@ npm run preview   # serve the production build
 
 `dist/` can be hosted on any static host. Routing uses URL hashes, so no server rewrites are needed.
 
+## Area page content
+
+| File | What to edit there |
+| --- | --- |
+| `src/data/regional/{east,highland,west}.ts` | Per area: identity, landscape tags, places, daily-life stories, and extra tradition and food links |
+| `src/data/heritage-more.ts` | Added food and tradition entries |
+| `src/data/research-sources.ts` | References: pages that were read, and pages seen only as search summaries |
+| `src/data/atlas-photos.json` | Added photos with author, licence, and source page (`public/images/atlas`) |
+
+A link's basis is `daerah` (a source names the area), `komunitas` (through a community living there), or
+`luas` (a wider practice, not exclusive to the area).
+
+`node scripts/audit-content.mjs` reports counts per area, unresolved or uncredited pictures, and areas below the
+research target. `python scripts/header-images.py` rebuilds missing header backdrops in `public/headers`
+(Sentinel-2 cloudless 2016 by EOX, CC BY 4.0, contains modified Copernicus Sentinel data; highlights damped).
+
 ## Pages
 
 | Route | Contents |
@@ -104,6 +120,9 @@ Leave a topic out when it has not been researched; the interface lists it as a g
   and, ideally, by members of the communities described.
 - Angkola is thinly covered. Many references have still only been seen as search summaries. Several university PDFs
   could not be text-extracted, so what rests on them stays marked that way.
+- The "why it matters" and "connection to local identity" lines are editorial readings, not sourced statements.
+- Several areas remain below three traditions or dishes; run the audit script for the list. They were not padded.
+- Many places are known only from a government or encyclopedia listing and have no photo.
 - Much of the area content rests on Indonesian Wikipedia articles whose text was retrieved and read. Treat them as
   a starting point: check their references, and prefer official, academic or community sources when revising.
 - Instrument shapes follow the cited descriptions loosely; pitches and timbres are invented.
