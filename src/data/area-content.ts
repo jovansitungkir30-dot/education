@@ -16,13 +16,31 @@ export interface Moment {
   sources: SourceId[];
 }
 
-export type Basis = 'daerah' | 'komunitas';
+/**
+ * `daerah`: a source names this area. `komunitas`: a source ties it to a community living here.
+ * `luas`: also practised or eaten here, across a wider region, and not exclusive to this area.
+ */
+export type Basis = 'daerah' | 'komunitas' | 'luas';
 export type Link<T> = [id: T, basis: Basis, why: string];
 
 export interface Sight {
   name: string;
+  kind?: string;
+  /** Location within the area, as precisely as the source gives it. */
+  where?: string;
   text: string;
+  why?: string;
   sources: SourceId[];
+  photo?: string;
+}
+
+export interface Topic {
+  title: string;
+  text: string;
+  /** How this connects to local identity. */
+  link: string;
+  sources: SourceId[];
+  photo?: string;
 }
 
 export interface AreaContent {
