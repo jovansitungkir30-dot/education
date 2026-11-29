@@ -9,12 +9,12 @@ import { KNOWLEDGE, type Knowledge } from '../data/types';
 import { href } from '../lib/router';
 
 const MORE = [
-  'Banyak materi bersandar pada ensiklopedia, pers, atau ringkasan pencarian. Statusnya tertera pada tiap sumber.',
-  'Sebagian wilayah belum punya materi untuk semua topik. Topik yang kosong tidak diisi tebakan.',
-  'Tidak semua foto memperlihatkan landmarknya. Setiap foto diberi label sesuai isinya.',
+  'Banyak materi berasal dari ensiklopedia dan pers. Status tertera pada tiap sumber.',
+  'Kelengkapan materi tiap wilayah belum sama.',
+  'Gambar bertanda “Ilustrasi” bukan foto objek yang dibahas.',
   'Empat pilihan landmark masih lemah dasarnya: Labuhanbatu, Labuhanbatu Utara, Nias Utara, dan Serdang Bedagai.',
   'Belum ada rekaman musik tradisional berlisensi terbuka. Bunyi alat musik disintesis; rekaman asli yang ada hanya pelafalan kata.',
-  'Batas wilayah berasal dari data 2020 yang disederhanakan, tidak untuk keperluan hukum atau navigasi. Relief peta diperbesar sekitar 11 kali dan jalur putus-putus bukan jalan.',
+  'Batas wilayah (data 2020) disederhanakan, bukan untuk hukum atau navigasi. Relief diperbesar sekitar 11 kali; garis putus-putus bukan jalan.',
 ];
 
 const PHOTOS: MediaItem[] = [
@@ -31,7 +31,7 @@ export default function About() {
     <div className="pt-30 pb-24">
       <div className="wrap !max-w-4xl">
         <SectionHead as="h1" eyebrow="Tentang" title="Atlas belajar budaya Sumatera Utara">
-          Jelajahi 33 kabupaten dan kota lewat peta, model 3D, sejarah, tradisi, kuliner, dan bunyi. Tujuannya membuat penasaran tanpa meratakan perbedaan antarkomunitas.
+          Jelajahi 33 kabupaten dan kota lewat peta, 3D, sejarah, tradisi, kuliner, dan bunyi.
         </SectionHead>
         <div className="mt-6 flex flex-wrap gap-3">
           <a className="btn btn-gold" href={href('/explore')}>Mulai dari peta</a>
@@ -59,7 +59,7 @@ export default function About() {
             <summary className="min-h-11 cursor-pointer py-3 font-extrabold">Data peta dan huruf</summary>
             <p className="mt-0 text-sm">Batas wilayah: geoBoundaries (sumber BPS, WFP, OCHA ROAP; data 2020), CC BY 3.0 IGO, disederhanakan. Citra peta: Sentinel-2 cloudless 2016, https://s2maps.eu oleh EOX IT Services GmbH (memuat data Copernicus Sentinel 2016 &amp; 2017 yang dimodifikasi), CC BY 4.0; warna diubah, awan diredam, dan laut digambar ulang. Latar header halaman wilayah dipotong dari citra yang sama dengan bagian terang diredam. Ketinggian: AWS Terrain Tiles (Mapzen; SRTM, USGS). Huruf: Fraunces dan Manrope (SIL Open Font License).</p>
           </details>
-          <p className="mb-0">Anda bagian dari salah satu komunitas ini dan menemukan yang keliru? Pengetahuan Anda patut diutamakan dalam perbaikan.</p>
+          <p className="mb-0">Menemukan yang keliru tentang komunitasmu? Koreksimu kami utamakan.</p>
         </section>
       </div>
       <SourcesPanel open={panel} onClose={() => setPanel(false)} references={REFERENCES} photos={PHOTOS} audio={AUDIO} />

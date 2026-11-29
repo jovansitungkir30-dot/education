@@ -8,7 +8,7 @@ import Drawer from './Drawer';
 export const ESSENTIALS: [string, string][] = [
   ['Model 3D adalah tafsiran seni', 'Bentuknya disederhanakan dan bukan replika terukur.'],
   ['Wilayah bukan batas budaya', 'Satu tradisi bisa hidup di banyak daerah, dan satu daerah punya banyak komunitas.'],
-  ['Cek sumbernya', 'Nomor kecil di samping teks membuka rujukan. Sebagian masih berupa ensiklopedia atau belum dibaca utuh.'],
+  ['Cek sumbernya', 'Nomor di samping teks membuka rujukannya.'],
   ['Belum ditinjau ahli', 'Koreksi dari warga dan komunitas setempat patut diutamakan.'],
 ];
 

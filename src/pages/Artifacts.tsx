@@ -50,7 +50,7 @@ function Viewer({ requested }: { requested: string | null }) {
     <section id="artifacts" className="pt-30 pb-20">
       <div className="wrap">
         <SectionHead as="h1" eyebrow="Jelajahi artefak budaya" title="Putar dan amati dari dekat">
-          Ini model prosedural untuk belajar. Bentuk dan proporsinya disederhanakan dan bukan replika sejarah yang akurat.
+          Model disederhanakan, bukan replika.
         </SectionHead>
         <div className="mt-8 flex gap-2 overflow-x-auto pb-3" role="group" aria-label="Pilih artefak">
           {ARTIFACTS.map((a) => (
@@ -108,7 +108,7 @@ function Viewer({ requested }: { requested: string | null }) {
             <h4 className="mt-6 mb-2 text-xl">Makna budaya</h4>
             <FactBlock item={artifact.significance} />
             <h4 className="mt-6 mb-2 text-xl">Bahan dan pengerjaan</h4>
-            {artifact.materials ? <FactBlock item={artifact.materials} /> : <p className="text-sm opacity-75">Belum ada keterangan terverifikasi tentang bahan objek ini, sehingga tidak ada klaim yang dibuat.</p>}
+            {artifact.materials ? <FactBlock item={artifact.materials} /> : <p className="text-sm opacity-75">Bahannya belum terverifikasi.</p>}
             <a className="btn btn-terra mt-6" href={href('/explore', { region: artifact.regionId })}>
               Lihat {regionById(artifact.regionId)?.name} di peta
             </a>

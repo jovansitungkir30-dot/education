@@ -98,7 +98,7 @@ export default function Cultures({ params }: { params: URLSearchParams }) {
       <section className="pt-30 pb-14">
         <div className="wrap">
           <SectionHead as="h1" eyebrow="Budaya dan cerita" title="Cerita yang Membentuk Identitas">
-            Tiap bagian diberi label, supaya legenda tidak disangka sejarah dan penafsiran tidak disajikan sebagai fakta pasti.
+            Label membedakan sejarah, legenda, dan tafsiran.
           </SectionHead>
           <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3 p-0">
             {(Object.keys(KNOWLEDGE) as Knowledge[]).map((k) => (
@@ -149,7 +149,7 @@ export default function Cultures({ params }: { params: URLSearchParams }) {
         </div>
       </section>
 
-      <section className="py-16"><div className=""><div className="wrap flex flex-wrap items-center justify-between gap-4 border-y border-gold-500/40 py-6"><div><p className="m-0 font-display text-3xl">Bagaimana alat-alat ini dimainkan?</p><p className="mt-1 mb-0 max-w-xl text-sm opacity-80">Pukul gordang, petik hasapi, dan bedakan dua titik pukul aramba di ruang alat musik 3D.</p></div><a className="btn btn-gold" href={href('/alat-musik')}>Buka ruang alat musik →</a></div></div></section>
+      <section className="py-16"><div className=""><div className="wrap flex flex-wrap items-center justify-between gap-4 border-y border-gold-500/40 py-6"><div><p className="m-0 font-display text-3xl">Bagaimana alat-alat ini dimainkan?</p><p className="mt-1 mb-0 max-w-xl text-sm opacity-80">Pukul gordang, petik hasapi, bunyikan aramba.</p></div><a className="btn btn-gold" href={href('/alat-musik')}>Buka ruang alat musik →</a></div></div></section>
     </>
   );
 }

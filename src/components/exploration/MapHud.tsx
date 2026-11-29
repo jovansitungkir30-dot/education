@@ -92,7 +92,7 @@ export function Help() {
           <p className="m-0 font-extrabold">Cara menjelajah</p>
           <ul className="mt-2 mb-1 list-disc space-y-1 pl-4">
             <li>Geser untuk berpindah; gulir, cubit, atau tombol ＋ － untuk memperbesar.</li>
-            <li>Klik miniatur atau wilayah untuk membuka halamannya. Di layar sentuh, ketuk lalu tekan “Jelajahi”.</li>
+            <li>Klik wilayah. Di layar sentuh, ketuk lalu pilih “Jelajahi”.</li>
             <li>Nama yang bertumpuk disembunyikan; perbesar atau pakai pencarian.</li>
           </ul>
           <AboutExperience />

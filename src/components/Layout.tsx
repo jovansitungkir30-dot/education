@@ -73,7 +73,7 @@ export function Footer() {
       <div className="wrap mt-10 grid gap-8 md:grid-cols-[2fr_1fr_2fr]">
         <div>
           <p className="font-display text-2xl">RuangNusantara</p>
-          <p className="mt-2 max-w-sm text-sm leading-relaxed opacity-70">Jelajah Budaya Sumatera Utara. Ruang belajar tentang banyak komunitas yang berbeda, dengan label yang memisahkan sejarah, tradisi, dan cerita rakyat.</p>
+          <p className="mt-2 max-w-sm text-sm leading-relaxed opacity-70">Jelajah Budaya Sumatera Utara. Belajar budaya dari 33 kabupaten dan kota.</p>
         </div>
         <ul className="m-0 grid content-start gap-2 p-0">
           {[...NAV, ['/alat-musik', 'Ruang alat musik'] as const].map(([to, label]) => (
@@ -81,7 +81,7 @@ export function Footer() {
           ))}
         </ul>
         <div className="text-sm leading-relaxed opacity-70">
-          <p>Budaya itu hidup dan berbeda antarkampung serta keluarga. Isi situs ini adalah pengantar yang masih perlu ditinjau oleh komunitas dan ahli.</p>
+          <p>Pengantar, belum ditinjau ahli. Adat bisa berbeda antarkampung dan keluarga.</p>
           <p className="mt-3"><a className="underline" href={href('/about')}>Sumber, kredit foto, dan keterbatasan</a></p>
         </div>
       </div>

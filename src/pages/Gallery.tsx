@@ -125,7 +125,7 @@ export default function Gallery() {
         <button type="button" className="btn btn-line" onClick={() => walk(-1)}>← Mundur</button>
         <button type="button" className="btn btn-line" onClick={() => walk(1)}>Maju →</button>
       </div>
-      <p className="wrap mt-8 text-sm opacity-65">Foto berasal dari Wikimedia Commons dan bisa terpotong di lorong pameran. Buka karyanya untuk melihat foto utuh beserta fotografer dan lisensinya. Satu foto menunjukkan satu acara atau benda, bukan seluruh praktik sebuah komunitas.</p>
+      <p className="wrap mt-8 text-sm opacity-65">Buka foto untuk melihatnya utuh beserta kreditnya.</p>
 
       {open && (
         <Viewer

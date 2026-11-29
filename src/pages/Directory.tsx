@@ -30,7 +30,7 @@ export default function Directory({ params, unknown = false }: { params: URLSear
           <div>
             <p className="eyebrow m-0 text-gold-300">Indeks koleksi</p>
             <h1 className="display mt-2 mb-3">25 kabupaten dan 8 kota</h1>
-            <p className="m-0 max-w-[60ch] text-lg opacity-85">Semua halaman wilayah bisa dibuka dari sini, tanpa peta dan tanpa tampilan 3D.</p>
+            <p className="m-0 max-w-[60ch] text-lg opacity-85">Pilih kabupaten atau kota.</p>
             {unknown && <p className="mt-4 mb-0 inline-block border-l-4 border-gold-500 pl-3 font-bold" role="alert">Wilayah yang Anda tuju tidak ditemukan. Pilih dari daftar di bawah.</p>}
             <a className="btn btn-gold mt-5" href={href('/explore')}>Buka peta</a>
           </div>

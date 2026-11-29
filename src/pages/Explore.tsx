@@ -46,7 +46,7 @@ function DiscoveryLog() {
     <div className="p-5 sm:p-8">
       <p className="eyebrow text-terracotta-700">Catatan temuan</p>
       <h2 className="mt-1 mb-3 text-3xl">Provinsi Sumatera Utara</h2>
-      <p>Terdiri atas 25 kabupaten dan 8 kota, dari pesisir timur, dataran tinggi di sekitar Danau Toba, hingga Kepulauan Nias di barat.</p>
+      <p>25 kabupaten dan 8 kota, dari pesisir timur sampai Nias.</p>
       <ExplorationProgress />
       <h3 className="mt-6 mb-2 text-xl">Empat diorama rinci</h3>
       <ul className="m-0 p-0">

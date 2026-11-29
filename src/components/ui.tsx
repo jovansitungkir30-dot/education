@@ -55,7 +55,7 @@ export function SourceLinks({ ids }: { ids: SourceId[] }) {
 export function ReviewNote({ className = '' }: { className?: string }) {
   return (
     <p className={`rounded-lg border border-dashed border-current/35 px-3 py-2 text-xs leading-relaxed opacity-80 ${className}`}>
-      Ditulis untuk situs ini dan belum ditinjau ahli. Tautan sumber dipakai untuk pengecekan lebih lanjut dan tidak membuktikan setiap kalimat di sini.
+      Belum ditinjau ahli. Cek sumber untuk rincian.
     </p>
   );
 }

@@ -96,7 +96,7 @@ export default function Learn({ params }: { params: URLSearchParams }) {
     <div className="pt-30 pb-20">
       <div className="wrap">
         <SectionHead as="h1" eyebrow="Mode belajar" title="Pilih satu perjalanan">
-          Setiap perhentian mengajak Anda melihat, membandingkan, mengurutkan, atau menunjuk di peta, lalu menjelaskan mengapa itu penting.
+          Lihat, bandingkan, urutkan, dan tunjuk di peta.
         </SectionHead>
         <div ref={body} className="mt-8 flex scroll-mt-24 flex-wrap gap-2" role="group" aria-label="Bagian mode belajar">
           <button type="button" className="chip" aria-pressed={tab === 'jalur'} onClick={() => go('/learn')}>Jalur jelajah ({JOURNEYS.length})</button>
