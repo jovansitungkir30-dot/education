@@ -1,0 +1,266 @@
+{
+ "asahan": {
+  "landmark": 2,
+  "tradition": 1,
+  "culinary": 1,
+  "life": 1,
+  "areaPhotos": 2,
+  "unique": 4
+ },
+ "batu-bara": {
+  "landmark": 1,
+  "tradition": 2,
+  "culinary": 3,
+  "life": 2,
+  "areaPhotos": 1,
+  "unique": 7
+ },
+ "dairi": {
+  "landmark": 2,
+  "tradition": 2,
+  "culinary": 2,
+  "life": 2,
+  "areaPhotos": 1,
+  "unique": 8
+ },
+ "deli-serdang": {
+  "landmark": 2,
+  "tradition": 1,
+  "culinary": 2,
+  "life": 0,
+  "areaPhotos": 1,
+  "unique": 5
+ },
+ "humbang-hasundutan": {
+  "landmark": 3,
+  "tradition": 5,
+  "culinary": 2,
+  "life": 1,
+  "areaPhotos": 1,
+  "unique": 10
+ },
+ "karo": {
+  "landmark": 7,
+  "tradition": 1,
+  "culinary": 4,
+  "life": 2,
+  "areaPhotos": 2,
+  "unique": 15
+ },
+ "kota-binjai": {
+  "landmark": 1,
+  "tradition": 0,
+  "culinary": 1,
+  "life": 1,
+  "areaPhotos": 5,
+  "unique": 5
+ },
+ "kota-gunungsitoli": {
+  "landmark": 2,
+  "tradition": 1,
+  "culinary": 0,
+  "life": 1,
+  "areaPhotos": 4,
+  "unique": 7
+ },
+ "kota-medan": {
+  "landmark": 6,
+  "tradition": 0,
+  "culinary": 3,
+  "life": 1,
+  "areaPhotos": 2,
+  "unique": 11
+ },
+ "kota-padangsidimpuan": {
+  "landmark": 1,
+  "tradition": 0,
+  "culinary": 2,
+  "life": 0,
+  "areaPhotos": 2,
+  "unique": 4
+ },
+ "kota-pematangsiantar": {
+  "landmark": 2,
+  "tradition": 1,
+  "culinary": 2,
+  "life": 1,
+  "areaPhotos": 1,
+  "unique": 6
+ },
+ "kota-sibolga": {
+  "landmark": 3,
+  "tradition": 1,
+  "culinary": 2,
+  "life": 0,
+  "areaPhotos": 2,
+  "unique": 6
+ },
+ "kota-tanjungbalai": {
+  "landmark": 1,
+  "tradition": 1,
+  "culinary": 1,
+  "life": 0,
+  "areaPhotos": 2,
+  "unique": 4
+ },
+ "kota-tebing-tinggi": {
+  "landmark": 2,
+  "tradition": 0,
+  "culinary": 2,
+  "life": 1,
+  "areaPhotos": 3,
+  "unique": 5
+ },
+ "labuhanbatu": {
+  "landmark": 2,
+  "tradition": 0,
+  "culinary": 2,
+  "life": 1,
+  "areaPhotos": 2,
+  "unique": 5
+ },
+ "labuhanbatu-selatan": {
+  "landmark": 1,
+  "tradition": 0,
+  "culinary": 0,
+  "life": 1,
+  "areaPhotos": 1,
+  "unique": 2
+ },
+ "labuhanbatu-utara": {
+  "landmark": 0,
+  "tradition": 0,
+  "culinary": 1,
+  "life": 0,
+  "areaPhotos": 1,
+  "unique": 2
+ },
+ "langkat": {
+  "landmark": 3,
+  "tradition": 0,
+  "culinary": 2,
+  "life": 2,
+  "areaPhotos": 1,
+  "unique": 6
+ },
+ "mandailing-natal": {
+  "landmark": 3,
+  "tradition": 2,
+  "culinary": 0,
+  "life": 0,
+  "areaPhotos": 2,
+  "unique": 7
+ },
+ "nias": {
+  "landmark": 0,
+  "tradition": 2,
+  "culinary": 0,
+  "life": 1,
+  "areaPhotos": 4,
+  "unique": 6
+ },
+ "nias-barat": {
+  "landmark": 1,
+  "tradition": 1,
+  "culinary": 0,
+  "life": 0,
+  "areaPhotos": 3,
+  "unique": 5
+ },
+ "nias-selatan": {
+  "landmark": 2,
+  "tradition": 2,
+  "culinary": 0,
+  "life": 1,
+  "areaPhotos": 3,
+  "unique": 6
+ },
+ "nias-utara": {
+  "landmark": 0,
+  "tradition": 1,
+  "culinary": 0,
+  "life": 0,
+  "areaPhotos": 3,
+  "unique": 4
+ },
+ "padang-lawas": {
+  "landmark": 1,
+  "tradition": 0,
+  "culinary": 0,
+  "life": 0,
+  "areaPhotos": 1,
+  "unique": 1
+ },
+ "padang-lawas-utara": {
+  "landmark": 1,
+  "tradition": 0,
+  "culinary": 0,
+  "life": 0,
+  "areaPhotos": 1,
+  "unique": 1
+ },
+ "pakpak-bharat": {
+  "landmark": 2,
+  "tradition": 1,
+  "culinary": 1,
+  "life": 2,
+  "areaPhotos": 1,
+  "unique": 4
+ },
+ "samosir": {
+  "landmark": 4,
+  "tradition": 5,
+  "culinary": 3,
+  "life": 3,
+  "areaPhotos": 3,
+  "unique": 17
+ },
+ "serdang-bedagai": {
+  "landmark": 3,
+  "tradition": 0,
+  "culinary": 2,
+  "life": 1,
+  "areaPhotos": 1,
+  "unique": 4
+ },
+ "simalungun": {
+  "landmark": 2,
+  "tradition": 3,
+  "culinary": 3,
+  "life": 1,
+  "areaPhotos": 1,
+  "unique": 9
+ },
+ "tapanuli-selatan": {
+  "landmark": 2,
+  "tradition": 1,
+  "culinary": 1,
+  "life": 1,
+  "areaPhotos": 1,
+  "unique": 5
+ },
+ "tapanuli-tengah": {
+  "landmark": 3,
+  "tradition": 2,
+  "culinary": 2,
+  "life": 1,
+  "areaPhotos": 1,
+  "unique": 8
+ },
+ "tapanuli-utara": {
+  "landmark": 3,
+  "tradition": 4,
+  "culinary": 2,
+  "life": 1,
+  "areaPhotos": 1,
+  "unique": 10
+ },
+ "toba": {
+  "landmark": 2,
+  "tradition": 4,
+  "culinary": 3,
+  "life": 2,
+  "areaPhotos": 7,
+  "unique": 16
+ }
+}

@@ -31,6 +31,17 @@ A link's basis is `daerah` (a source names the area), `komunitas` (through a com
 research target. `python scripts/header-images.py` rebuilds missing header backdrops in `public/headers`
 (Sentinel-2 cloudless 2016 by EOX, CC BY 4.0, contains modified Copernicus Sentinel data; highlights damped).
 
+## Pictures
+
+| File | What to edit there |
+| --- | --- |
+| `src/data/gallery-photos.json` | Collected photos with full provenance (`public/assets/regions/<area>/<category>`) |
+| `src/data/fallbacks.ts` | Substitute pictures: similar scenery for waterfalls and beaches, drawn illustrations otherwise |
+| `scripts/make-illustrations.py` | Draws `public/illustrations` |
+
+`node scripts/missing-pictures.mjs` lists slots without a real photo. `node scripts/image-report.mjs` writes
+`docs/image-coverage.md`. Substitutes are always badged "Ilustrasi" and are never captioned as the real object.
+
 ## Pages
 
 | Route | Contents |
