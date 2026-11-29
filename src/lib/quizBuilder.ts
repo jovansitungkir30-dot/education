@@ -4,7 +4,7 @@ import { AREAS } from '../data/area-content';
 import { ADMIN, districtById, fullName } from '../data/atlas';
 import { FOODS } from '../data/heritage';
 import { LANDMARKS } from '../data/landmarks';
-import { AREA_PHOTOS } from '../data/media';
+import { AREA_PHOTOS, shownArea } from '../data/media';
 import { zoneOf } from '../data/pathways';
 import { SCENES } from '../data/scenes';
 
@@ -48,7 +48,7 @@ function orderAsk(id: string): Ask | null {
 }
 
 function foodAsk(id: string): Ask | null {
-  const link = AREAS[id].foods.find(([f]) => FOODS[f].ingredients.length >= 3 && f !== 'ragamMedan' && f !== 'lautTanjungbalai');
+  const link = shownArea(id).foods.find(([f]) => FOODS[f].ingredients.length >= 3 && f !== 'ragamMedan' && f !== 'lautTanjungbalai');
   if (!link) return null;
   const food = FOODS[link[0]];
   const own = food.ingredients.map((x) => x.toLowerCase());

@@ -126,19 +126,12 @@ export default function Instruments({ params }: { params: URLSearchParams }) {
             </dl>
             <button type="button" className="btn btn-line mt-5" onClick={() => setPanel({})}>Sumber &amp; Kredit</button>
           </div>
-          <div>
-            {photo ? (
-              <figure className="m-0">
-                <img src={`./${photo.file}`} alt={photo.alt} className="block w-full rounded-lg" />
-                <figcaption className="mt-1.5 text-xs"><strong>{RELATIONS[photo.relation].label}:</strong> {photo.alt}</figcaption>
-              </figure>
-            ) : (
-              <figure className="relative m-0">
-                <img src="./illustrations/musik.svg" alt={`Ilustrasi alat musik, bukan gambar ${instrument.name}`} className="block w-full rounded-lg" />
-                <figcaption className="mt-1.5 text-xs"><strong>Ilustrasi</strong> alat musik</figcaption>
-              </figure>
-            )}
-          </div>
+          {photo && (
+            <figure className="m-0">
+              <img src={`./${photo.file}`} alt={photo.alt} className="block w-full rounded-lg" />
+              <figcaption className="mt-1.5 text-xs"><strong>{RELATIONS[photo.relation].label}:</strong> {photo.alt}</figcaption>
+            </figure>
+          )}
         </div>
       </section>
       <SourcesPanel open={!!panel} focus={panel?.focus} onClose={() => setPanel(null)} references={references} photos={photo ? [photo] : []} />

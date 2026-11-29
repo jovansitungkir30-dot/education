@@ -1,17 +1,10 @@
 /** Image-led discovery of an area's places: pick a card, then read its story beside its pictures. */
 import { useMemo, useRef, useState } from 'react';
-import { substitute } from '../../data/fallbacks';
 import type { Sight } from '../../data/area-content';
-import { COLLECTION, photoRef, type MediaItem } from '../../data/media';
+import { placePictures, type MediaItem } from '../../data/media';
 import { SourceLinks } from '../ui';
 import { Figure } from './Lightbox';
 import SafeImage, { IllustrationBadge } from './SafeImage';
-
-/** The place's own picture first, then collected pictures that show the same place. */
-export function placePictures(areaId: string, place: Sight): MediaItem[] {
-  const all = [photoRef(areaId, place.photo), ...(COLLECTION[areaId] ?? []).filter((p) => p.spot === place.name)];
-  return all.filter((p, i): p is MediaItem => !!p && all.findIndex((q) => q?.file === p.file) === i);
-}
 
 function Pictures({ items }: { items: MediaItem[] }) {
   const [at, setAt] = useState(0);
@@ -35,14 +28,7 @@ export default function PlacesExplorer({ areaId, places }: { areaId: string; pla
   const [at, setAt] = useState(0);
   const detail = useRef<HTMLDivElement>(null);
   const x = places[at];
-  // Every place gets a picture; substitutes share one list of borrowed files so none appears twice.
-  const visuals = useMemo(() => {
-    const taken = new Set<string>();
-    return places.map((p) => {
-      const own = placePictures(areaId, p);
-      return own.length ? own : [substitute(areaId, `${p.name} ${p.kind ?? ''}`, taken)];
-    });
-  }, [areaId, places]);
+  const visuals = useMemo(() => places.map((p) => placePictures(areaId, p)), [areaId, places]);
 
   const pick = (i: number) => {
     setAt(i);

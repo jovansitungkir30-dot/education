@@ -5,7 +5,6 @@
 import { useMemo, type ReactNode } from 'react';
 import { DISTRICTS, fullName, type District } from '../../data/atlas';
 import frames from '../../data/geo/header-frames.json';
-import { substitute } from '../../data/fallbacks';
 import type { MediaItem } from '../../data/media';
 import SafeImage from './SafeImage';
 import { svgPath } from '../../lib/geo';
@@ -59,7 +58,7 @@ export default function RegionHero({ district, eyebrow, lead, terrain, landmark,
   const id = district.id;
   const frame = (frames as unknown as Record<string, Frame>)[id];
   const own = pathIn(district, frame);
-  const picture = landmark.photo ?? substitute(id, `${landmark.name} ${landmark.category}`, new Set());
+  const picture = landmark.photo;
   // Neighbours whose own extent overlaps this frame.
   const around = DISTRICTS.filter((d) => {
     if (d.id === id) return false;
@@ -85,10 +84,7 @@ export default function RegionHero({ district, eyebrow, lead, terrain, landmark,
             <Locator id={id} />
           </div>
           <button type="button" onClick={onLandmark} className="group mx-5 mt-3 flex cursor-pointer items-center gap-3 rounded-lg bg-forest-950/88 p-2 pr-4 text-left ring-1 ring-gold-500/50 hover:ring-gold-300 sm:absolute sm:bottom-3 sm:left-3 sm:m-0 sm:max-w-[20rem]">
-            <span className="relative shrink-0">
-              <SafeImage src={`./${picture.file}`} alt="" loading="eager" className="size-16 rounded object-cover sm:size-20" />
-              {picture.relation === 'ilustrasi' && <span className="absolute inset-x-0 bottom-0 rounded-b bg-forest-950/85 text-center text-[9px] font-extrabold tracking-wider text-gold-300 uppercase">Ilustrasi</span>}
-            </span>
+            {picture && <SafeImage src={`./${picture.file}`} alt="" loading="eager" className="size-16 shrink-0 rounded object-cover sm:size-20" />}
             <span className="min-w-0">
               <span className="block text-[10px] font-extrabold tracking-widest text-gold-300 uppercase">{landmark.category}</span>
               <span className="block font-display text-base leading-tight sm:text-lg">{landmark.name}</span>

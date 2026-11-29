@@ -5,7 +5,6 @@ import { CitationContext } from '../components/credits/citations';
 import SourcesPanel, { type AudioCredit } from '../components/credits/SourcesPanel';
 import HistoryTimeline from '../components/region/HistoryTimeline';
 import { CustomExplorer, FoodExplorer } from '../components/region/HeritageExplorer';
-import { AREAS } from '../data/area-content';
 import { CUSTOMS, FOODS } from '../data/heritage';
 import CulturalGallery from '../components/region/CulturalGallery';
 import CulturalQuiz from '../components/region/CulturalQuiz';
@@ -20,7 +19,7 @@ import { ADMIN, CONTENT_LINKS, districtById, fullName, type District } from '../
 import { ARTIFACTS } from '../data/artifacts';
 import { GLOSSARY } from '../data/glossary';
 import { LANDMARKS, type Section as LandmarkSection } from '../data/landmarks';
-import { AREA_LANGUAGES, AREA_PHOTOS, HERITAGE_PHOTOS, RECORDINGS, galleryFor } from '../data/media';
+import { AREA_LANGUAGES, AREA_PHOTOS, HERITAGE_PHOTOS, RECORDINGS, galleryFor, shownArea } from '../data/media';
 import { THEMES, zoneOf } from '../data/pathways';
 import { regionById, type Region, type TopicKey } from '../data/regions';
 import { SCENES } from '../data/scenes';
@@ -153,7 +152,7 @@ function RegionalExplorer({ district }: { district: District }) {
   const spoken = split(told);
   const recorded = split((f) => !told(f));
 
-  const area = AREAS[id];
+  const area = useMemo(() => shownArea(id), [id]);
   // Every picture this page can show, each original once.
   const photos = useMemo(() => galleryFor(id), [id]);
   const terms = GLOSSARY[id] ?? [];

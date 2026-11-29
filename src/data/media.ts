@@ -4,7 +4,7 @@ import heritagePhotos from './heritage-photos.json';
 import atlasPhotos from './atlas-photos.json';
 import audio from './audio.json';
 import galleryPhotos from './gallery-photos.json';
-import { AREAS } from './area-content';
+import { AREAS, type AreaContent, type Sight, type Topic } from './area-content';
 import { CONTENT_LINKS } from './atlas';
 import { photo, type PhotoId } from './photos';
 import { regionById } from './regions';
@@ -160,3 +160,28 @@ for (const item of Object.values(COLLECTION).flat()) {
     HERITAGE_PHOTOS[item.heritage] = item.relation === 'objek' || item.relation === 'ilustrasi' ? item : { ...item, relation: 'komunitas' };
   }
 }
+
+/** A place's own picture first, then collected pictures that show the same place. */
+export function placePictures(areaId: string, place: Sight): MediaItem[] {
+  const all = [photoRef(areaId, place.photo), ...(COLLECTION[areaId] ?? []).filter((p) => p.spot === place.name)];
+  return all.filter((p, i): p is MediaItem => !!p && all.findIndex((q) => q?.file === p.file) === i);
+}
+
+export const lifePicture = (areaId: string, topic: Topic): MediaItem | undefined =>
+  photoRef(areaId, topic.photo) ?? COLLECTION[areaId]?.find((p) => p.spot === topic.title);
+
+/**
+ * What an area page and its quiz show: only entries that have a picture. The others stay in the data and
+ * appear on their own once a picture is added.
+ */
+export function shownArea(id: string): AreaContent {
+  const area = AREAS[id];
+  return {
+    ...area,
+    places: area.places.filter((x) => placePictures(id, x).length),
+    life: area.life.filter((x) => lifePicture(id, x)),
+    traditions: area.traditions.filter(([k]) => HERITAGE_PHOTOS[k]),
+    foods: area.foods.filter(([k]) => HERITAGE_PHOTOS[k]),
+  };
+}
+

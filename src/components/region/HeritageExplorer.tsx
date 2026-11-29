@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import type { Link } from '../../data/area-content';
 import { CUSTOMS, FOODS, type Custom, type CustomId, type Food, type FoodId } from '../../data/heritage';
-import { customIllustration, foodIllustration, type Visual } from '../../data/fallbacks';
 import { HERITAGE_PHOTOS } from '../../data/media';
 import { KindTag, SourceLinks } from '../ui';
 import { Figure } from './Lightbox';
@@ -13,7 +12,7 @@ function Picker({ ids, names, at, onPick, label }: { ids: string[]; names: strin
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4" role="group" aria-label={label}>
       {ids.map((id, i) => {
-        const photo = visualOf(id);
+        const photo = HERITAGE_PHOTOS[id];
         return (
           <button key={id} type="button" aria-pressed={i === at} onClick={() => onPick(i)} className={`relative flex cursor-pointer flex-col overflow-hidden rounded-lg border-2 bg-white/70 text-left transition ${i === at ? 'border-terracotta-500 shadow-lg' : 'border-transparent hover:border-ink/30'}`}>
             <SafeImage src={`./${photo.file}`} alt="" className="block aspect-[4/3] w-full object-cover" />
@@ -46,10 +45,8 @@ function Steps({ title, steps }: { title: string; steps: string[] }) {
   );
 }
 
-const visualOf = (id: string): Visual => HERITAGE_PHOTOS[id] ?? (id in FOODS ? foodIllustration(id) : customIllustration(id));
-
 function Picture({ id }: { id: string }) {
-  const p = visualOf(id);
+  const p = HERITAGE_PHOTOS[id];
   return <Figure key={p.file} item={p} />;
 }
 
