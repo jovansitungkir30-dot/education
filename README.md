@@ -3,6 +3,8 @@
 **Atlas budaya interaktif Sumatera Utara.** Jelajahi 33 kabupaten dan kota lewat peta 3D, lalu uji pemahaman lewat
 permainan 3D, jalur belajar, dan kuis.
 
+### 🌐 Buka website: [ruangnusantara.vercel.app](https://ruangnusantara.vercel.app/)
+
 ![Halaman beranda RuangNusantara](docs/screenshots/beranda.jpg)
 
 ## Tentang proyek
@@ -21,6 +23,17 @@ Website dapat dipakai **tanpa login**.
 
 ## Coba dalam 3 menit
 
+Buka **[ruangnusantara.vercel.app](https://ruangnusantara.vercel.app/)**. Tidak perlu memasang apa pun.
+
+
+1. Klik **Jelajahi peta**, kemudian pilih **Karo**.
+2. Di halaman daerah, buka **Jelajah 3D**. Putar modelnya dan buka titik bernomor.
+3. Buka menu **Belajar**, masuk ke **Halaman Rumah Adat**, lalu coba **Rakit**.
+4. Mainkan **Kuis Ruang**, lalu lihat tab **Kemajuan dan lencana**.
+
+<details>
+<summary>Menjalankan di komputer sendiri</summary>
+
 Siapkan [Node.js](https://nodejs.org) versi 20.19 ke atas di seri 20, atau 22.12 ke atas.
 
 ```bash
@@ -28,12 +41,9 @@ npm install
 npm run dev
 ```
 
-Buka **http://localhost:5173**, lalu:
+Lalu buka **http://localhost:5173**.
 
-1. Klik **Jelajahi peta**, kemudian pilih **Karo**.
-2. Di halaman daerah, buka **Jelajah 3D**. Putar modelnya dan buka titik bernomor.
-3. Buka menu **Belajar**, masuk ke **Halaman Rumah Adat**, lalu coba **Rakit**.
-4. Mainkan **Kuis Ruang**, lalu lihat tab **Kemajuan dan lencana**.
+</details>
 
 ## Fitur Jelajah
 
