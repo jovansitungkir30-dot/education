@@ -180,6 +180,19 @@ lencana untuk menjelajahi daerah, diorama, dan meluluskan modul.
 | `#/cultures` | Cerita dan linimasa |
 | `#/gallery` | Galeri budaya |
 | `#/about` | Keterangan, keterbatasan, dan kredit |
+| `#/admin` | Admin contoh (lihat di bawah). Tautannya ada di bagian bawah website |
+
+### Admin contoh (demo)
+
+Halaman percontohan tentang bagaimana pengelolaan materi bisa terlihat. Akun contohnya **sudah terisi**, tinggal
+tekan tombol masuk. Isinya ringkasan materi, tabel 33 daerah dengan pencarian, daftar entri yang belum punya foto,
+dan contoh formulir ubah.
+
+> **Ini bukan sistem login yang aman.** Website tidak punya server, sehingga pemeriksaan akun terjadi di browser dan
+> bisa dilewati. Perubahan hanya tersimpan sebagai draf di tab yang sedang dibuka, tidak mengubah website. Jangan
+> memakai kata sandi sungguhan. Admin yang sebenarnya membutuhkan server, database, dan autentikasi.
+
+Pengunjung tidak perlu login untuk memakai website.
 
 ## Teknologi
 
