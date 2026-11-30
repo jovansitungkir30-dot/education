@@ -23,7 +23,7 @@ export function shuffle<T>(list: T[], seed: string): T[] {
 }
 
 const tone = (state: 'idle' | 'right' | 'wrong' | 'other') =>
-  state === 'idle' ? 'border-ink/25 bg-white/50 hover:border-terracotta-500' : state === 'right' ? 'border-emerald-700 bg-emerald-100' : state === 'wrong' ? 'border-red-700 bg-red-100' : 'border-ink/10 opacity-55';
+  state === 'idle' ? 'border-ink/25 bg-white/50 hover:border-terracotta-500' : state === 'right' ? 'anim-pop border-emerald-700 bg-emerald-100' : state === 'wrong' ? 'anim-shake border-red-700 bg-red-100' : 'border-ink/10 opacity-55';
 const stateOf = (done: boolean, mine: boolean, correct: boolean) => (!done ? 'idle' : correct ? 'right' : mine ? 'wrong' : 'other');
 
 interface AnswerProps<T> {

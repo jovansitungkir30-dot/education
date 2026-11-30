@@ -66,11 +66,14 @@ export default function Quiz({ module }: { module: Module }) {
   return (
     <form onSubmit={(e) => e.preventDefault()}>
       <p className="eyebrow">Pertanyaan {i + 1} dari {total}</p>
+      <div className="mb-4 h-2.5 overflow-hidden rounded-full bg-ink/15" role="progressbar" aria-label="Kemajuan kuis" aria-valuemin={0} aria-valuemax={total} aria-valuenow={answers.length}>
+        <div className="h-full rounded-full bg-terracotta-500 transition-[width] duration-500" style={{ width: `${(answers.length / total) * 100}%` }} />
+      </div>
       <fieldset className="m-0 border-0 p-0">
         <legend className="mb-4 font-display text-2xl">{question.q}</legend>
         <div className="space-y-2">
           {question.options.map((o, n) => {
-            const mark = checked ? (n === question.answer ? 'border-emerald-700 bg-emerald-100' : n === pick ? 'border-red-700 bg-red-100' : 'border-ink/15') : pick === n ? 'border-terracotta-500 bg-cream' : 'border-ink/20';
+            const mark = checked ? (n === question.answer ? 'anim-pop border-emerald-700 bg-emerald-100' : n === pick ? 'anim-shake border-red-700 bg-red-100' : 'border-ink/15') : pick === n ? 'border-terracotta-500 bg-cream' : 'border-ink/20';
             return (
               <label key={o} className={`flex cursor-pointer items-center gap-3 rounded-xl border-2 p-3.5 ${mark}`}>
                 <input type="radio" name={`q${i}`} checked={pick === n} disabled={checked} onChange={() => setPick(n)} className="size-4 accent-terracotta-500" />
