@@ -13,7 +13,7 @@ export default function LifeStories({ areaId, topics }: { areaId: string; topics
             <Figure item={lifePicture(areaId, t)!} className={i % 2 ? 'md:order-2' : ''} />
             <div>
               <h3 className="mt-0 mb-2 text-2xl sm:text-3xl">{t.title}</h3>
-              <p className="my-0 max-w-[60ch] text-[1.05rem] leading-[1.75]">{t.text}<SourceLinks ids={t.sources} /></p>
+              <p className="my-0 max-w-[60ch] text-lg leading-(--leading-reading)">{t.text}<SourceLinks ids={t.sources} /></p>
             </div>
           </article>
         </Reveal>

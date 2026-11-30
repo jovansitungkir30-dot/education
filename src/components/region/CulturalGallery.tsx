@@ -22,7 +22,7 @@ function Tile({ item, onOpen, lead = false }: { item: GalleryItem; onOpen: () =>
         />
       </button>
       <figcaption className="mt-2 border-l-2 border-gold-500 pl-3">
-        <span className="block text-[11px] font-extrabold tracking-wider text-terracotta-700 uppercase">{GALLERY_CATEGORIES[item.category]}{item.relation === 'arsip' ? ' · Arsip' : ''}</span>
+        <span className="block text-xs font-semibold text-terracotta-700 ">{GALLERY_CATEGORIES[item.category]}{item.relation === 'arsip' ? ' · Arsip' : ''}</span>
         <span className={`block leading-snug ${lead ? 'text-base' : 'text-sm'}`}>{item.alt}</span>
       </figcaption>
     </figure>

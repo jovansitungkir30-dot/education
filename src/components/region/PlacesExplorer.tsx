@@ -45,7 +45,7 @@ export default function PlacesExplorer({ areaId, places }: { areaId: string; pla
             {x.kind && <p className="eyebrow m-0 text-gold-300">{x.kind}</p>}
             <h3 className="mt-2 mb-1 text-3xl">{x.name}</h3>
             {x.where && <p className="mt-0 mb-3 text-sm opacity-80"><span aria-hidden="true">⌖ </span><span className="sr-only">Lokasi: </span>{x.where}</p>}
-            <p className="mt-0 max-w-[60ch] leading-[1.75]">{x.text}<span className="[&_button]:!text-gold-300 [&_button:hover]:!bg-forest-700"><SourceLinks ids={x.sources} /></span></p>
+            <p className="mt-0 max-w-[60ch] leading-(--leading-reading)">{x.text}<span className="[&_button]:!text-gold-300 [&_button:hover]:!bg-forest-700"><SourceLinks ids={x.sources} /></span></p>
           </div>
         </div>
       </div>

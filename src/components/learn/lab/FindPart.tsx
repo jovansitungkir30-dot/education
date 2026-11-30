@@ -60,7 +60,7 @@ function Search({ artifact, topic }: { artifact: Artifact; topic: string }) {
         {done ? (
           <>
             <h3 className="m-0 text-2xl">Semua bagian ditemukan</h3>
-            <p className="m-0 font-bold">{wrong ? `${wrong} ketukan meleset.` : 'Tanpa satu pun ketukan meleset.'}</p>
+            <p className="m-0 font-semibold">{wrong ? `${wrong} ketukan meleset.` : 'Tanpa satu pun ketukan meleset.'}</p>
             <ul className="m-0 p-0">
               {artifact.hotspots.map((h) => <li key={h.label} className="list-none border-t border-ink/15 py-2 text-sm"><strong className="block">{h.label}</strong>{h.text}</li>)}
             </ul>

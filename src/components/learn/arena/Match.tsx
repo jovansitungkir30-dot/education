@@ -48,12 +48,12 @@ export default function Match({ topic, round, onDone, onAgain }: { topic: Topic;
         <p className="m-0 text-sm opacity-75">Bisa juga: ketuk satu label, lalu ketuk objeknya. Salah pasang: {slips}.</p>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Label untuk dipasangkan">
           {tray.filter((e) => !matched.includes(e.id)).map((e) => (
-            <button key={e.id} type="button" data-tag={e.id} aria-pressed={selected === e.id} {...bind(e.id)} className={`min-h-12 cursor-grab rounded-lg border-2 px-3 py-2 text-left text-sm font-extrabold select-none ${selected === e.id ? 'border-terracotta-500 bg-cream shadow-lg' : 'border-ink/25 bg-white hover:border-terracotta-500'} ${drag?.item === e.id ? 'opacity-40' : ''}`}>
+            <button key={e.id} type="button" data-tag={e.id} aria-pressed={selected === e.id} {...bind(e.id)} className={`min-h-12 cursor-grab rounded-lg border-2 px-3 py-2 text-left text-sm font-semibold select-none ${selected === e.id ? 'border-terracotta-500 bg-cream shadow-lg' : 'border-ink/25 bg-white hover:border-terracotta-500'} ${drag?.item === e.id ? 'opacity-40' : ''}`}>
               <span aria-hidden="true" className="mr-1.5 opacity-50">⠿</span>{e.tag}
             </button>
           ))}
         </div>
-        {selected && <p className="m-0 text-sm font-bold" role="status">“{of(selected).tag}” dipilih. Sekarang ketuk objeknya.</p>}
+        {selected && <p className="m-0 text-sm font-semibold" role="status">“{of(selected).tag}” dipilih. Sekarang ketuk objeknya.</p>}
         <div role="status" className="min-h-20">
           {last && (last.ok ? (
             <Feedback key={`ok-${last.tag}`} tone="right" title={`Cocok: ${of(last.target).name}`}>{of(last.target).praise}</Feedback>
@@ -70,7 +70,7 @@ export default function Match({ topic, round, onDone, onAgain }: { topic: Topic;
           </div>
         )}
       </Board>
-      {drag && <div className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-1/2 rotate-2 rounded-lg border-2 border-terracotta-500 bg-cream px-3 py-2 text-sm font-extrabold text-ink shadow-2xl" style={{ left: drag.x, top: drag.y }}>{of(drag.item).tag}</div>}
+      {drag && <div className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-1/2 rotate-2 rounded-lg border-2 border-terracotta-500 bg-cream px-3 py-2 text-sm font-semibold text-ink shadow-2xl" style={{ left: drag.x, top: drag.y }}>{of(drag.item).tag}</div>}
     </>
   );
 }

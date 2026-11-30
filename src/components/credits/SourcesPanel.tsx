@@ -61,8 +61,8 @@ export default function SourcesPanel({ open, onClose, references, photos: all, a
                 <ul className="m-0 p-0">
                   {list.map((r) => (
                     <li key={r} id={`src-${r}`} className={`list-none border-t border-ink/15 py-2.5 text-sm ${focus === r ? '-mx-2 bg-cream px-2' : ''}`}>
-                      <span className="mr-2 font-extrabold tabular-nums">[{references.indexOf(r) + 1}]</span>
-                      <a className="font-bold underline underline-offset-2" href={SOURCES[r].url} target="_blank" rel="noreferrer">{SOURCES[r].title}</a>
+                      <span className="mr-2 font-semibold tabular-nums">[{references.indexOf(r) + 1}]</span>
+                      <a className="font-semibold underline underline-offset-2" href={SOURCES[r].url} target="_blank" rel="noreferrer">{SOURCES[r].title}</a>
                       <span className="block text-xs opacity-75">{SOURCES[r].publisher} · {CHECK_LABEL[checkOf(r)]}</span>
                     </li>
                   ))}
@@ -80,7 +80,7 @@ export default function SourcesPanel({ open, onClose, references, photos: all, a
             <li key={p.file} className="flex list-none gap-3 border-t border-ink/15 py-3 text-sm">
               <img src={`./${p.file}`} alt="" loading="lazy" className="size-16 shrink-0 rounded object-cover" />
               <span>
-                <span className="block font-bold">{p.alt}</span>
+                <span className="block font-semibold">{p.alt}</span>
                 <span className="block text-xs">{RELATIONS[p.relation].label}{p.place ? ` · ${p.place}` : ''}</span>
                 <span className="block text-xs opacity-80">
                   <a className="underline" href={p.page} target="_blank" rel="noreferrer">{p.author} (berkas asli)</a>,{' '}

@@ -65,7 +65,7 @@ function JourneyList() {
                 <span className="block font-display text-3xl leading-tight group-hover:text-gold-300">{j.title}</span>
                 <span className="mt-1 block opacity-80">{j.promise}</span>
               </span>
-              <span className="text-sm font-bold">
+              <span className="text-sm font-semibold">
                 {count === j.stations.length ? '✓ Selesai' : count ? `Lanjutkan · ${count}/${j.stations.length}` : `Mulai · ${j.stations.length} perhentian`}
                 <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-ivory/20"><span className="block h-full bg-gold-500" style={{ width: `${(count / j.stations.length) * 100}%` }} /></span>
               </span>
@@ -100,7 +100,7 @@ export default function Learn({ params }: { params: URLSearchParams }) {
     <div className="pt-30 pb-20">
       <div className="wrap">
         {!(tab === 'arena' && params.get('topik')) && (
-          <SectionHead as="h1" eyebrow="Belajar" title="Mode belajar">
+          <SectionHead as="h1" title="Mode belajar">
             Permainan 3D, jalur jelajah, dan modul.
           </SectionHead>
         )}
@@ -132,7 +132,7 @@ export default function Learn({ params }: { params: URLSearchParams }) {
                         <a href={href('/learn', { module: m.id })} aria-current={m.id === module.id ? 'step' : undefined} className={`flex h-full gap-3 rounded-lg border p-3.5 ${m.id === module.id ? 'border-gold-500 bg-forest-800' : 'border-ivory/15 hover:border-ivory/40'}`}>
                           <span className="font-display text-2xl text-gold-300">{i + 1}</span>
                           <span>
-                            <span className="block text-sm leading-snug font-bold">{m.title}</span>
+                            <span className="block text-sm leading-snug font-semibold">{m.title}</span>
                             <span className="text-xs opacity-70">{isPassed ? `✓ Lulus · ${state.scores[m.id]}%` : isLocked ? `🔒 Luluskan ${m.requires} modul` : `${read}/${m.lessons.length} materi dibaca`}</span>
                           </span>
                         </a>

@@ -49,7 +49,7 @@ function Viewer({ requested }: { requested: string | null }) {
   return (
     <section id="artifacts" className="pt-30 pb-20">
       <div className="wrap">
-        <SectionHead as="h1" eyebrow="Jelajahi artefak budaya" title="Artefak budaya 3D">
+        <SectionHead as="h1" title="Artefak budaya 3D">
           Model disederhanakan, bukan replika.
         </SectionHead>
         <div className="mt-8 flex gap-2 overflow-x-auto pb-3" role="group" aria-label="Pilih artefak">
@@ -90,7 +90,7 @@ function Viewer({ requested }: { requested: string | null }) {
               {artifact.hotspots.map((h, i) => (
                 <li key={h.label} className="list-none">
                   <button type="button" className={`w-full cursor-pointer rounded-xl border p-3 text-left ${hotspot === i ? 'border-terracotta-500 bg-cream' : 'border-ink/15'}`} aria-expanded={hotspot === i} onClick={() => pick(i)}>
-                    <span className="font-bold">{i + 1}. {h.label}</span>
+                    <span className="font-semibold">{i + 1}. {h.label}</span>
                     <AnimatePresence initial={false}>
                       {hotspot === i && (
                         <motion.span className="block overflow-hidden text-sm leading-relaxed" initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}>

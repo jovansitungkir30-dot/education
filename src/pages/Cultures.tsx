@@ -46,7 +46,7 @@ function Reader({ story }: { story: Story }) {
                   </motion.div>
                 </AnimatePresence>
               </div>
-              <p className="mt-2"><Credit id={current.photo} /> {story.kind === 'folklore' && <span className="text-[11px]">· Foto hanya membangun suasana dan tidak menggambarkan legendanya.</span>}</p>
+              <p className="mt-2"><Credit id={current.photo} /> {story.kind === 'folklore' && <span className="text-xs">· Foto hanya membangun suasana dan tidak menggambarkan legendanya.</span>}</p>
             </div>
           </div>
 
@@ -97,7 +97,7 @@ export default function Cultures({ params }: { params: URLSearchParams }) {
     <>
       <section className="pt-30 pb-14">
         <div className="wrap">
-          <SectionHead as="h1" eyebrow="Budaya dan cerita" title="Cerita rakyat dan sejarah">
+          <SectionHead as="h1" title="Cerita rakyat dan sejarah">
             Label membedakan sejarah, legenda, dan tafsiran.
           </SectionHead>
           <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3 p-0">
@@ -117,7 +117,7 @@ export default function Cultures({ params }: { params: URLSearchParams }) {
 
       <section className="py-24">
         <div className="wrap">
-          <SectionHead eyebrow="Linimasa" title="Beberapa momen bertanggal">Hanya pilihan, bukan sejarah lengkap komunitas mana pun.</SectionHead>
+          <SectionHead title="Beberapa momen bertanggal">Hanya pilihan, bukan sejarah lengkap komunitas mana pun.</SectionHead>
           <ol className="mt-10 grid gap-x-8 p-0 md:grid-cols-3">
             {TIMELINE.map((t, i) => (
               <li key={t.when} className="list-none border-t border-gold-500/50 py-6">
@@ -134,14 +134,14 @@ export default function Cultures({ params }: { params: URLSearchParams }) {
 
       <section className="paper py-24">
         <div className="wrap">
-          <SectionHead eyebrow="Masyarakat dan tempat" title="Kenali satu per satu" />
+          <SectionHead title="Kenali satu per satu" />
           <ul className="mt-10 p-0">
             {REGIONS.filter((r) => r.category === 'Komunitas budaya').map((r) => (
               <li key={r.id} className="list-none border-t border-ink/20">
                 <a className="group grid gap-2 py-6 sm:grid-cols-[1fr_2fr_auto] sm:items-center" href={href('/explore', { region: r.id })}>
                   <h3 className="m-0 text-3xl group-hover:text-terracotta-700">{r.name}</h3>
                   <p className="m-0 opacity-75">{r.summary}</p>
-                  <span className="text-sm font-bold">Buka di peta →</span>
+                  <span className="text-sm font-semibold">Buka di peta →</span>
                 </a>
               </li>
             ))}

@@ -86,19 +86,19 @@ export default function RegionHero({ district, eyebrow, lead, terrain, landmark,
           <button type="button" onClick={onLandmark} className="group mx-5 mt-3 flex cursor-pointer items-center gap-3 rounded-lg bg-forest-950/88 p-2 pr-4 text-left ring-1 ring-gold-500/50 hover:ring-gold-300 sm:absolute sm:bottom-3 sm:left-3 sm:m-0 sm:max-w-[20rem]">
             {picture && <SafeImage src={`./${picture.file}`} alt="" loading="eager" className="size-16 shrink-0 rounded object-cover sm:size-20" />}
             <span className="min-w-0">
-              <span className="block text-[10px] font-extrabold tracking-widest text-gold-300 uppercase">{landmark.category}</span>
+              <span className="block text-xs font-semibold text-gold-300 ">{landmark.category}</span>
               <span className="block font-display text-base leading-tight sm:text-lg">{landmark.name}</span>
               <span className="mt-0.5 block text-xs opacity-80 group-hover:underline">Jelajahi model 3D ↓</span>
             </span>
           </button>
         </div>
         <div className="relative order-2 px-5 pt-5 pb-8 sm:px-8 lg:order-1 lg:py-8">
-          <a className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-gold-300 underline-offset-4 hover:underline" href={href('/explore')}>← Kembali ke peta</a>
+          <a className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gold-300 underline-offset-4 hover:underline" href={href('/explore')}>← Kembali ke peta</a>
           <p className="eyebrow mt-2 mb-0 opacity-75">{eyebrow}</p>
-          <h1 className="display mt-2 mb-3 xl:text-7xl">{district.name}</h1>
+          <h1 className="display display-hero mt-2 mb-3">{district.name}</h1>
           <p className="m-0 max-w-xl text-lg leading-relaxed">{lead}</p>
           <ul className="mt-4 mb-0 flex flex-wrap gap-2 p-0" aria-label="Ciri bentang alam">
-            {terrain.map((t) => <li key={t} className="list-none rounded-full border border-ivory/30 bg-forest-950/60 px-3 py-1 text-xs font-bold">{t}</li>)}
+            {terrain.map((t) => <li key={t} className="list-none rounded-full border border-ivory/30 bg-forest-950/60 px-3 py-1 text-xs font-semibold">{t}</li>)}
           </ul>
           {children}
         </div>

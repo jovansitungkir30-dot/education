@@ -185,7 +185,7 @@ export default function RoomQuiz({ topic, round, onAgain, onJump }: { topic: Top
           {item.type === 'claim' && (
             <div className="grid grid-cols-2 gap-2">
               {[true, false].map((v) => (
-                <button key={String(v)} type="button" disabled={!!outcome} onClick={() => judge(v)} className={`min-h-16 rounded-xl border-2 text-lg font-extrabold ${outcome && v === item.target.claim.truth ? 'anim-pop border-emerald-600 bg-emerald-50' : outcome ? 'border-ink/15 opacity-50' : 'cursor-pointer border-ink/25 bg-white hover:border-terracotta-500'}`}>
+                <button key={String(v)} type="button" disabled={!!outcome} onClick={() => judge(v)} className={`min-h-16 rounded-xl border-2 text-lg font-semibold ${outcome && v === item.target.claim.truth ? 'anim-pop border-emerald-600 bg-emerald-50' : outcome ? 'border-ink/15 opacity-50' : 'cursor-pointer border-ink/25 bg-white hover:border-terracotta-500'}`}>
                   {v ? '👍 Benar' : '🤔 Keliru'}
                 </button>
               ))}
@@ -199,7 +199,7 @@ export default function RoomQuiz({ topic, round, onAgain, onJump }: { topic: Top
                 return (
                   <li key={item.steps[i]} className="list-none">
                     <button type="button" disabled={placed >= 0} onClick={() => step(i)} className={`flex min-h-12 w-full items-center gap-3 rounded-lg border-2 px-3 py-2 text-left text-sm ${placed >= 0 ? 'anim-pop border-emerald-600 bg-emerald-50' : 'cursor-pointer border-ink/25 bg-white hover:border-terracotta-500'}`}>
-                      <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-forest-900 font-extrabold text-gold-300">{placed >= 0 ? placed + 1 : '?'}</span>
+                      <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-forest-900 font-semibold text-gold-300">{placed >= 0 ? placed + 1 : '?'}</span>
                       {item.steps[i]}
                     </button>
                   </li>

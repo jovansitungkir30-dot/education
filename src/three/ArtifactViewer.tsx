@@ -127,7 +127,7 @@ export default function ArtifactViewer({ artifact, hotspot, onHotspot, spin, com
               aria-pressed={hotspot === i}
               aria-label={secret ? `Titik ${i + 1}` : `Titik info ${i + 1}: ${h.label}`}
               style={{ visibility: 'hidden' }}
-              className={`pointer-events-auto absolute top-0 left-0 grid size-9 cursor-pointer place-items-center rounded-full border-2 text-sm font-extrabold shadow-lg ${
+              className={`pointer-events-auto absolute top-0 left-0 grid size-9 cursor-pointer place-items-center rounded-full border-2 text-sm font-semibold shadow-lg ${
                 hotspot === i ? 'border-ivory bg-gold-500 text-forest-950' : 'border-gold-300 bg-forest-950/85 text-gold-300'
               }`}
             >

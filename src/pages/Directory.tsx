@@ -28,10 +28,9 @@ export default function Directory({ params, unknown = false }: { params: URLSear
       <header className="bg-forest-900 pt-28 text-ivory">
         <div className="wrap grid gap-8 pb-10 lg:grid-cols-[minmax(0,1fr)_21rem] lg:items-end">
           <div>
-            <p className="eyebrow m-0 text-gold-300">Indeks koleksi</p>
             <h1 className="display mt-2 mb-3">25 kabupaten dan 8 kota</h1>
             <p className="m-0 max-w-[60ch] text-lg opacity-85">Pilih kabupaten atau kota.</p>
-            {unknown && <p className="mt-4 mb-0 inline-block border-l-4 border-gold-500 pl-3 font-bold" role="alert">Wilayah yang Anda tuju tidak ditemukan. Pilih dari daftar di bawah.</p>}
+            {unknown && <p className="mt-4 mb-0 inline-block border-l-4 border-gold-500 pl-3 font-semibold" role="alert">Wilayah yang Anda tuju tidak ditemukan. Pilih dari daftar di bawah.</p>}
             <a className="btn btn-gold mt-5" href={href('/explore')}>Buka peta</a>
           </div>
           <div className="border-t border-ivory/25 pt-4">
@@ -48,7 +47,7 @@ export default function Directory({ params, unknown = false }: { params: URLSear
 
       <div className="wrap pt-8">
         <search className="block">
-          <label className="block font-extrabold" htmlFor="cari-wilayah">Cari wilayah, landmark, atau istilah</label>
+          <label className="block font-semibold" htmlFor="cari-wilayah">Cari wilayah, landmark, atau istilah</label>
           <input id="cari-wilayah" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Contoh: Karo, masjid, candi, mejan" className="mt-2 min-h-12 w-full max-w-xl rounded-md border-2 border-ink/30 bg-white px-4 text-base" />
         </search>
 
@@ -61,7 +60,7 @@ export default function Directory({ params, unknown = false }: { params: URLSear
         </div>
         <p className="mt-3 mb-0 max-w-[68ch] text-sm">{theme ? `${theme.about} ` : ''}Jalur menunjukkan wilayah yang sudah punya materi di atlas ini. Itu tidak berarti budayanya hanya ada di sana, atau tidak ada di wilayah lain.</p>
 
-        <p className="mt-6 mb-0 font-bold" role="status">{matches.length} dari {ADMIN.length} wilayah ditampilkan</p>
+        <p className="mt-6 mb-0 font-semibold" role="status">{matches.length} dari {ADMIN.length} wilayah ditampilkan</p>
         {!matches.length && <button type="button" className="btn btn-terra mt-3" onClick={() => { setQuery(''); go('/wilayah'); }}>Hapus pencarian dan jalur</button>}
 
         {ZONES.map((zone) => {
@@ -82,10 +81,10 @@ export default function Directory({ params, unknown = false }: { params: URLSear
                       <a className="group grid min-h-24 grid-cols-[2.5rem_minmax(0,1fr)] gap-3 py-3" href={href('/wilayah', { id })}>
                         <span className="pt-1 font-display text-2xl text-terracotta-700 tabular-nums" aria-hidden="true">{String(ADMIN.indexOf(d) + 1).padStart(2, '0')}</span>
                         <span>
-                          <span className="block font-display text-2xl leading-tight group-hover:text-terracotta-700">{d.name}<span className="ml-2 font-sans text-xs font-bold tracking-wider uppercase opacity-75">{d.type}</span></span>
-                          <span className="block font-bold">{LANDMARKS[id].name}</span>
+                          <span className="block font-display text-2xl leading-tight group-hover:text-terracotta-700">{d.name}<span className="ml-2 font-sans text-xs font-semibold opacity-75">{d.type}</span></span>
+                          <span className="block font-semibold">{LANDMARKS[id].name}</span>
                           <span className="block text-sm opacity-80">{LANDMARKS[id].preview}</span>
-                          <span className="mt-1 block text-xs font-bold">
+                          <span className="mt-1 block text-xs font-semibold">
                             {visited ? '✓ Sudah dikunjungi' : 'Belum dikunjungi'} · {found}/{scene.spots.length} titik budaya
                             {score !== undefined && ` · kuis ${score}%`}
                             {LANDMARKS[id].evidence === 'terbatas' && ' · dasar pemilihan lemah'}

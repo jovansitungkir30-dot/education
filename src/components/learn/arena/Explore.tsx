@@ -18,7 +18,7 @@ function Mini({ exhibit, onRight, onWrong }: { exhibit: Exhibit; onRight: () => 
   return (
     <section className="rounded-lg border-2 border-dashed border-ink/25 p-3">
       <p className="eyebrow m-0 text-terracotta-700">Pertanyaan mini</p>
-      <p className="mt-1 mb-2 font-bold">{mini.q}</p>
+      <p className="mt-1 mb-2 font-semibold">{mini.q}</p>
       <div className="grid gap-2">
         {mini.options.map((o, i) => (
           <button
@@ -28,7 +28,7 @@ function Mini({ exhibit, onRight, onWrong }: { exhibit: Exhibit; onRight: () => 
             onClick={() => {
               if (i === mini.answer) { setSolved(true); onRight(); } else { setWrong([...wrong, i]); onWrong(); }
             }}
-            className={`min-h-11 rounded-md border-2 px-3 py-2 text-left text-sm font-bold ${solved && i === mini.answer ? 'anim-pop border-emerald-600 bg-emerald-50' : wrong.includes(i) ? 'border-amber-600/50 opacity-55' : 'cursor-pointer border-ink/20 bg-white enabled:hover:border-terracotta-500'}`}
+            className={`min-h-11 rounded-md border-2 px-3 py-2 text-left text-sm font-semibold ${solved && i === mini.answer ? 'anim-pop border-emerald-600 bg-emerald-50' : wrong.includes(i) ? 'border-amber-600/50 opacity-55' : 'cursor-pointer border-ink/20 bg-white enabled:hover:border-terracotta-500'}`}
           >
             {o}
           </button>

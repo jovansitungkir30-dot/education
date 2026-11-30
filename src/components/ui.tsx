@@ -15,7 +15,7 @@ const TONE: Record<Knowledge, string> = {
 
 export function KindTag({ kind }: { kind: Knowledge }) {
   return (
-    <span title={KNOWLEDGE[kind].hint} className={`inline-block rounded border-l-4 px-2 py-0.5 text-[11px] font-extrabold uppercase tracking-wider ${TONE[kind]}`}>
+    <span title={KNOWLEDGE[kind].hint} className={`inline-block rounded border-l-4 px-2 py-0.5 text-xs font-semibold ${TONE[kind]}`}>
       {KNOWLEDGE[kind].label}
     </span>
   );
@@ -27,7 +27,7 @@ export function SourceLinks({ ids }: { ids: SourceId[] }) {
     return (
       <span className="ml-1 inline-flex flex-wrap gap-0.5 align-baseline">
         {ids.map((id) => (
-          <button key={id} type="button" onClick={() => cite.open(id)} className="min-h-6 min-w-6 cursor-pointer rounded px-1 text-xs font-extrabold text-terracotta-700 tabular-nums hover:bg-cream" aria-label={`Sumber ${cite.number(id)}: ${SOURCES[id].publisher}`} title={SOURCES[id].publisher}>
+          <button key={id} type="button" onClick={() => cite.open(id)} className="min-h-6 min-w-6 cursor-pointer rounded px-1 text-xs font-semibold text-terracotta-700 tabular-nums hover:bg-cream" aria-label={`Sumber ${cite.number(id)}: ${SOURCES[id].publisher}`} title={SOURCES[id].publisher}>
             [{cite.number(id)}]
           </button>
         ))}
@@ -72,7 +72,7 @@ export function FactBlock({ item }: { item: Fact }) {
 export function Credit({ id, className = '' }: { id: PhotoId; className?: string }) {
   const p = photo(id);
   return (
-    <span className={`text-[11px] leading-snug opacity-80 ${className}`}>
+    <span className={`text-xs leading-snug opacity-80 ${className}`}>
       Foto: <a className="underline" href={p.page} target="_blank" rel="noreferrer">{p.author}</a> ·{' '}
       {p.licenseUrl ? <a className="underline" href={p.licenseUrl} target="_blank" rel="noreferrer">{p.license}</a> : p.license}
     </span>
@@ -92,11 +92,11 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
   );
 }
 
-export function SectionHead({ eyebrow, title, children, as: Tag = 'h2' }: { eyebrow: string; title: string; children?: ReactNode; as?: 'h1' | 'h2' }) {
+export function SectionHead({ eyebrow, title, children, as: Tag = 'h2' }: { eyebrow?: string; title: string; children?: ReactNode; as?: 'h1' | 'h2' }) {
   return (
     <Reveal className="max-w-3xl">
-      <p className="eyebrow text-terracotta-400">{eyebrow}</p>
-      <Tag className="display mt-3 mb-0">{title}</Tag>
+      {eyebrow && <p className="eyebrow text-terracotta-400">{eyebrow}</p>}
+      <Tag className={`display mb-0 ${eyebrow ? 'mt-2' : 'mt-0'}`}>{title}</Tag>
       {children && <p className="mt-4 text-lg leading-relaxed opacity-80">{children}</p>}
     </Reveal>
   );

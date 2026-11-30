@@ -56,7 +56,7 @@ function DiscoveryLog() {
             <li key={d.id} className="list-none border-t border-ink/15">
               <a className="flex min-h-14 items-center justify-between gap-3 py-2 hover:text-terracotta-700" href={href('/wilayah', { id: d.id })}>
                 <span><span className="block font-display text-xl leading-tight">{d.title}</span><span className="text-xs">{districtById(d.id)!.name}</span></span>
-                <span className="text-sm font-extrabold whitespace-nowrap">{n === d.spots.length ? '✓ lengkap' : `${n}/${d.spots.length}`}</span>
+                <span className="text-sm font-semibold whitespace-nowrap">{n === d.spots.length ? '✓ lengkap' : `${n}/${d.spots.length}`}</span>
               </a>
             </li>
           );

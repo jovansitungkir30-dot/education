@@ -69,7 +69,7 @@ export default function RegionShowcase() {
                 <a className="btn btn-gold" href={href('/wilayah', { id })}>Jelajahi {district.name} →</a>
                 <button type="button" className="btn btn-line" onClick={random}>Kejutkan saya</button>
               </div>
-              {photo && <p className="mt-3 mb-0 text-[11px] opacity-75">{RELATIONS[photo.relation].label}: {photo.alt} Foto: <a className="underline" href={photo.page} target="_blank" rel="noreferrer">{photo.author}</a>, {photo.license}.</p>}
+              {photo && <p className="mt-3 mb-0 text-xs opacity-75">{RELATIONS[photo.relation].label}: {photo.alt} Foto: <a className="underline" href={photo.page} target="_blank" rel="noreferrer">{photo.author}</a>, {photo.license}.</p>}
             </div>
           </article>
 
@@ -77,7 +77,7 @@ export default function RegionShowcase() {
             <ul className="m-0 grid max-h-[30rem] grid-cols-2 content-start gap-x-3 overflow-y-auto p-0 pr-1" aria-label="Indeks wilayah">
               {list.map((d) => (
                 <li key={d.id} className="list-none border-t border-ivory/15">
-                  <button type="button" aria-pressed={d.id === id} onClick={() => setId(d.id)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setId(d.id); }} className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-1 py-1.5 text-left text-sm font-bold ${d.id === id ? 'text-gold-300' : 'opacity-85 hover:opacity-100'}`}>
+                  <button type="button" aria-pressed={d.id === id} onClick={() => setId(d.id)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setId(d.id); }} className={`flex min-h-11 w-full cursor-pointer items-center justify-between gap-1 py-1.5 text-left text-sm font-semibold ${d.id === id ? 'text-gold-300' : 'opacity-85 hover:opacity-100'}`}>
                     <span>{d.type === 'kota' ? 'Kota ' : ''}{d.name}</span>
                     {state.visited.region.includes(d.id) && <span aria-label="sudah dikunjungi">✓</span>}
                   </button>

@@ -33,12 +33,12 @@ function Match({ pairs }: Extract<ActivityData, { type: 'match' }>) {
         const value = chosen[p.left] ?? '';
         return (
           <label key={p.left} className="grid items-center gap-2 sm:grid-cols-[1fr_2fr_6rem]">
-            <span className="font-bold">{p.left}</span>
+            <span className="font-semibold">{p.left}</span>
             <select className="min-h-11 rounded-lg border border-ink/30 bg-white px-3" value={value} onChange={(e) => setChosen({ ...chosen, [p.left]: e.target.value })}>
               <option value="">Pilih…</option>
               {options.map((o) => <option key={o}>{o}</option>)}
             </select>
-            <span className="text-sm font-bold" aria-live="polite">{value && (value === p.right ? '✓ Cocok' : '✗ Coba lagi')}</span>
+            <span className="text-sm font-semibold" aria-live="polite">{value && (value === p.right ? '✓ Cocok' : '✗ Coba lagi')}</span>
           </label>
         );
       })}
@@ -59,7 +59,7 @@ function Classify({ items }: Extract<ActivityData, { type: 'classify' }>) {
               <button key={k} type="button" className="chip" aria-pressed={chosen[i] === k} onClick={() => setChosen({ ...chosen, [i]: k })}>{KNOWLEDGE[k].label}</button>
             ))}
           </div>
-          <p className="mb-0 text-sm font-bold" aria-live="polite">
+          <p className="mb-0 text-sm font-semibold" aria-live="polite">
             {chosen[i] && (chosen[i] === it.answer ? '✓ Benar.' : `✗ Belum tepat. Coba pikirkan ini: ${KNOWLEDGE[it.answer].hint}`)}
           </p>
         </li>

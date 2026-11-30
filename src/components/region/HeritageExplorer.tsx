@@ -16,7 +16,7 @@ function Picker({ ids, names, at, onPick, label }: { ids: string[]; names: strin
         return (
           <button key={id} type="button" aria-pressed={i === at} onClick={() => onPick(i)} className={`relative flex cursor-pointer flex-col overflow-hidden rounded-lg border-2 bg-white/70 text-left transition ${i === at ? 'border-terracotta-500 shadow-lg' : 'border-transparent hover:border-ink/30'}`}>
             <SafeImage src={`./${photo.file}`} alt="" className="block aspect-[4/3] w-full object-cover" />
-            <span className="block grow px-2.5 py-2 text-sm leading-tight font-extrabold">{names[i]}</span>
+            <span className="block grow px-2.5 py-2 text-sm leading-tight font-semibold">{names[i]}</span>
           </button>
         );
       })}
@@ -69,8 +69,8 @@ export function FoodExplorer({ links }: { links: Link<FoodId>[] }) {
     <>
       <Picker label="Pilih hidangan" at={at} onPick={setAt} ids={links.map((x) => x[0])} names={links.map((x) => FOODS[x[0]].name)} />
       <Shell key={id} id={id} name={food.name}>
-        <p className="mt-0 text-sm font-bold">{food.from}</p>
-        <p className="mt-0 max-w-[62ch] leading-[1.75]">{food.about}<SourceLinks ids={food.sources} /></p>
+        <p className="mt-0 text-sm font-semibold">{food.from}</p>
+        <p className="mt-0 max-w-[62ch] leading-(--leading-reading)">{food.about}<SourceLinks ids={food.sources} /></p>
         {food.ingredients.length > 0 && (
           <>
             <h4 className="mt-4 mb-2 text-lg">Bahan utama</h4>
@@ -80,7 +80,7 @@ export function FoodExplorer({ links }: { links: Link<FoodId>[] }) {
           </>
         )}
         {food.steps && <Steps title="Garis besar cara membuat" steps={food.steps} />}
-        {food.context && <p className="mt-5 mb-0 max-w-[62ch] leading-[1.75]">{food.context}</p>}
+        {food.context && <p className="mt-5 mb-0 max-w-[62ch] leading-(--leading-reading)">{food.context}</p>}
       </Shell>
     </>
   );
@@ -94,11 +94,11 @@ export function CustomExplorer({ links }: { links: Link<CustomId>[] }) {
     <>
       <Picker label="Pilih tradisi" at={at} onPick={setAt} ids={links.map((x) => x[0])} names={links.map((x) => CUSTOMS[x[0]].name)} />
       <Shell key={id} id={id} name={c.name}>
-        <p className="mt-0 flex flex-wrap items-center gap-2 text-sm font-bold">{(c.kind === 'folklore' || c.kind === 'interpretation') && <KindTag kind={c.kind} />} {c.community}</p>
-        <p className="mt-2 max-w-[62ch] leading-[1.75]">{c.about}<SourceLinks ids={c.sources} /></p>
+        <p className="mt-0 flex flex-wrap items-center gap-2 text-sm font-semibold">{(c.kind === 'folklore' || c.kind === 'interpretation') && <KindTag kind={c.kind} />} {c.community}</p>
+        <p className="mt-2 max-w-[62ch] leading-(--leading-reading)">{c.about}<SourceLinks ids={c.sources} /></p>
         {c.practice && <Steps title="Bagaimana berlangsung" steps={c.practice} />}
-        {c.meaning && <p className="mt-5 mb-0 max-w-[62ch] leading-[1.75]"><strong>Makna. </strong>{c.meaning}</p>}
-        {c.today && <p className="mt-3 mb-0 max-w-[62ch] leading-[1.75]"><strong>Kini. </strong>{c.today}</p>}
+        {c.meaning && <p className="mt-5 mb-0 max-w-[62ch] leading-(--leading-reading)"><strong>Makna. </strong>{c.meaning}</p>}
+        {c.today && <p className="mt-3 mb-0 max-w-[62ch] leading-(--leading-reading)"><strong>Kini. </strong>{c.today}</p>}
         {c.related && <p className="mt-3 mb-0 text-sm"><strong>Terkait:</strong> {c.related.join(', ')}</p>}
       </Shell>
     </>

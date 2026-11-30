@@ -61,7 +61,7 @@ export default function CulturalQuiz({ areaId, onJump }: { areaId: string; onJum
           <p className="max-w-[58ch] text-sm opacity-80">{items.length} soal, tanpa batas waktu.</p>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" className="btn btn-gold" onClick={start}>Mulai {items.length} soal</button>
-            {best !== undefined && <span className="text-sm font-bold">Nilai terbaik Anda: {best}%</span>}
+            {best !== undefined && <span className="text-sm font-semibold">Nilai terbaik Anda: {best}%</span>}
           </div>
         </div>
       )}
@@ -72,7 +72,7 @@ export default function CulturalQuiz({ areaId, onJump }: { areaId: string; onJum
             <ol className="m-0 flex flex-1 gap-1.5 p-0" aria-hidden="true">
               {results.map((r, i) => <li key={i} className={`h-2 flex-1 list-none rounded-full ${r === null ? (i === at ? 'bg-terracotta-500' : 'bg-ink/15') : r ? 'bg-emerald-600' : 'bg-red-600'}`} />)}
             </ol>
-            <span className="text-sm font-extrabold whitespace-nowrap">Soal {at + 1} dari {items.length} · {items[at].topic}</span>
+            <span className="text-sm font-semibold whitespace-nowrap">Soal {at + 1} dari {items.length} · {items[at].topic}</span>
           </div>
           <div key={`${round}-${at}`} className="animate-[rise_0.35s_ease-out]">
             <Question ask={items[at].ask} result={results[at]} onAnswer={(ok) => setResults((r) => r.map((x, i) => (i === at ? ok : x)))} />

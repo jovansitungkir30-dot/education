@@ -160,7 +160,7 @@ export default function DioramaCanvas({ diorama, active, found, spin, reset, moo
           <Rig lift={lift} diorama={diorama} active={active} spin={spin} reset={reset} dots={dots} onReady={() => setReady(true)} />
         </Suspense>
       </Stage>
-      {!ready && <div className="pointer-events-none absolute inset-0 grid place-items-center bg-forest-900/60 font-bold" role="status">Menyusun diorama…</div>}
+      {!ready && <div className="pointer-events-none absolute inset-0 grid place-items-center bg-forest-900/60 font-semibold" role="status">Menyusun diorama…</div>}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {diorama.spots.map((spot, i) => (
           <button
@@ -171,7 +171,7 @@ export default function DioramaCanvas({ diorama, active, found, spin, reset, moo
             aria-pressed={active === i}
             aria-label={`Titik temuan ${i + 1}: ${spot.title}`}
             style={{ visibility: 'hidden' }}
-            className={`pointer-events-auto absolute top-0 left-0 grid size-10 cursor-pointer place-items-center rounded-full border-2 text-sm font-extrabold shadow-xl ${
+            className={`pointer-events-auto absolute top-0 left-0 grid size-10 cursor-pointer place-items-center rounded-full border-2 text-sm font-semibold shadow-xl ${
               active === i ? 'border-ivory bg-terracotta-500 text-ivory' : found.has(spot.id) ? 'border-forest-950 bg-gold-500 text-forest-950' : 'border-gold-300 bg-forest-950/90 text-gold-300'
             }`}
           >

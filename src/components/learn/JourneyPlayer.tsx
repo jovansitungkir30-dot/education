@@ -50,14 +50,14 @@ export default function JourneyPlayer({ journey }: { journey: Journey }) {
     <div className="paper min-h-dvh pb-16 text-ink">
       <header className="bg-forest-900 pt-24 pb-5 text-ivory">
         <div className="wrap">
-          <a className="inline-flex min-h-11 items-center text-sm font-bold text-gold-300 hover:underline" href={href('/learn', { view: 'jalur' })}>← Semua jalur</a>
+          <a className="inline-flex min-h-11 items-center text-sm font-semibold text-gold-300 hover:underline" href={href('/learn', { view: 'jalur' })}>← Semua jalur</a>
           <h1 className="mt-1 mb-3 text-3xl sm:text-4xl">{journey.title}</h1>
           <ol className="m-0 flex gap-1.5 overflow-x-auto p-0 pb-1" aria-label="Perhentian">
             {journey.stations.map((s, i) => {
               const seen = state.visited.lesson.includes(key(i));
               return (
                 <li key={s.title} className="min-w-28 flex-1 list-none">
-                  <button type="button" aria-current={i === at && !finished ? 'step' : undefined} onClick={() => goTo(i)} className={`block min-h-14 w-full cursor-pointer border-t-4 pt-2 pr-2 text-left text-xs ${i === at && !finished ? 'border-gold-300 font-extrabold' : seen ? 'border-gold-700 opacity-90' : 'border-ivory/25 opacity-70'}`}>
+                  <button type="button" aria-current={i === at && !finished ? 'step' : undefined} onClick={() => goTo(i)} className={`block min-h-14 w-full cursor-pointer border-t-4 pt-2 pr-2 text-left text-xs ${i === at && !finished ? 'border-gold-300 font-semibold' : seen ? 'border-gold-700 opacity-90' : 'border-ivory/25 opacity-70'}`}>
                     {seen ? '✓ ' : `${i + 1}. `}{s.title}
                   </button>
                 </li>
@@ -74,7 +74,7 @@ export default function JourneyPlayer({ journey }: { journey: Journey }) {
             <h2 className="mt-2 mb-3 text-4xl">{journey.title}</h2>
             <p className="text-lg">{answered ? `Dalam sesi ini Anda menjawab tepat ${results.filter(Boolean).length} dari ${answered} tantangan.` : 'Anda sudah menyelesaikan semua perhentian.'}</p>
             <ul className="mx-auto my-5 max-w-md p-0 text-left">
-              {journey.stations.map((s) => <li key={s.title} className="list-none border-t border-ink/15 py-2.5"><a className="font-bold underline underline-offset-2" href={href(s.more.path, s.more.params)}>{s.title}</a><span className="block text-sm opacity-80">{s.why}</span></li>)}
+              {journey.stations.map((s) => <li key={s.title} className="list-none border-t border-ink/15 py-2.5"><a className="font-semibold underline underline-offset-2" href={href(s.more.path, s.more.params)}>{s.title}</a><span className="block text-sm opacity-80">{s.why}</span></li>)}
             </ul>
             <div className="flex flex-wrap justify-center gap-3">
               <a className="btn btn-terra" href={href('/learn', { jalur: next.id })}>Jalur berikutnya: {next.title} →</a>
@@ -94,7 +94,7 @@ export default function JourneyPlayer({ journey }: { journey: Journey }) {
                     <figcaption className="mt-1.5 text-xs"><strong>{RELATIONS[station.photo.relation].label}:</strong> {station.photo.alt}</figcaption>
                   </figure>
                 )}
-                {station.text.map((t) => <p key={t} className="max-w-[62ch] text-[1.05rem] leading-[1.75]">{t}</p>)}
+                {station.text.map((t) => <p key={t} className="max-w-[62ch] text-lg leading-(--leading-reading)">{t}</p>)}
                 {station.compare && (
                   <div className="grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-ink/20" aria-label="Perbandingan">
                     {station.compare.map((side) => (
@@ -119,7 +119,7 @@ export default function JourneyPlayer({ journey }: { journey: Journey }) {
                 </div>
               </div>
             </div>
-            <button type="button" className="mt-8 min-h-11 cursor-pointer text-sm font-bold underline" onClick={() => setPanel(true)}>Kredit foto jalur ini</button>
+            <button type="button" className="mt-8 min-h-11 cursor-pointer text-sm font-semibold underline" onClick={() => setPanel(true)}>Kredit foto jalur ini</button>
           </article>
         )}
       </div>

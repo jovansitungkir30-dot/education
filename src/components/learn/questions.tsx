@@ -75,7 +75,7 @@ function OnMap({ ask, result, onAnswer }: AnswerProps<Extract<Ask, { type: 'map'
       </svg>
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         {ask.candidates.map((id, i) => (
-          <button key={id} type="button" aria-disabled={done} onClick={() => choose(id)} className={`min-h-12 rounded-md border-2 px-3 py-2 text-left text-sm font-extrabold ${done ? 'cursor-default' : 'cursor-pointer'} ${tone(stateOf(done, mine === id, id === ask.answer))}`}>
+          <button key={id} type="button" aria-disabled={done} onClick={() => choose(id)} className={`min-h-12 rounded-md border-2 px-3 py-2 text-left text-sm font-semibold ${done ? 'cursor-default' : 'cursor-pointer'} ${tone(stateOf(done, mine === id, id === ask.answer))}`}>
             {letters[i]}
             {/* The zone is offered to those who cannot see the map; the name appears after answering. */}
             <span className="sr-only">, di zona {zoneOf(id).name}</span>
@@ -109,11 +109,11 @@ function Order({ ask, result, onAnswer }: AnswerProps<Extract<Ask, { type: 'orde
           return (
             <li key={ask.items[i].label} className="list-none">
               <button type="button" aria-disabled={done || at >= 0} onClick={() => add(i)} className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-md border-2 px-3 py-2.5 text-left ${done ? tone(at === i ? 'right' : 'wrong') : at >= 0 ? 'border-terracotta-500 bg-cream' : tone('idle')}`}>
-                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-forest-900 text-sm font-extrabold text-gold-300">{at >= 0 ? at + 1 : '?'}</span>
+                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-forest-900 text-sm font-semibold text-gold-300">{at >= 0 ? at + 1 : '?'}</span>
                 <span>
                   {ask.items[i].label}
                   {at >= 0 && <span className="sr-only">, urutan pilihan Anda {at + 1}</span>}
-                  {done && <span className="block text-xs font-bold">{ask.items[i].when} · urutan yang tepat: {i + 1}</span>}
+                  {done && <span className="block text-xs font-semibold">{ask.items[i].when} · urutan yang tepat: {i + 1}</span>}
                 </span>
               </button>
             </li>
@@ -144,7 +144,7 @@ export function Question(props: AnswerProps<Ask>) {
   const { ask } = props;
   return (
     <div>
-      <p className="mt-0 mb-4 text-xl leading-snug font-bold">{ask.q}</p>
+      <p className="mt-0 mb-4 text-xl leading-snug font-semibold">{ask.q}</p>
       {ask.type === 'choice' && <Choice {...props} ask={ask} />}
       {ask.type === 'map' && <OnMap {...props} ask={ask} />}
       {ask.type === 'order' && <Order {...props} ask={ask} />}

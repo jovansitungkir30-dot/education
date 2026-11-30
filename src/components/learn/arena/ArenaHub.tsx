@@ -42,12 +42,12 @@ function RoomList() {
             <button type="button" onClick={() => open(t.id)} className="group flex h-full w-full cursor-pointer flex-col rounded-2xl border-2 border-ivory/20 bg-forest-900 p-5 text-left transition hover:-translate-y-1 hover:border-gold-300">
               <span className="flex items-start justify-between gap-3">
                 <span aria-hidden="true" className="text-4xl transition-transform group-hover:scale-110">{ICON[t.id]}</span>
-                <span className="rounded-full border border-gold-700 px-3 py-1 text-xs font-extrabold text-gold-300">{s.complete ? '🏅 Lencana diraih' : s.level}</span>
+                <span className="rounded-full border border-gold-700 px-3 py-1 text-xs font-semibold text-gold-300">{s.complete ? '🏅 Lencana diraih' : s.level}</span>
               </span>
               <span className="eyebrow mt-3 block text-gold-300">{t.title}</span>
               <span className="block font-display text-2xl leading-tight">{t.room}</span>
               <span className="mt-2 block grow text-sm opacity-80">{t.intro}</span>
-              <span className="mt-3 block text-xs font-bold">{t.exhibits.length} objek · {s.games.length} permainan · penguasaan {s.mastery}%</span>
+              <span className="mt-3 block text-xs font-semibold">{t.exhibits.length} objek · {s.games.length} permainan · penguasaan {s.mastery}%</span>
               <span aria-hidden="true" className="mt-1.5 block h-2 overflow-hidden rounded-full bg-ivory/15"><span className="block h-full bg-gold-500 transition-[width] duration-700" style={{ width: `${s.mastery}%` }} /></span>
               <span className="btn btn-gold mt-4 self-start">{s.mastery ? 'Lanjutkan' : 'Masuk ruang'} →</span>
             </button>
@@ -66,7 +66,6 @@ function Intro({ topic }: { topic: Topic }) {
     <div className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_23rem]">
       <Arena theme={topic.theme} exhibits={topic.exhibits} focus={peek} marks={peek ? { [peek]: 'focus' } : {}} progress={status.mastery / 100} spin onPick={(id) => setPeek(peek === id ? null : id)} />
       <div className="paper rounded-xl p-5">
-        <p className="eyebrow m-0 text-terracotta-700">Pengantar</p>
         <p className="mt-2 leading-relaxed">{topic.intro}</p>
         <h3 className="mb-2 text-xl">Tujuan belajar</h3>
         <ul className="m-0 list-disc space-y-1 pl-5 text-sm">{topic.goals.map((g) => <li key={g}>{g}</li>)}</ul>
@@ -93,7 +92,7 @@ function Room({ topic, game }: { topic: Topic; game: GameId | null }) {
     <div>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <button type="button" className="min-h-11 cursor-pointer text-sm font-bold text-gold-300 hover:underline" onClick={() => go('/learn', { view: 'arena' })}>← Keluar ke daftar ruang</button>
+          <button type="button" className="min-h-11 cursor-pointer text-sm font-semibold text-gold-300 hover:underline" onClick={() => go('/learn', { view: 'arena' })}>← Keluar ke daftar ruang</button>
           <h2 className="m-0 text-3xl sm:text-4xl">{topic.room}</h2>
         </div>
         <button type="button" className="chip" onClick={() => setCredits(true)}>Sumber dan kredit foto</button>

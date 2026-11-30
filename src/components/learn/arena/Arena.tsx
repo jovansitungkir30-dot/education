@@ -89,7 +89,7 @@ export default function Arena({ theme, exhibits, focus = null, marks = {}, react
   return (
     <div className="overflow-hidden rounded-xl bg-forest-950 text-ivory">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ivory/10 px-3 py-2 text-xs">
-        <span className="font-bold opacity-80" role="status">{broken ? '3D tidak dapat dimuat. Permainan tetap berjalan dalam mode 2D.' : flat ? 'Mode 2D' : 'Mode 3D · geser untuk memutar, ketuk objek atau nomornya'}</span>
+        <span className="font-semibold opacity-80" role="status">{broken ? '3D tidak dapat dimuat. Permainan tetap berjalan dalam mode 2D.' : flat ? 'Mode 2D' : 'Mode 3D · geser untuk memutar, ketuk objek atau nomornya'}</span>
         <span className="flex gap-2">
           {!flat && <button type="button" className="chip min-h-9 py-1 text-xs" onClick={() => setReset((n) => n + 1)}>Atur ulang kamera</button>}
           {!broken && <button type="button" className="chip min-h-9 py-1 text-xs" aria-pressed={flat} onClick={toggle}>Mode 2D</button>}
@@ -113,7 +113,7 @@ export default function Arena({ theme, exhibits, focus = null, marks = {}, react
                 <span className="block grow p-2.5 text-sm">
                   <strong className="mr-1.5">{i + 1}.</strong>
                   {named(e.id) ? <strong>{e.name}</strong> : e.look}
-                  {pins[e.id] && <span className="mt-1.5 block rounded bg-forest-950/80 px-2 py-1 text-xs font-extrabold text-gold-300">{pins[e.id]}</span>}
+                  {pins[e.id] && <span className="mt-1.5 block rounded bg-forest-950/80 px-2 py-1 text-xs font-semibold text-gold-300">{pins[e.id]}</span>}
                 </span>
               </button>
             </li>
@@ -126,7 +126,7 @@ export default function Arena({ theme, exhibits, focus = null, marks = {}, react
               <ArenaScene theme={theme} exhibits={exhibits} focus={focus} marks={marks} reaction={reaction} progress={progress} spin={spin} resetKey={resetKey} markers={markers} onPick={onPick} onReady={() => setReady(true)} onLost={fail} />
             </Suspense>
           </Guard>
-          {!ready && <div className="pointer-events-none absolute inset-0 grid place-items-center font-bold" role="status">Menyiapkan ruang 3D…</div>}
+          {!ready && <div className="pointer-events-none absolute inset-0 grid place-items-center font-semibold" role="status">Menyiapkan ruang 3D…</div>}
           <div className="pointer-events-none absolute inset-0 overflow-hidden">
             {exhibits.map((e, i) => (
               <button
@@ -140,9 +140,9 @@ export default function Arena({ theme, exhibits, focus = null, marks = {}, react
                 style={{ visibility: 'hidden' }}
                 className="pointer-events-auto absolute top-0 left-0 flex max-w-[11rem] cursor-pointer flex-col items-center gap-1"
               >
-                <span className={`grid size-11 place-items-center rounded-full border-2 text-base font-extrabold shadow-xl ${BUTTON[marks[e.id] ?? 'idle']}`}>{marks[e.id] === 'done' || marks[e.id] === 'right' ? '✓' : i + 1}</span>
+                <span className={`grid size-11 place-items-center rounded-full border-2 text-base font-semibold shadow-xl ${BUTTON[marks[e.id] ?? 'idle']}`}>{marks[e.id] === 'done' || marks[e.id] === 'right' ? '✓' : i + 1}</span>
                 {(named(e.id) || pins[e.id]) && (
-                  <span className="rounded-md bg-forest-950/90 px-2 py-1 text-[11px] leading-tight font-extrabold shadow">
+                  <span className="rounded-md bg-forest-950/90 px-2 py-1 text-xs leading-tight font-semibold shadow">
                     {named(e.id) && <span className="block">{e.name}</span>}
                     {pins[e.id] && <span className="block text-gold-300">{pins[e.id]}</span>}
                   </span>

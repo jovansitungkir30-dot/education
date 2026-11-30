@@ -53,7 +53,7 @@ export function Navbar({ path }: { path: string }) {
         </a>
         <ul className="m-0 hidden items-center gap-1 p-0 lg:flex">{links}</ul>
         <div className="flex items-center gap-2">
-          <a href={href('/learn', { view: 'progress' })} className="whitespace-nowrap rounded-full border border-gold-500/50 px-3.5 py-2 text-xs font-extrabold text-gold-300 tabular-nums">
+          <a href={href('/learn', { view: 'progress' })} className="whitespace-nowrap rounded-full border border-gold-500/50 px-3.5 py-2 text-xs font-semibold text-gold-300 tabular-nums">
             {points} <span className="font-semibold max-sm:sr-only">poin</span><span aria-hidden="true" className="sm:hidden">pt</span>
           </a>
           <button type="button" className="chip lg:hidden" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>

@@ -60,7 +60,7 @@ export default function Guess({ topic, round, onDone, onAgain }: { topic: Topic;
             <p className="m-0 text-sm opacity-75">Putar dan perbesar objek untuk memeriksanya.</p>
             <div className="grid gap-2" role="group" aria-label="Pilihan jawaban">
               {options.map((o) => (
-                <button key={o.id} type="button" disabled={solved || wrong.includes(o.id)} onClick={() => answer(o.id)} className={`min-h-12 rounded-lg border-2 px-3 py-2 text-left text-sm font-extrabold ${solved && o.id === target.id ? 'anim-pop border-emerald-600 bg-emerald-50' : wrong.includes(o.id) ? 'border-amber-600/50 line-through opacity-55' : 'cursor-pointer border-ink/20 bg-white enabled:hover:border-terracotta-500'}`}>
+                <button key={o.id} type="button" disabled={solved || wrong.includes(o.id)} onClick={() => answer(o.id)} className={`min-h-12 rounded-lg border-2 px-3 py-2 text-left text-sm font-semibold ${solved && o.id === target.id ? 'anim-pop border-emerald-600 bg-emerald-50' : wrong.includes(o.id) ? 'border-amber-600/50 line-through opacity-55' : 'cursor-pointer border-ink/20 bg-white enabled:hover:border-terracotta-500'}`}>
                   {o.name}
                 </button>
               ))}

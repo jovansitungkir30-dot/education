@@ -69,7 +69,7 @@ export default function RegionSearch({ onSelect }: { onSelect: (id: string) => v
             onPointerMove={() => setAt(i)}
             className={`list-none cursor-pointer rounded-md px-3 py-2 ${i === active ? 'bg-cream' : ''}`}
           >
-            <span className="block text-sm font-extrabold">{fullName(d)}</span>
+            <span className="block text-sm font-semibold">{fullName(d)}</span>
             <span className="block text-xs">{LANDMARKS[d.id]?.name ?? 'Badan air'}</span>
           </li>
         ))}

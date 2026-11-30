@@ -71,12 +71,11 @@ function Hero() {
           </div>
         </Suspense>
       </div>
-      <p className="pointer-events-none absolute bottom-1 left-3 z-10 m-0 max-w-[60%] text-[9px] leading-tight opacity-60">Citra: Sentinel-2 cloudless 2016, EOX (CC BY 4.0) · Ketinggian: Mapzen/SRTM</p>
+      <p className="pointer-events-none absolute bottom-1 left-3 z-10 m-0 max-w-[60%] text-xs leading-tight opacity-60">Citra: Sentinel-2 cloudless 2016, EOX (CC BY 4.0) · Ketinggian: Mapzen/SRTM</p>
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/45 via-35% to-transparent lg:bg-gradient-to-r lg:from-forest-950/90 lg:via-forest-950/45 lg:to-transparent lg:to-65%" />
       <motion.div style={{ y: textY, opacity: textFade }} className="wrap pointer-events-none relative flex h-full flex-col justify-end pb-20 lg:justify-center lg:pb-0">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.15 }} className="max-w-xl [text-shadow:0_2px_16px_rgb(0_0_0/0.45)]">
-          <p className="eyebrow text-gold-300">Atlas budaya Sumatera Utara</p>
-          <h1 className="mt-4 mb-0 text-4xl leading-[1.02] sm:text-6xl xl:text-7xl">Budaya 33 kabupaten dan kota</h1>
+          <h1 className="display display-hero m-0">Budaya 33 kabupaten dan kota</h1>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-cream sm:text-lg">Jelajahi peta 3D, kuliner, tradisi, dan alat musik Sumatera Utara.</p>
           <div className="pointer-events-auto mt-7 flex flex-wrap gap-3">
             <button type="button" className="btn btn-gold" onClick={() => go('/explore')}>Jelajahi peta</button>
@@ -123,7 +122,7 @@ export default function Home() {
                   <a href={href('/wilayah', { id: f.area })} className="group relative block size-full overflow-hidden rounded-lg bg-forest-900 text-ivory">
                     <img src={`./${p.file}`} alt={p.alt} loading="lazy" className="size-full object-cover transition duration-700 group-hover:scale-105" />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 pt-14">
-                      <span className="block text-[11px] font-extrabold tracking-wider text-gold-300 uppercase">{f.kind}</span>
+                      <span className="block text-xs font-semibold text-gold-300 ">{f.kind}</span>
                       <span className="block font-display text-2xl leading-tight">{f.title}</span>
                       <span className="block text-sm leading-snug">{f.text}</span>
                     </span>
@@ -132,14 +131,13 @@ export default function Home() {
               );
             })}
           </div>
-          <button type="button" className="mt-3 min-h-11 cursor-pointer text-sm font-bold underline" onClick={() => setPanel(true)}>Kredit foto temuan</button>
+          <button type="button" className="mt-3 min-h-11 cursor-pointer text-sm font-semibold underline" onClick={() => setPanel(true)}>Kredit foto temuan</button>
         </div>
       </section>
 
       <section className="bg-forest-900 py-20" aria-labelledby="bunyi">
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
-            <p className="eyebrow m-0 text-gold-300">Ruang alat musik 3D</p>
             <h2 id="bunyi" className="display mt-2 mb-4">Mainkan alat musik</h2>
             <p className="mt-0 max-w-[52ch] leading-relaxed opacity-85">Bunyi dibuat oleh komputer.</p>
             <ul className="mt-5 mb-0 grid grid-cols-2 gap-x-4 p-0">

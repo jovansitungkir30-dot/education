@@ -30,7 +30,7 @@ export default function HeroCanvas({ look, onReady, fallback }: { look: RefObjec
               className="pointer-events-auto absolute top-0 left-0 flex flex-col items-center"
               aria-label={`Jelajahi ${districtById(id)!.name}`}
             >
-              <span className="rounded-full border border-gold-300 bg-forest-950/90 px-3 py-1.5 text-[11px] font-extrabold whitespace-nowrap text-ivory shadow-lg hover:bg-gold-500 hover:text-forest-950 sm:text-xs">{districtById(id)!.name}</span>
+              <span className="rounded-full border border-gold-300 bg-forest-950/90 px-3 py-1.5 text-xs font-semibold whitespace-nowrap text-ivory shadow-lg hover:bg-gold-500 hover:text-forest-950 sm:text-xs">{districtById(id)!.name}</span>
               <span className="h-4 w-px bg-gold-300" />
             </a>
           ))}

@@ -201,7 +201,7 @@ export default function Map3D({ selected, hovered, completed, highlight, boundar
   const compass = useRef<HTMLSpanElement>(null);
 
   if (failed) return <>{fallback}</>;
-  if (!data) return <div className="grid h-full place-items-center bg-[#0a4f86] font-bold" role="status">Memuat bentang alam…</div>;
+  if (!data) return <div className="grid h-full place-items-center bg-[#0a4f86] font-semibold" role="status">Memuat bentang alam…</div>;
 
   const hit = (e: ThreeEvent<PointerEvent | MouseEvent>) => {
     const p = groundPoint(e.ray, data);
@@ -248,7 +248,7 @@ export default function Map3D({ selected, hovered, completed, highlight, boundar
         <Camera data={data} selected={selected} hovered={hovered} highlight={highlight} command={command} pins={pins} panel={panel} compass={compass} />
       </Stage>
       <div className="hud pointer-events-none absolute top-20 right-3 z-10 grid size-11 place-items-center rounded-full max-sm:hidden" title="Arah utara">
-        <span ref={compass} className="flex flex-col items-center text-[11px] leading-none font-black">
+        <span ref={compass} className="flex flex-col items-center text-xs leading-none font-black">
           <span className="text-terracotta-500">▲</span>
           <span>U</span>
         </span>
@@ -263,7 +263,7 @@ export default function Map3D({ selected, hovered, completed, highlight, boundar
             aria-label={`Jelajahi ${ADMIN.find((d) => d.id === p.id)!.name}: ${LANDMARKS[p.id].name}`}
             style={{ visibility: 'hidden' }}
             tabIndex={-1}
-            className={`pointer-events-auto absolute top-0 left-0 cursor-pointer rounded-md border border-forest-950/20 bg-ivory px-2 py-0.5 text-[11px] font-extrabold whitespace-nowrap text-forest-950 shadow-md hover:bg-gold-300 ${highlight && !highlight.includes(p.id) ? 'opacity-40' : ''}`}
+            className={`pointer-events-auto absolute top-0 left-0 cursor-pointer rounded-md border border-forest-950/20 bg-ivory px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-forest-950 shadow-md hover:bg-gold-300 ${highlight && !highlight.includes(p.id) ? 'opacity-40' : ''}`}
           >
             {ADMIN.find((d) => d.id === p.id)!.name}
           </button>

@@ -71,7 +71,6 @@ export default function Instruments({ params }: { params: URLSearchParams }) {
     <CitationContext.Provider value={citations}>
       <div className="bg-forest-950 pt-22">
         <div className="wrap">
-          <p className="eyebrow m-0 text-gold-300">Ruang alat musik</p>
           <h1 className="mt-1 mb-2 text-4xl sm:text-5xl">Alat musik tradisional</h1>
           <p className="m-0 max-w-2xl text-sm opacity-80">Bentuk dan cara main mengikuti sumber. <strong>Bunyinya disintesis komputer</strong>, bukan rekaman alat musik asli.</p>
           <div className="mt-4 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Pilih alat musik">
@@ -95,14 +94,14 @@ export default function Instruments({ params }: { params: URLSearchParams }) {
           <div className="grid grid-cols-2 gap-2 pt-3 sm:flex sm:flex-wrap sm:justify-center" role="group" aria-label={`Bagian ${instrument.name}`}>
             {instrument.parts.map((p) => (
               <button key={p.id} type="button" className="min-h-12 cursor-pointer rounded-md border border-ivory/30 px-3 py-1.5 text-left text-sm hover:border-gold-300 active:bg-gold-500 active:text-forest-950" onClick={() => strike(p.id)} aria-keyshortcuts={p.key}>
-                <kbd className="mr-2 rounded bg-ivory/15 px-1.5 font-sans text-xs font-extrabold">{p.key}</kbd>{p.label}
+                <kbd className="mr-2 rounded bg-ivory/15 px-1.5 font-sans text-xs font-semibold">{p.key}</kbd>{p.label}
               </button>
             ))}
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <button type="button" className="btn btn-gold" onClick={compare}>Bandingkan semua bunyi</button>
             <button type="button" className="btn btn-line" onClick={() => setReset((n) => n + 1)}>Atur ulang sudut</button>
-            <label className="flex items-center gap-2 text-sm font-bold">
+            <label className="flex items-center gap-2 text-sm font-semibold">
               Volume
               <input type="range" min={0} max={1} step={0.05} value={volume} onChange={(e) => { setVolume(Number(e.target.value)); setInstrumentVolume(Number(e.target.value)); }} className="w-36 accent-gold-500" />
             </label>
@@ -118,11 +117,11 @@ export default function Instruments({ params }: { params: URLSearchParams }) {
           <div>
             <p className="eyebrow m-0 text-terracotta-700">{instrument.community} · {instrument.family}</p>
             <h2 className="mt-1 mb-4 text-4xl">{instrument.name}</h2>
-            <dl className="m-0 max-w-[62ch] space-y-5 leading-[1.75]">
-              <div><dt className="font-extrabold">Cara memainkan</dt><dd className="m-0">{instrument.how}<SourceLinks ids={instrument.sources} /></dd></div>
-              <div><dt className="font-extrabold">Konteks budaya</dt><dd className="m-0">{instrument.context}</dd></div>
-              <div className="border-l-4 border-terracotta-500 bg-cream py-2 pr-3 pl-4"><dt className="font-extrabold">Yang dipelajari</dt><dd className="m-0">{instrument.teaches}</dd></div>
-              <div className="text-sm opacity-80"><dt className="font-extrabold">Batas simulasi</dt><dd className="m-0">{instrument.limits}</dd></div>
+            <dl className="m-0 max-w-[62ch] space-y-5 leading-(--leading-reading)">
+              <div><dt className="font-semibold">Cara memainkan</dt><dd className="m-0">{instrument.how}<SourceLinks ids={instrument.sources} /></dd></div>
+              <div><dt className="font-semibold">Konteks budaya</dt><dd className="m-0">{instrument.context}</dd></div>
+              <div className="border-l-4 border-terracotta-500 bg-cream py-2 pr-3 pl-4"><dt className="font-semibold">Yang dipelajari</dt><dd className="m-0">{instrument.teaches}</dd></div>
+              <div className="text-sm opacity-80"><dt className="font-semibold">Batas simulasi</dt><dd className="m-0">{instrument.limits}</dd></div>
             </dl>
             <button type="button" className="btn btn-line mt-5" onClick={() => setPanel({})}>Sumber &amp; Kredit</button>
           </div>

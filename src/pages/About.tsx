@@ -31,7 +31,7 @@ export default function About() {
   return (
     <div className="pt-30 pb-24">
       <div className="wrap !max-w-4xl">
-        <SectionHead as="h1" eyebrow="Tentang" title="Atlas belajar budaya Sumatera Utara">
+        <SectionHead as="h1" title="Atlas belajar budaya Sumatera Utara">
           Jelajahi 33 kabupaten dan kota lewat peta, 3D, sejarah, tradisi, kuliner, dan bunyi.
         </SectionHead>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -43,22 +43,22 @@ export default function About() {
           <h2 className="mt-0 text-3xl">Yang perlu Anda tahu</h2>
           <dl className="m-0 grid gap-x-10 sm:grid-cols-2">
             {ESSENTIALS.map(([title, text]) => (
-              <div key={title} className="border-t border-ink/15 py-3"><dt className="font-extrabold">{title}</dt><dd className="m-0">{text}</dd></div>
+              <div key={title} className="border-t border-ink/15 py-3"><dt className="font-semibold">{title}</dt><dd className="m-0">{text}</dd></div>
             ))}
           </dl>
           <details className="mt-3 border-t border-ink/15">
-            <summary className="min-h-11 cursor-pointer py-3 font-extrabold">Keterbatasan selengkapnya</summary>
+            <summary className="min-h-11 cursor-pointer py-3 font-semibold">Keterbatasan selengkapnya</summary>
             <ul className="mt-0 list-disc space-y-1.5 pl-5">{MORE.map((l) => <li key={l}>{l}</li>)}</ul>
           </details>
           <details className="border-t border-ink/15">
-            <summary className="min-h-11 cursor-pointer py-3 font-extrabold">Arti label pada teks</summary>
+            <summary className="min-h-11 cursor-pointer py-3 font-semibold">Arti label pada teks</summary>
             <dl className="m-0 grid gap-4 pb-3 sm:grid-cols-2">
               {(Object.keys(KNOWLEDGE) as Knowledge[]).map((k) => <div key={k}><dt><KindTag kind={k} /></dt><dd className="mt-1 ml-0 text-sm">{KNOWLEDGE[k].hint}</dd></div>)}
             </dl>
           </details>
           <details className="border-t border-ink/15">
-            <summary className="min-h-11 cursor-pointer py-3 font-extrabold">Data peta dan huruf</summary>
-            <p className="mt-0 text-sm">Batas wilayah: geoBoundaries (sumber BPS, WFP, OCHA ROAP; data 2020), CC BY 3.0 IGO, disederhanakan. Citra peta: Sentinel-2 cloudless 2016, https://s2maps.eu oleh EOX IT Services GmbH (memuat data Copernicus Sentinel 2016 &amp; 2017 yang dimodifikasi), CC BY 4.0; warna diubah, awan diredam, dan laut digambar ulang. Latar header halaman wilayah dipotong dari citra yang sama dengan bagian terang diredam. Ketinggian: AWS Terrain Tiles (Mapzen; SRTM, USGS). Huruf: Fraunces dan Manrope (SIL Open Font License).</p>
+            <summary className="min-h-11 cursor-pointer py-3 font-semibold">Data peta dan huruf</summary>
+            <p className="mt-0 max-w-[78ch] text-sm">Batas wilayah: geoBoundaries (sumber BPS, WFP, OCHA ROAP; data 2020), CC BY 3.0 IGO, disederhanakan. Citra peta: Sentinel-2 cloudless 2016, https://s2maps.eu oleh EOX IT Services GmbH (memuat data Copernicus Sentinel 2016 &amp; 2017 yang dimodifikasi), CC BY 4.0; warna diubah, awan diredam, dan laut digambar ulang. Latar header halaman wilayah dipotong dari citra yang sama dengan bagian terang diredam. Ketinggian: AWS Terrain Tiles (Mapzen; SRTM, USGS). Huruf: Literata dan Source Sans 3 (SIL Open Font License).</p>
           </details>
           <p className="mb-0">Menemukan kekeliruan? Koreksi dari komunitas setempat kami utamakan.</p>
         </section>

@@ -7,9 +7,9 @@ export function Hud({ done, total, score, streak, label }: { done: number; total
       <div className="h-3 min-w-40 flex-1 overflow-hidden rounded-full bg-ivory/15" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
         <div className="h-full rounded-full bg-gold-500 transition-[width] duration-700" style={{ width: `${(done / total) * 100}%` }} />
       </div>
-      <span className="text-sm font-extrabold">{label}: {done}/{total}</span>
-      {score !== undefined && <span key={score} className="anim-pop rounded-full bg-forest-800 px-3 py-1 text-sm font-extrabold text-gold-300">★ {score}</span>}
-      {!!streak && streak > 1 && <span key={`s${streak}`} className="anim-pop rounded-full bg-terracotta-500 px-3 py-1 text-sm font-extrabold">🔥 {streak} beruntun</span>}
+      <span className="text-sm font-semibold">{label}: {done}/{total}</span>
+      {score !== undefined && <span key={score} className="anim-pop rounded-full bg-forest-800 px-3 py-1 text-sm font-semibold text-gold-300">★ {score}</span>}
+      {!!streak && streak > 1 && <span key={`s${streak}`} className="anim-pop rounded-full bg-terracotta-500 px-3 py-1 text-sm font-semibold">🔥 {streak} beruntun</span>}
     </div>
   );
 }

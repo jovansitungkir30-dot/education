@@ -27,7 +27,6 @@ export default function Achievements() {
   return (
     <div className="space-y-8">
       <section className="rounded-3xl bg-forest-900 p-6 sm:p-10">
-        <p className="eyebrow text-gold-300">Perjalanan Anda</p>
         <h2 className="mt-2 mb-6 text-4xl">{points} poin jelajah</h2>
         <div className="grid gap-5 sm:grid-cols-2">
           {meters.map(([label, n, total]) => (
@@ -44,7 +43,7 @@ export default function Achievements() {
         <ul className="m-0 grid gap-3 p-0 sm:grid-cols-2">
           {rooms.map(({ t, s }) => (
             <li key={t.id} className="list-none rounded-2xl border border-ivory/15 p-4">
-              <a className="flex justify-between gap-3 font-bold hover:text-gold-300" href={href('/learn', { view: 'arena', topik: t.id })}><span>{t.room}</span><span>{s.mastery}% · {s.level}</span></a>
+              <a className="flex justify-between gap-3 font-semibold hover:text-gold-300" href={href('/learn', { view: 'arena', topik: t.id })}><span>{t.room}</span><span>{s.mastery}% · {s.level}</span></a>
               <progress className="mt-2 h-2 w-full accent-gold-500" aria-label={`Penguasaan ${t.room}`} value={s.mastery} max={100} />
               <p className="mt-1 mb-0 text-xs opacity-75">Objek {s.found}/{t.exhibits.length} · permainan {s.done.length}/{s.games.length}{s.best !== undefined && ` · kuis ${s.best}%`}</p>
             </li>

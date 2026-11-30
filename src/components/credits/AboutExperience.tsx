@@ -16,7 +16,7 @@ export default function AboutExperience({ className = '', label = 'Tentang penga
   const [open, setOpen] = useState(false);
   return (
     <>
-      <button type="button" className={`inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-bold underline-offset-4 hover:underline ${className}`} onClick={() => setOpen(true)}>
+      <button type="button" className={`inline-flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline ${className}`} onClick={() => setOpen(true)}>
         <span aria-hidden="true" className="grid size-5 place-items-center rounded-full border-2 border-current font-display text-xs">i</span>
         {label}
       </button>
@@ -24,13 +24,13 @@ export default function AboutExperience({ className = '', label = 'Tentang penga
         <dl className="m-0">
           {ESSENTIALS.map(([title, text]) => (
             <div key={title} className="border-t border-ink/15 py-3 first:border-t-0 first:pt-0">
-              <dt className="font-extrabold">{title}</dt>
+              <dt className="font-semibold">{title}</dt>
               <dd className="m-0">{text}</dd>
             </div>
           ))}
         </dl>
         <details className="mt-3">
-          <summary className="min-h-11 cursor-pointer py-2 font-extrabold">Arti label pada teks</summary>
+          <summary className="min-h-11 cursor-pointer py-2 font-semibold">Arti label pada teks</summary>
           <dl className="m-0 space-y-3">
             {(Object.keys(KNOWLEDGE) as Knowledge[]).map((k) => (
               <div key={k}><dt><KindTag kind={k} /></dt><dd className="mt-1 ml-0 text-sm">{KNOWLEDGE[k].hint}</dd></div>
