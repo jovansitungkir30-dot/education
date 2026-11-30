@@ -96,7 +96,7 @@ export default function Achievements() {
       <section className="border-t border-ivory/15 pt-5">
         {confirming ? (
           <div className="flex flex-wrap items-center gap-3">
-            <span>Hapus semua poin, lencana, dan nilai kuis di browser ini?</span>
+            <span>Hapus semua poin, lencana, dan nilai kuis? Jika sedang masuk, data di akun juga dihapus.</span>
             <button type="button" className="btn btn-terra" onClick={() => { reset(); setConfirming(false); }}>Ya, hapus</button>
             <button type="button" className="btn btn-line" onClick={() => setConfirming(false)}>Simpan kemajuan saya</button>
           </div>

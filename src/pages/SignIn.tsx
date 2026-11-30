@@ -1,11 +1,16 @@
-/** The demo sign-in page. Signing in is optional; every learning feature works without it. */
+/** The sign-in page: real accounts when the server is configured, the demo otherwise. Signing in is optional. */
 import { useEffect } from 'react';
+import CloudAccount from '../components/CloudAccount';
+import CloudSignIn from '../components/CloudSignIn';
 import SignInForm from '../components/SignInForm';
+import { cloudEnabled, useCloudSession } from '../lib/supabase';
+import { emailNotice } from '../lib/emailNotice';
 import { useSession } from '../lib/session';
 import { go, href } from '../lib/router';
 
 export default function SignIn() {
   const { role, account, signOut } = useSession();
+  const cloud = useCloudSession();
   useEffect(() => {
     document.title = 'Masuk · RuangNusantara';
   }, []);
@@ -13,7 +18,9 @@ export default function SignIn() {
     <div className="pt-30 pb-20">
       <div className="wrap">
         <h1 className="sr-only">Masuk</h1>
-        {account ? (
+        {cloudEnabled ? (
+          cloud ? <CloudAccount /> : <CloudSignIn notice={emailNotice.take()} />
+        ) : account ? (
           <div className="paper mx-auto flex max-w-md flex-col gap-3 rounded-xl p-6 sm:p-8">
             <h2 className="m-0 text-3xl">Halo, {account.name}</h2>
             <p className="m-0 text-sm">Akun demo</p>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { href } from '../lib/router';
 import { useProgress } from '../lib/progress';
 import { useSession } from '../lib/session';
+import { useCloudSession } from '../lib/supabase';
 
 export const NAV = [
   ['/', 'Beranda'], ['/explore', 'Jelajah'], ['/wilayah', 'Wilayah'], ['/cultures', 'Budaya'], ['/gallery', 'Galeri'], ['/learn', 'Belajar'], ['/about', 'Tentang'],
@@ -20,7 +21,9 @@ export function Navbar({ path }: { path: string }) {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const { points } = useProgress();
-  const { account } = useSession();
+  const { account: demo } = useSession();
+  const cloud = useCloudSession();
+  const account = cloud ? { name: cloud.email, label: 'Akun' } : demo;
 
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
