@@ -3,7 +3,8 @@
  * for this browser tab only; they never change what visitors see.
  */
 import { useEffect, useMemo, useState } from 'react';
-import { DEMO_ACCOUNT, DRAFT_KEY, SESSION_KEY } from '../data/adminDemo';
+import SignInForm, { DemoNote } from '../components/SignInForm';
+import { DEMO_ACCOUNTS, DRAFT_KEY } from '../data/adminDemo';
 import { AREAS } from '../data/area-content';
 import { TOPICS as ROOMS } from '../data/arena';
 import { ADMIN, fullName } from '../data/atlas';
@@ -12,6 +13,7 @@ import { JOURNEYS } from '../data/journeys';
 import { galleryFor, shownArea } from '../data/media';
 import { MODULES } from '../data/modules';
 import { href } from '../lib/router';
+import { useSession } from '../lib/session';
 
 const read = (key: string) => {
   try {
@@ -28,42 +30,6 @@ const write = (key: string, value: string | null) => {
     /* The demo then lasts only until the page is left. */
   }
 };
-
-const DemoNote = ({ children }: { children: string }) => (
-  <p className="m-0 rounded-lg border-2 border-dashed border-terracotta-500 bg-cream px-3 py-2 text-sm text-ink">
-    <strong>Mode demo. </strong>{children}
-  </p>
-);
-
-function SignIn({ onEnter }: { onEnter: () => void }) {
-  const [user, setUser] = useState<string>(DEMO_ACCOUNT.user);
-  const [password, setPassword] = useState<string>(DEMO_ACCOUNT.password);
-  const [failed, setFailed] = useState(false);
-  return (
-    <form
-      className="paper mx-auto flex max-w-md flex-col gap-4 rounded-xl p-6 sm:p-8"
-      onSubmit={(e) => {
-        e.preventDefault();
-        if (user === DEMO_ACCOUNT.user && password === DEMO_ACCOUNT.password) onEnter();
-        else setFailed(true);
-      }}
-    >
-      <h2 className="m-0 text-3xl">Masuk admin</h2>
-      <DemoNote>Akun contoh sudah terisi. Halaman ini hanya percontohan dan tidak aman untuk data asli, jadi jangan masukkan kata sandi sungguhan.</DemoNote>
-      <label className="flex flex-col gap-1 text-sm font-semibold">
-        Nama pengguna
-        <input className="min-h-11 rounded-lg border border-ink/30 bg-white px-3 text-base" value={user} autoComplete="off" onChange={(e) => { setUser(e.target.value); setFailed(false); }} />
-      </label>
-      <label className="flex flex-col gap-1 text-sm font-semibold">
-        Kata sandi
-        <input type="password" className="min-h-11 rounded-lg border border-ink/30 bg-white px-3 text-base" value={password} autoComplete="off" onChange={(e) => { setPassword(e.target.value); setFailed(false); }} />
-      </label>
-      <p role="alert" className="m-0 text-sm font-semibold text-terracotta-700 empty:hidden">{failed ? 'Nama pengguna atau kata sandi tidak cocok dengan akun contoh. Muat ulang halaman untuk mengisinya kembali.' : ''}</p>
-      <button type="submit" className="btn btn-terra">Masuk sebagai admin contoh</button>
-      <a className="text-sm underline" href={href('/')}>Kembali ke website</a>
-    </form>
-  );
-}
 
 function rowsOfData() {
   return ADMIN.map((d) => {
@@ -147,7 +113,7 @@ function Dashboard({ onLeave }: { onLeave: () => void }) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="m-0">Masuk sebagai <strong>{DEMO_ACCOUNT.name}</strong></p>
+        <p className="m-0">Masuk sebagai <strong>{DEMO_ACCOUNTS.admin.name}</strong></p>
         <button type="button" className="btn btn-line" onClick={onLeave}>Keluar</button>
       </div>
       <DemoNote>Angka di bawah dibaca dari data website. Perubahan hanya berupa draf di tab ini dan tidak mengubah website.</DemoNote>
@@ -206,19 +172,15 @@ function Dashboard({ onLeave }: { onLeave: () => void }) {
 }
 
 export default function Admin() {
-  const [signedIn, setSignedIn] = useState(() => read(SESSION_KEY) === '1');
-  const enter = (value: boolean) => {
-    write(SESSION_KEY, value ? '1' : null);
-    setSignedIn(value);
-  };
+  const { role, signOut } = useSession();
   useEffect(() => {
     document.title = 'Admin (demo) · RuangNusantara';
-  }, [signedIn]);
+  }, [role]);
   return (
     <div className="pt-30 pb-20">
       <div className="wrap">
         <h1 className="display mt-0 mb-6">Admin contoh</h1>
-        {signedIn ? <Dashboard onLeave={() => enter(false)} /> : <SignIn onEnter={() => enter(true)} />}
+        {role === 'admin' ? <Dashboard onLeave={signOut} /> : <SignInForm only="admin" />}
       </div>
     </div>
   );

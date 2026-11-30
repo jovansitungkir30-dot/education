@@ -13,6 +13,7 @@ const PAGES = {
   '/learn': lazy(() => import('./pages/Learn')),
   '/about': lazy(() => import('./pages/About')),
   '/admin': lazy(() => import('./pages/Admin')),
+  '/masuk': lazy(() => import('./pages/SignIn')),
 };
 
 export default function App() {
