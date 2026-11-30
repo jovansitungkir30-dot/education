@@ -7,6 +7,11 @@ import '@fontsource-variable/source-sans-3/wght.css';
 import './styles.css';
 import App from './App';
 import { ProgressProvider } from './lib/progress';
+import { emailNotice } from './lib/emailNotice';
+import { finishEmailLink } from './lib/supabase';
+
+// An e-mail confirmation link is handled before the router reads the address.
+emailNotice.set(await finishEmailLink());
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
