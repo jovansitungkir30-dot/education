@@ -9,11 +9,11 @@ bisa disimpan per akun.
 ## Daftar isi
 
 - [Cara menjalankan](#cara-menjalankan)
-- [Akun dan database](#akun-dan-database-opsional)
 - [Fitur Jelajah](#fitur-jelajah)
 - [Fitur Belajar](#fitur-belajar)
 - [Poin, lencana, dan kemajuan](#poin-lencana-dan-kemajuan)
 - [Halaman lainnya](#halaman-lainnya)
+- [Akun dan database](#akun-dan-database-opsional)
 - [Teknologi](#teknologi)
 - [Untuk pengembang](#untuk-pengembang)
 - [Keterbatasan](#keterbatasan)
@@ -29,34 +29,6 @@ npm run dev       # menjalankan website di komputer
 ```
 
 Buka **http://localhost:5173** di browser. Untuk menghentikannya, tekan `Ctrl + C` di terminal.
-
-## Akun dan database (opsional)
-
-Akun memakai [Supabase](https://supabase.com) untuk **daftar dan login dengan email** serta **menyimpan poin dan
-kemajuan per akun**. Materi website tidak disimpan di database.
-
-1. Buat project di Supabase.
-2. Jalankan isi [supabase/schema.sql](supabase/schema.sql) di **SQL Editor**. Isinya membuat tabel `progress` beserta
-   aturan agar setiap orang hanya bisa membaca dan mengubah datanya sendiri.
-3. Salin `.env.example` menjadi `.env.local`, lalu isi **Project URL** dan **publishable key**.
-4. Di Supabase, buka **Authentication > URL Configuration**. Isi **Site URL** dan **Redirect URLs** dengan alamat
-   website, misalnya `http://localhost:5173/`. Tautan konfirmasi email kembali ke alamat ini.
-5. Jalankan ulang `npm run dev`.
-
-> **Jangan pernah** menaruh `secret` atau `service_role` key di project ini. Publishable key memang terbaca di website
-> yang sudah di-build; data pengguna dilindungi aturan akses di database.
-
-Cara kerjanya:
-
-- Kemajuan yang dikumpulkan sebelum login **dipindahkan ke akun baru** saat pertama kali masuk. Akun yang sudah
-  punya data tidak ditimpa.
-- Tiap akun disimpan terpisah, juga di komputer yang dipakai bergantian. Setelah **Keluar**, salinan akun dihapus
-  dari browser jika sudah tersimpan.
-- Jika koneksi gagal, data tetap ada di browser dan dikirim lagi.
-- Jika dua perangkat dipakai **bersamaan**, simpanan yang paling akhir bisa menimpa yang lain.
-- Poin dihitung di browser, jadi **jangan dipakai sebagai nilai resmi**.
-
-Tanpa `.env.local`, halaman Masuk langsung menampilkan akun demo.
 
 ## Fitur Jelajah
 
@@ -227,6 +199,34 @@ dan contoh formulir ubah.
 > memakai kata sandi sungguhan. Admin yang sebenarnya membutuhkan server, database, dan autentikasi.
 
 Pengunjung tidak perlu login untuk memakai website.
+
+## Akun dan database (opsional)
+
+Akun memakai [Supabase](https://supabase.com) untuk **daftar dan login dengan email** serta **menyimpan poin dan
+kemajuan per akun**. Materi website tidak disimpan di database.
+
+1. Buat project di Supabase.
+2. Jalankan isi [supabase/schema.sql](supabase/schema.sql) di **SQL Editor**. Isinya membuat tabel `progress` beserta
+   aturan agar setiap orang hanya bisa membaca dan mengubah datanya sendiri.
+3. Salin `.env.example` menjadi `.env.local`, lalu isi **Project URL** dan **publishable key**.
+4. Di Supabase, buka **Authentication > URL Configuration**. Isi **Site URL** dan **Redirect URLs** dengan alamat
+   website, misalnya `http://localhost:5173/`. Tautan konfirmasi email kembali ke alamat ini.
+5. Jalankan ulang `npm run dev`.
+
+> **Jangan pernah** menaruh `secret` atau `service_role` key di project ini. Publishable key memang terbaca di website
+> yang sudah di-build; data pengguna dilindungi aturan akses di database.
+
+Cara kerjanya:
+
+- Kemajuan yang dikumpulkan sebelum login **dipindahkan ke akun baru** saat pertama kali masuk. Akun yang sudah
+  punya data tidak ditimpa.
+- Tiap akun disimpan terpisah, juga di komputer yang dipakai bergantian. Setelah **Keluar**, salinan akun dihapus
+  dari browser jika sudah tersimpan.
+- Jika koneksi gagal, data tetap ada di browser dan dikirim lagi.
+- Jika dua perangkat dipakai **bersamaan**, simpanan yang paling akhir bisa menimpa yang lain.
+- Poin dihitung di browser, jadi **jangan dipakai sebagai nilai resmi**.
+
+Tanpa `.env.local`, halaman Masuk langsung menampilkan akun demo.
 
 ## Teknologi
 
