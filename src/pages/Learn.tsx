@@ -1,5 +1,5 @@
 /** Learning mode: guided journeys first, with the longer modules and personal progress alongside. */
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Activity from '../components/Activity';
 import CulturalGalleryImage from '../components/learn/StationImage';
 import JourneyPlayer from '../components/learn/JourneyPlayer';
@@ -10,6 +10,9 @@ import { JOURNEYS, journeyById } from '../data/journeys';
 import { MODULES, type Module } from '../data/modules';
 import { go, href } from '../lib/router';
 import { passedModules, useProgress } from '../lib/progress';
+
+/** The 3D code is downloaded only when this tab is opened. */
+const Lab3D = lazy(() => import('../components/learn/lab/Lab3D'));
 
 export const stationKey = (journey: string, n: number) => `jalur-${journey}-${n}`;
 
@@ -79,7 +82,7 @@ export default function Learn({ params }: { params: URLSearchParams }) {
   const passed = passedModules(state);
   const journey = journeyById(params.get('jalur'));
   const requested = MODULES.find((m) => m.id === params.get('module'));
-  const tab = params.get('view') === 'progress' ? 'kemajuan' : requested || params.get('view') === 'modul' ? 'modul' : 'jalur';
+  const tab = params.get('view') === 'lab' ? 'lab' : params.get('view') === 'progress' ? 'kemajuan' : requested || params.get('view') === 'modul' ? 'modul' : 'jalur';
   const module = requested ?? MODULES[0];
   const locked = passed.length < module.requires && !passed.includes(module.id);
   const body = useRef<HTMLDivElement>(null);
@@ -100,12 +103,30 @@ export default function Learn({ params }: { params: URLSearchParams }) {
         </SectionHead>
         <div ref={body} className="mt-8 flex scroll-mt-24 flex-wrap gap-2" role="group" aria-label="Bagian mode belajar">
           <button type="button" className="chip" aria-pressed={tab === 'jalur'} onClick={() => go('/learn')}>Jalur jelajah ({JOURNEYS.length})</button>
+          <button type="button" className="chip" aria-pressed={tab === 'lab'} onClick={() => go('/learn', { view: 'lab' })}>✦ Lab 3D interaktif</button>
           <button type="button" className="chip" aria-pressed={tab === 'modul'} onClick={() => go('/learn', { view: 'modul' })}>Modul mendalam ({passed.length}/{MODULES.length})</button>
           <button type="button" className="chip" aria-pressed={tab === 'kemajuan'} onClick={() => go('/learn', { view: 'progress' })}>Kemajuan dan lencana</button>
         </div>
 
         <div className="mt-7">
-          {tab === 'jalur' && <JourneyList />}
+          {tab === 'jalur' && (
+            <>
+              <a href={href('/learn', { view: 'lab' })} className="group mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-gold-700 bg-forest-800 p-5 hover:border-gold-300">
+                <span>
+                  <span className="eyebrow block text-gold-300">Baru</span>
+                  <span className="block font-display text-3xl group-hover:text-gold-300">Lab 3D: rakit, cari, dan tebak</span>
+                  <span className="mt-1 block opacity-80">Belajar sambil bermain dengan model rumah adat, alat musik, dan benda budaya.</span>
+                </span>
+                <span className="btn btn-gold">Coba sekarang →</span>
+              </a>
+              <JourneyList />
+            </>
+          )}
+          {tab === 'lab' && (
+            <Suspense fallback={<p role="status">Memuat lab 3D…</p>}>
+              <Lab3D game={params.get('main')} />
+            </Suspense>
+          )}
           {tab === 'kemajuan' && <Achievements />}
           {tab === 'modul' && (
             <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
