@@ -1,167 +1,289 @@
-# RuangNusantara: North Sumatra Cultural Experience
+# RuangNusantara: Jelajah Budaya Sumatera Utara
 
-An interactive, front-end-only learning site about the cultural heritage of North Sumatra.
-Built with React, TypeScript, Vite, Tailwind CSS, Framer Motion, Three.js (React Three Fiber, Drei).
-Map boundaries: geoBoundaries IDN ADM2 (BPS, WFP, OCHA ROAP), 2020, CC BY 3.0 IGO, simplified with mapshaper.
+Website belajar interaktif tentang budaya **33 kabupaten dan kota di Sumatera Utara**. Pengunjung dapat menjelajahi
+peta 3D, membuka halaman tiap daerah, lalu belajar lewat permainan 3D, jalur belajar, dan kuis.
 
-## Run it
+Website ini berjalan sepenuhnya di browser: tanpa server aplikasi, tanpa akun, tanpa database.
+
+## Daftar isi
+
+- [Cara menjalankan](#cara-menjalankan)
+- [Fitur Jelajah](#fitur-jelajah)
+- [Fitur Belajar](#fitur-belajar)
+- [Poin, lencana, dan kemajuan](#poin-lencana-dan-kemajuan)
+- [Halaman lainnya](#halaman-lainnya)
+- [Teknologi](#teknologi)
+- [Untuk pengembang](#untuk-pengembang)
+- [Keterbatasan](#keterbatasan)
+- [Kredit](#kredit)
+
+## Cara menjalankan
+
+Siapkan [Node.js](https://nodejs.org) versi 20.19 ke atas di seri 20, atau 22.12 ke atas.
 
 ```bash
-npm install
-npm run dev       # http://localhost:5173
-npm run build     # type-check and build into dist/
-npm run preview   # serve the production build
+npm install       # cukup sekali, untuk memasang kebutuhan project
+npm run dev       # menjalankan website di komputer
 ```
 
-`dist/` can be hosted on any static host. Routing uses URL hashes, so no server rewrites are needed.
+Buka **http://localhost:5173** di browser. Untuk menghentikannya, tekan `Ctrl + C` di terminal.
 
-## Area page content
+## Fitur Jelajah
 
-| File | What to edit there |
+Menu **Jelajah** (`#/explore`) adalah peta Sumatera Utara satu layar penuh. Ini pintu utama menuju 33 daerah.
+Setiap daerah punya satu miniatur landmark di atas peta.
+
+### Alur menjelajah
+
+1. **Cari daerah** dengan menggeser peta, atau pakai kotak pencarian.
+2. **Pilih daerah.** Dengan mouse: arahkan untuk melihat ringkasan, lalu klik. Di layar sentuh: ketuk daerahnya,
+   lalu pilih **Jelajahi**.
+3. Kamera bergerak mendekat, lalu **halaman daerah** terbuka.
+
+### Tombol di peta
+
+| Tombol | Fungsi |
 | --- | --- |
-| `src/data/regional/{east,highland,west}.ts` | Per area: identity, landscape tags, places, daily-life stories, and extra tradition and food links |
-| `src/data/heritage-more.ts` | Added food and tradition entries |
-| `src/data/research-sources.ts` | References: pages that were read, and pages seen only as search summaries |
-| `src/data/atlas-photos.json` | Added photos with author, licence, and source page (`public/images/atlas`) |
+| `＋` `－` | Memperbesar dan memperkecil (bisa juga dengan gulir atau cubit) |
+| `⌂` | Kembali melihat seluruh provinsi |
+| **Batas** | Menampilkan atau menyembunyikan batas wilayah |
+| **2D / 3D** | Berganti antara peta datar dan peta 3D |
+| **Jalur** (kiri atas) | Menyorot daerah menurut tema: bangunan, situs, kuliner, seni, cerita, bahasa, atau bentang alam |
+| **Jejak Budaya** (kiri bawah, tidak tampil di layar kecil) | Jalan pintas ke empat diorama rinci |
+| **Ikon lonceng** (kanan atas) | Membuka catatan temuan |
+| `?` | Bantuan singkat |
 
-A link's basis is `daerah` (a source names the area), `komunitas` (through a community living there), or
-`luas` (a wider practice, not exclusive to the area).
+Jalur tema hanya menunjukkan daerah yang **sudah punya materi** di website ini. Itu bukan batas persebaran
+budayanya. Jika **Danau Toba** dipilih, ceritanya muncul di panel samping.
 
-`node scripts/audit-content.mjs` reports counts per area, unresolved or uncredited pictures, and areas below the
-research target. `python scripts/header-images.py` rebuilds missing header backdrops in `public/headers`
-(Sentinel-2 cloudless 2016 by EOX, CC BY 4.0, contains modified Copernicus Sentinel data; highlights damped).
+Tanpa peta pun bisa: menu **Wilayah** (`#/wilayah`) menampilkan daftar semua daerah lengkap dengan pencarian
+dan saringan tema.
 
-## Arena 3D (learning mode)
+### Isi halaman daerah
 
-| File | What it holds |
+Daftar isi di sisi halaman membantu melompat antarbagian.
+
+| Bagian | Isinya |
 | --- | --- |
-| `src/data/arena.ts` | Five rooms: exhibits, clues, hints, matching tags, mini questions, statements. Restates researched material only |
-| `src/three/arena/ArenaScene.tsx` | The shared 3D room: plinths, camera, reactions, confetti, lanterns |
-| `src/components/learn/arena` | `Arena` (3D or 2D board) and the games: explore, hunt, match, guess, room quiz |
-| `src/lib/arenaProgress.ts` | Progress keys, mastery, and room badges, stored in the site's one progress record |
+| Mengenal daerah | Gambaran geografi, masyarakat, dan bahasa. Ada tombol narasi suara komputer |
+| Jelajah 3D | Model landmark yang bisa diputar. Buka **titik bernomor** untuk membaca penjelasannya. Tersedia tur terpandu, suasana pagi/siang/senja, dan layar penuh |
+| Tempat dan landmark | Kartu tempat; pilih satu untuk melihat foto dan ceritanya |
+| Sejarah | Linimasa yang dibaca satu peristiwa demi satu peristiwa |
+| Warisan budaya dan Kuliner | Pilih kartu tradisi atau makanan untuk melihat rinciannya |
+| Tradisi dan kehidupan | Cerita singkat kehidupan warga |
+| Lainnya | Arsitektur, seni dan bahasa, cerita daerah, dan istilah lokal |
+| Galeri | Foto yang bisa disaring dan diperbesar |
+| Kuis pemahaman | Soal singkat dari materi daerah itu, disertai penjelasan |
 
-Games only pick exhibits, so they play the same on the 2D board that appears when WebGL is missing, fails, is lost,
-or when the visitor turns 3D off. A new exhibit needs one entry in `arena.ts`; its model is an artefact, an
-instrument, a landmark miniature, or a dish photo. Instrument sounds are synthesized.
+**Isi tiap daerah tidak sama.** Bagian tanpa materi tidak ditampilkan. Tempat, cerita, tradisi, dan makanan
+**hanya muncul jika sudah punya foto**. Foto objek sejenis atau dari tempat lain tidak diberi tanda khusus, jadi
+**baca keterangan di bawah foto**.
 
-## Typography
+Sumber ditandai dengan nomor di samping teks. Klik nomornya, atau buka **Sumber & Kredit**.
 
-The type system lives in the `@theme` block of `src/styles.css`: two self-hosted families (Literata for headings,
-Source Sans 3 for text and interface), one size scale with nothing under 13px, moderate weights, and width-matched
-local fallbacks. Components use the scale steps (`text-xs` to `text-7xl`) and the `.display`, `.eyebrow`, `.btn`,
-and `.chip` classes; avoid arbitrary sizes, forced capitals, and wide tracking.
+## Fitur Belajar
 
-## Pictures
+Menu **Belajar** (`#/learn`) punya empat tab:
 
-| File | What to edit there |
+| Tab | Cocok untuk |
 | --- | --- |
-| `src/data/gallery-photos.json` | Collected photos with full provenance (`public/assets/regions/<area>/<category>`) |
+| **Arena 3D** (tampil pertama) | Belajar sambil bermain di ruang 3D |
+| **Jalur jelajah** | Mengikuti satu tema secara berurutan |
+| **Modul mendalam** | Membaca materi lebih panjang, lalu ujian |
+| **Kemajuan dan lencana** | Melihat pencapaian |
 
-Area pages and quizzes list only places, stories, traditions, and dishes that have a picture (`shownArea` in
-`src/data/media.ts`). Hidden entries stay in the data and appear once a picture is added.
-`node scripts/missing-pictures.mjs` lists them and `node scripts/image-report.mjs` writes `docs/image-coverage.md`.
-Photos of a similar object carry no badge, so their caption must say what they actually show.
-`public/illustrations/lanskap.svg` is only the backup for an image file that fails to load.
+### Arena 3D
 
-## Pages
+Pilih satu dari lima ruang:
 
-| Route | Contents |
+| Ruang | Isinya |
 | --- | --- |
-| `#/` | 3D landscape hero, virtual journey progress, sound desk |
-| `#/explore` | Full-screen 3D/2D atlas with one landmark miniature per area, search, thematic pathways |
-| `#/wilayah` | Searchable index of all areas: the route that needs neither map nor 3D, with learning progress |
-| `#/wilayah?id=...` | Learning page of one area: overview, 3D landmark with hotspots, researched topics, local terms, photos, quiz, references |
-| `#/artefak` | 9 procedural 3D artifacts with hotspots |
-| `#/alat-musik` | Six playable 3D instruments with synthesized sound |
-| `#/cultures` | Scroll storytelling with narration, timeline |
-| `#/gallery` | Walk-through gallery with themed rooms |
-| `#/learn` | Eight guided journeys, 8 longer modules, badges and a printable certificate |
-| `#/about` | Content labels, limitations, references, photo credits |
+| Halaman Rumah Adat | 4 bangunan adat |
+| Panggung Bunyi | 6 alat musik yang bisa dibunyikan |
+| Ruang Pamer Benda | 4 benda budaya |
+| Pasar Rasa | 6 makanan, dengan foto di lapak 3D |
+| Meja Miniatur Wilayah | 6 miniatur landmark |
 
-## Map imagery and elevation
+Tiap ruang diawali **pengantar dan tujuan belajar**. Permainan boleh dimainkan dalam urutan apa pun, tetapi
+urutan di tabel ini disarankan:
 
-Files in `public/terrain` are derived from:
-- Sentinel-2 cloudless 2016 by EOX IT Services GmbH (https://s2maps.eu), contains modified Copernicus Sentinel data
-  2016 & 2017, CC BY 4.0. Current EOX pages state CC BY 4.0; a 2017 EOX post said CC BY-SA 4.0, so confirm at
-  https://s2maps.eu before commercial or large-scale use. Later EOX editions are non-commercial and are not used.
-- AWS Terrain Tiles (Mapzen; SRTM courtesy of USGS). See the Tilezen Joerd attribution document.
+| Permainan | Cara bermain | Tersedia di |
+| --- | --- | --- |
+| **Jelajah** | Pilih tiap objek, baca penjelasannya, jawab pertanyaan mini | Semua ruang |
+| **Buru Objek** | Baca misi, lalu temukan objek yang dimaksud | Semua ruang |
+| **Pasangkan** | Seret label ke objek. Bisa juga ketuk label, lalu ketuk objeknya | Semua ruang |
+| **Tebak 3D** | Putar satu objek, lalu pilih namanya | Semua ruang |
+| **Rakit** | Susun bagian rumah adat. Bagian hanya bisa dipasang jika tumpuannya sudah ada | Rumah Adat |
+| **Cari Bagian** | Baca petunjuk, lalu ketuk bagian model yang cocok | Rumah Adat, Bunyi, Benda |
+| **Kuis Ruang** | Jawab dengan memilih objek 3D atau menilai benar/keliru. Panggung Bunyi punya soal tebak bunyi, Pasar Rasa punya soal susun langkah | Semua ruang |
 
-## Areas and landmarks
+**Kontrol:** geser untuk memutar, gulir atau cubit untuk memperbesar. Objek bisa dipilih langsung atau lewat
+**tombol bernomor**.
 
-| File | What to edit there |
+**Jika salah menjawab,** muncul petunjuk. Di Buru Objek dan soal pilih objek pada Kuis Ruang, tombol bantuan
+tersedia setelah dua kali salah memilih objek (nilainya berkurang). Soal benar/keliru hanya dijawab sekali,
+lalu penjelasannya ditampilkan.
+
+**Mode 2D:** jika perangkat terasa berat, tekan tombol **Mode 2D**. Ruang akan berubah menjadi papan kartu. Mode
+ini juga dipakai otomatis jika 3D tidak dapat ditampilkan. Bila perangkat diatur untuk mengurangi gerakan,
+animasi dikurangi.
+
+### Jalur jelajah
+
+Delapan perjalanan bertema: sejarah, arsitektur, kuliner, alat musik, tradisi, Kepulauan Nias, kerajinan, serta
+cerita dan sejarah. Di setiap **perhentian**, baca materinya, lalu jawab satu tantangan: pilihan ganda, memilih
+di peta, mengurutkan, atau memilih foto. Perhentian boleh dilewati, dan setiap perhentian punya tautan untuk
+membaca lebih lanjut.
+
+### Modul mendalam
+
+Delapan modul berisi tujuan belajar, materi, satu aktivitas, dan kuis.
+
+- Nilai lulus: **70%**.
+- Tiga modul pertama langsung terbuka. Modul lain terbuka setelah 1, 2, atau 3 modul diluluskan.
+- Setelah **kedelapan modul lulus**, sertifikat belajar bisa dicetak atau disimpan sebagai PDF. Sertifikat ini
+  catatan belajar mandiri, bukan kualifikasi resmi.
+
+Penguncian hanya berlaku untuk modul. Arena 3D, jalur jelajah, dan halaman daerah tidak dikunci.
+
+## Poin, lencana, dan kemajuan
+
+Poin diberikan **sekali** untuk setiap hal baru.
+
+| Aktivitas | Poin |
 | --- | --- |
-| `src/data/landmarks.ts` | One entry per area: landmark, category, why it was chosen, strength of evidence, facts, hotspots, quiz |
-| `src/data/landmark-sources.ts` | References used by those entries |
-| `src/data/landmark-photos.json` | Per area, a list of photos: file, caption, relation, place, verification, author, licence, source page |
-| `src/data/area-content.ts` | Per area: introduction, people, history timeline, linked traditions and foods, places |
-| `src/data/heritage.ts` | Shared food and tradition entries |
-| `src/data/heritage-photos.json` | Photos of foods, traditions and instruments |
-| `src/data/journeys.ts` | Learning journeys and their stations |
-| `src/data/instruments.ts` | Instruments: playing method, parts, limits, sources |
-| `src/data/wiki-sources.ts` | Encyclopedia articles read for the area content |
-| `src/lib/quizBuilder.ts` | Builds each area quiz from its own material |
-| `src/data/audio.json` | Pronunciation recordings per language, with speaker and licence |
-| `src/data/media.ts` | Photo relation labels and which languages appear on which area page |
-| `src/data/glossary.ts` | Local terms per area, each with references |
-| `src/data/pathways.ts` | Geographic zones and thematic pathways |
-| `src/three/diorama/LandmarkScene.tsx` | Which geographic setting surrounds each area's model |
-| `src/data/atlas.ts` | Which community content is linked to which area |
-| `src/data/geo` | Boundaries of the 25 regencies, 8 cities and Lake Toba |
-| `src/three/mini` | One procedural model per area, merged into a single mesh and used on the map and on the area page |
-| `src/lib/placement.ts` | Moves neighbouring miniatures apart; leader lines point back to the true position |
+| Membuka halaman daerah | 20 |
+| Menjelajahi artefak atau menandai cerita selesai | 15 |
+| Menjawab perhentian jalur, membaca materi modul, atau menyelesaikan satu permainan | 10 |
+| Menemukan titik budaya di model 3D atau objek di Arena | 5 |
+| Melihat karya di galeri | 5 |
+| Lulus kuis modul | 50 |
 
-Samosir, Karo, Mandailing Natal and Nias Selatan use hand-built dioramas instead (`src/data/dioramas.ts`,
-`src/three/diorama`). To add one, write a scene component, register it in `DioramaCanvas.tsx`, and add its
-discovery points and quiz under the area id.
+Skor di dalam permainan (misalnya 100 poin per misi) adalah **skor permainan itu saja**, terpisah dari poin di atas.
 
-Photo `relation` must say what the picture really shows: `objek`, `wilayah`, `arsip`, `ilustrasi` or `komunitas`.
+**Penguasaan ruang Arena** dihitung dari objek yang ditemukan (30%), permainan yang selesai (40%), dan nilai
+terbaik Kuis Ruang (30%). Status **Mahir** membutuhkan penguasaan minimal 85% dan nilai kuis minimal 70%.
 
-A topic with no researched material is not shown as a section; the overview lists it as a gap.
+**Lencana ruang** diraih jika semua objek ditemukan, semua permainan selesai, dan Kuis Ruang minimal 70%. Ada juga
+lencana untuk menjelajahi daerah, diorama, dan meluluskan modul.
 
-When linking a food or tradition to an area, use `daerah` only if a source names that place. Use `komunitas`
-when the link rests on a community living there.
+> Kemajuan disimpan **di browser yang dipakai**. Kemajuan tidak berpindah ke perangkat lain, dan hilang jika data
+> browser dihapus atau tombol **Atur ulang kemajuan** digunakan.
 
-Citations render as numbers wherever a page provides `CitationContext`; the details live in `SourcesPanel`. Do not fill it with material from a neighbouring area.
+## Halaman lainnya
 
-## Hosting
+| Alamat | Isinya |
+| --- | --- |
+| `#/` | Beranda |
+| `#/alat-musik` | 6 alat musik 3D yang bisa dimainkan |
+| `#/artefak` | 9 model artefak 3D dengan titik informasi |
+| `#/cultures` | Cerita dan linimasa |
+| `#/gallery` | Galeri budaya |
+| `#/about` | Keterangan, keterbatasan, dan kredit |
 
-`npm run build` writes a static site to `dist/`. Asset paths are relative, so it works from a domain root or a
-sub-folder. There is no deployment pipeline in this repository.
+## Teknologi
 
-## Structure
+| Teknologi | Dipakai untuk |
+| --- | --- |
+| **TypeScript** + **React** | Seluruh kode website |
+| **Vite** | Menjalankan dan mem-build project |
+| **Tailwind CSS** | Tampilan |
+| **Three.js** (React Three Fiber, Drei) | Peta dan model 3D |
+| **Framer Motion** | Animasi tampilan |
+
+Huruf: Literata (judul) dan Source Sans 3 (teks), disimpan di dalam website.
+
+## Untuk pengembang
+
+```bash
+npm run build      # cek tipe, lalu buat versi siap tayang di folder dist/
+npm run preview    # mencoba hasil build
+```
+
+Isi folder `dist/` bisa ditaruh di hosting statis mana pun, baik di domain utama maupun subfolder. Alamat memakai
+tanda `#`, sehingga server tidak perlu pengaturan khusus. Belum ada deployment otomatis, tes otomatis, atau lint
+di repository ini.
+
+### Struktur folder
 
 ```
-src/data        content: regions, stories, gallery, modules, artifacts, sources
-src/three       3D scenes, procedural models, WebGL fallback
-src/lib         router, progress (localStorage), synthetic audio
-src/components  shared interface parts
-src/pages       one file per route
+src/pages        satu file untuk tiap halaman
+src/components   bagian tampilan (map, exploration, region, learn, credits)
+src/data         seluruh materi dan data foto
+src/lib          alamat halaman, poin dan kemajuan, kuis, suara
+src/three        scene dan model 3D
+public           foto, audio, dan data medan peta
+scripts          alat bantu yang dijalankan manual
+docs             laporan cakupan gambar
 ```
 
-## Editing content
+### Mau mengubah sesuatu?
 
-Each statement is a `fact(kind, text, ...sourceIds)`. `kind` is `history`, `tradition`, `folklore`,
-`interpretation` or `contemporary`. A fact with no source shows "Pending expert review".
-Leave a topic out when it has not been researched; the interface lists it as a gap.
+| Yang diubah | File di `src/data` (kecuali disebut lain) |
+| --- | --- |
+| Pengantar, sejarah, tempat, dan kehidupan tiap daerah | `area-content.ts`, `regional/{east,highland,west}.ts` |
+| Makanan dan tradisi | `heritage.ts`, `heritage-more.ts` |
+| Landmark tiap daerah | `landmarks.ts` |
+| Ruang Arena 3D | `arena.ts` |
+| Jalur jelajah | `journeys.ts` |
+| Modul dan kuisnya | `modules.ts` |
+| Alat musik | `instruments.ts` |
+| Artefak 3D | `artifacts.ts` |
+| Diorama dan titik temuannya | `dioramas.ts` |
+| Zona dan jalur tema di peta | `pathways.ts` |
+| Sumber rujukan | `sources.ts`, `landmark-sources.ts`, `research-sources.ts`, `wiki-sources.ts` |
+| Foto | `gallery-photos.json`, `atlas-photos.json`, `landmark-photos.json`, `heritage-photos.json`, `photos.json` |
+| Aturan foto di halaman daerah | `media.ts` |
+| Poin | `src/lib/progress.tsx` |
+| Huruf dan ukuran teks | `src/styles.css` (blok `@theme`) |
 
-## Review needed before publishing
+### Aturan isi
 
-- Source check levels are recorded in `src/data/sources.ts` and shown in the interface. Only those marked
-  "read" were opened and used. Even those have not been specialist-reviewed.
-- Module lesson text, quiz answers, gallery notes and some hotspot text need a check by a subject specialist
-  and, ideally, by members of the communities described.
-- Angkola is thinly covered. Many references have still only been seen as search summaries. Several university PDFs
-  could not be text-extracted, so what rests on them stays marked that way.
-- The "why it matters" and "connection to local identity" lines are editorial readings, not sourced statements.
-- Several areas remain below three traditions or dishes; run the audit script for the list. They were not padded.
-- Many places are known only from a government or encyclopedia listing and have no photo.
-- Much of the area content rests on Indonesian Wikipedia articles whose text was retrieved and read. Treat them as
-  a starting point: check their references, and prefer official, academic or community sources when revising.
-- Instrument shapes follow the cited descriptions loosely; pitches and timbres are invented.
-- No openly licensed recording of traditional music or dance was found. The recordings are single spoken words, and
-  no translations are given.
-- Entries marked `evidence: 'terbatas'` in `landmarks.ts` have a weaker basis for the choice and should be reviewed first.
-- Traditions, music and food are not yet researched for many areas. Some areas have no verified, openly licensed photo.
-- 3D models are simplified representations, and audio is synthesised. Neither is a replica or a recording.
+- Setiap pernyataan ditulis sebagai `fact(jenis, teks, ...idSumber)`. Jenisnya `history` (sejarah), `tradition`
+  (tradisi), `folklore` (cerita rakyat), `interpretation` (penafsiran), atau `contemporary` (masa kini).
+- Saat menautkan makanan atau tradisi ke daerah: pakai `daerah` hanya jika sumber menyebut daerah itu,
+  `komunitas` jika dasarnya komunitas yang tinggal di sana, dan `luas` untuk praktik yang tidak khas satu daerah.
+- Jangan mengisi satu daerah dengan materi daerah tetangga.
+- Keterangan foto harus menyebut **apa yang benar-benar terlihat**. Nilai `relation` adalah `objek`, `wilayah`,
+  `arsip`, `ilustrasi`, atau `komunitas`.
+- Foto baru wajib punya pembuat, lisensi yang mengizinkan pemakaian ulang, dan tautan sumber.
+- Di Arena, satu objek baru cukup satu entri di `arena.ts`. Permainan otomatis berlaku di mode 3D maupun 2D.
+- Untuk teks, gunakan ukuran bawaan (`text-xs` sampai `text-7xl`). Hindari ukuran manual, huruf kapital paksa,
+  dan jarak huruf lebar.
 
-Photo authors and licences are listed in `src/data/photos.json`, `src/data/landmark-photos.json` and on the About page.
+### Alat bantu
+
+| Perintah | Fungsi |
+| --- | --- |
+| `node scripts/audit-content.mjs` | Jumlah materi per daerah dan masalah pada foto atau kredit |
+| `node scripts/missing-pictures.mjs` | Daftar entri yang belum punya foto |
+| `node scripts/image-report.mjs` | Memperbarui `docs/image-coverage.md` |
+| `node scripts/image-audit.mjs` | Menghitung gambar yang ada di tiap daerah |
+| `python scripts/header-images.py` | Membuat gambar latar header daerah yang belum ada |
+
+## Keterbatasan
+
+- Materi bersifat **pengantar dan belum ditinjau ahli**. Praktik adat dapat berbeda antardaerah dan antarkeluarga.
+  Sebelum dipakai untuk pengajaran resmi, materi, kuis, dan petunjuk permainan perlu diperiksa ahli serta
+  komunitas terkait.
+- Banyak materi berasal dari ensiklopedia dan pers. Sebagian rujukan baru dilihat sebagai ringkasan pencarian.
+  Status pemeriksaannya tercantum di panel **Sumber & Kredit**.
+- Kelengkapan tiap daerah belum sama, dan banyak entri masih disembunyikan karena belum punya foto
+  (lihat [docs/image-coverage.md](docs/image-coverage.md)).
+- Model 3D disederhanakan dan **bukan replika**. Bunyi alat musik **dibuat komputer**. Rekaman asli yang tersedia
+  hanya pelafalan kata.
+- Batas wilayah di peta disederhanakan, bukan untuk keperluan hukum atau navigasi.
+
+## Kredit
+
+- **Batas wilayah:** geoBoundaries IDN ADM2 (BPS, WFP, OCHA ROAP), 2020, CC BY 3.0 IGO, disederhanakan dengan
+  mapshaper.
+- **Citra peta** (`public/terrain` dan `public/headers`): Sentinel-2 cloudless 2016 oleh EOX IT Services GmbH
+  (https://s2maps.eu), memuat data Copernicus Sentinel 2016 dan 2017 yang dimodifikasi, CC BY 4.0. Halaman EOX saat
+  ini mencantumkan CC BY 4.0, tetapi sebuah tulisan EOX tahun 2017 menyebut CC BY-SA 4.0. Pastikan di
+  https://s2maps.eu sebelum pemakaian komersial atau skala besar. Edisi EOX yang lebih baru bersifat nonkomersial
+  dan tidak dipakai.
+- **Ketinggian:** AWS Terrain Tiles (Mapzen; SRTM dari USGS). Lihat dokumen atribusi Tilezen Joerd.
+- **Huruf:** Literata dan Source Sans 3, SIL Open Font License.
+- **Foto dan rekaman:** pembuat dan lisensinya tercantum di bawah foto, di panel **Sumber & Kredit**, di halaman
+  **Tentang**, dan di file data foto. Ukuran foto diubah dari berkas aslinya.
