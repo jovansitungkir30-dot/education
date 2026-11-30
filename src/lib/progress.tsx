@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 
-/** 'warisan' counts discovery points opened inside dioramas. */
-export type Kind = 'region' | 'artifact' | 'story' | 'gallery' | 'lesson' | 'warisan';
+/** 'warisan' counts discovery points opened inside dioramas; 'temuan' counts objects found in the 3D learning rooms. */
+export type Kind = 'region' | 'artifact' | 'story' | 'gallery' | 'lesson' | 'warisan' | 'temuan';
 
 export interface ProgressState {
   visited: Record<Kind, string[]>;
@@ -10,13 +10,13 @@ export interface ProgressState {
   name: string;
 }
 
-export const POINTS: Record<Kind, number> = { region: 20, artifact: 15, story: 15, gallery: 5, lesson: 10, warisan: 5 };
+export const POINTS: Record<Kind, number> = { region: 20, artifact: 15, story: 15, gallery: 5, lesson: 10, warisan: 5, temuan: 5 };
 export const PASS_MARK = 70;
 export const QUIZ_POINTS = 50;
 
 const KEY = 'ruangnusantara.progress.v1';
 const empty = (): ProgressState => ({
-  visited: { region: [], artifact: [], story: [], gallery: [], lesson: [], warisan: [] },
+  visited: { region: [], artifact: [], story: [], gallery: [], lesson: [], warisan: [], temuan: [] },
   scores: {},
   name: '',
 });
@@ -32,7 +32,8 @@ function load(): ProgressState {
   }
 }
 
-export const passedModules = (s: ProgressState) => Object.keys(s.scores).filter((id) => !id.startsWith('diorama:') && s.scores[id] >= PASS_MARK);
+/** Area and room quizzes use prefixed ids ("diorama:", "arena:") and do not count as passed modules. */
+export const passedModules = (s: ProgressState) => Object.keys(s.scores).filter((id) => !id.includes(':') && s.scores[id] >= PASS_MARK);
 
 export const totalPoints = (s: ProgressState) =>
   (Object.keys(POINTS) as Kind[]).reduce((sum, k) => sum + s.visited[k].length * POINTS[k], 0) +

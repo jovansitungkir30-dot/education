@@ -3,15 +3,21 @@ import { ADMIN, visitedDistricts } from '../../data/atlas';
 import { ARTIFACTS } from '../../data/artifacts';
 import { MODULES } from '../../data/modules';
 import { STORIES } from '../../data/stories';
+import { TOPICS } from '../../data/arena';
+import { topicStatus } from '../../lib/arenaProgress';
 import { badges } from '../../lib/badges';
 import { passedModules, useProgress } from '../../lib/progress';
+import { href } from '../../lib/router';
 
 export default function Achievements() {
   const { state, points, setName, reset } = useProgress();
   const [confirming, setConfirming] = useState(false);
   const passed = passedModules(state);
   const complete = passed.length === MODULES.length;
+  const rooms = TOPICS.map((t) => ({ t, s: topicStatus(state, t) }));
   const meters = [
+    ['Objek ditemukan di Arena 3D', rooms.reduce((n, r) => n + r.s.found, 0), rooms.reduce((n, r) => n + r.t.exhibits.length, 0)],
+    ['Permainan Arena 3D selesai', rooms.reduce((n, r) => n + r.s.done.length, 0), rooms.reduce((n, r) => n + r.s.games.length, 0)],
     ['Modul lulus', passed.length, MODULES.length],
     ['Wilayah dijelajahi', visitedDistricts(state).length, ADMIN.length],
     ['Artefak dijelajahi', state.visited.artifact.length, ARTIFACTS.length],
@@ -31,6 +37,19 @@ export default function Achievements() {
             </label>
           ))}
         </div>
+      </section>
+
+      <section>
+        <h2 className="text-3xl">Penguasaan materi per ruang</h2>
+        <ul className="m-0 grid gap-3 p-0 sm:grid-cols-2">
+          {rooms.map(({ t, s }) => (
+            <li key={t.id} className="list-none rounded-2xl border border-ivory/15 p-4">
+              <a className="flex justify-between gap-3 font-bold hover:text-gold-300" href={href('/learn', { view: 'arena', topik: t.id })}><span>{t.room}</span><span>{s.mastery}% · {s.level}</span></a>
+              <progress className="mt-2 h-2 w-full accent-gold-500" aria-label={`Penguasaan ${t.room}`} value={s.mastery} max={100} />
+              <p className="mt-1 mb-0 text-xs opacity-75">Objek {s.found}/{t.exhibits.length} · permainan {s.done.length}/{s.games.length}{s.best !== undefined && ` · kuis ${s.best}%`}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section>

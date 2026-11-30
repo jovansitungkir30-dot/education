@@ -1,6 +1,7 @@
 import { visitedDistricts } from '../data/atlas';
 import { DIORAMAS } from '../data/dioramas';
 import { MODULES } from '../data/modules';
+import { arenaBadges } from './arenaProgress';
 import { passedModules, type ProgressState } from './progress';
 
 export const EXPLORER = { regions: 5, artifacts: 3, stories: 2 };
@@ -18,6 +19,7 @@ export function badges(s: ProgressState) {
       how: `Kunjungi ${EXPLORER.regions} wilayah, jelajahi ${EXPLORER.artifacts} artefak, dan selesaikan ${EXPLORER.stories} cerita.`,
       earned: visitedDistricts(s).length >= EXPLORER.regions && s.visited.artifact.length >= EXPLORER.artifacts && s.visited.story.length >= EXPLORER.stories,
     },
+    ...arenaBadges(s),
     ...Object.values(DIORAMAS).map((d) => ({ name: `Jejak: ${d.title}`, how: 'Buka semua titik temuan di diorama ini.', earned: done.has(d.id) })),
     ...[5, 15, 33].map((n) => ({
       name: n === 33 ? 'Keliling Sumatera Utara' : `Penjelajah ${n} Wilayah`,
