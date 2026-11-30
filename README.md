@@ -3,11 +3,13 @@
 Website belajar interaktif tentang budaya **33 kabupaten dan kota di Sumatera Utara**. Pengunjung dapat menjelajahi
 peta 3D, membuka halaman tiap daerah, lalu belajar lewat permainan 3D, jalur belajar, dan kuis.
 
-Website ini berjalan sepenuhnya di browser: tanpa server aplikasi, tanpa akun, tanpa database.
+Website ini bisa dipakai penuh **tanpa login**. Akun bersifat opsional: jika Supabase diatur, poin dan kemajuan belajar
+bisa disimpan per akun.
 
 ## Daftar isi
 
 - [Cara menjalankan](#cara-menjalankan)
+- [Akun dan database](#akun-dan-database-opsional)
 - [Fitur Jelajah](#fitur-jelajah)
 - [Fitur Belajar](#fitur-belajar)
 - [Poin, lencana, dan kemajuan](#poin-lencana-dan-kemajuan)
@@ -27,6 +29,34 @@ npm run dev       # menjalankan website di komputer
 ```
 
 Buka **http://localhost:5173** di browser. Untuk menghentikannya, tekan `Ctrl + C` di terminal.
+
+## Akun dan database (opsional)
+
+Akun memakai [Supabase](https://supabase.com) untuk **daftar dan login dengan email** serta **menyimpan poin dan
+kemajuan per akun**. Materi website tidak disimpan di database.
+
+1. Buat project di Supabase.
+2. Jalankan isi [supabase/schema.sql](supabase/schema.sql) di **SQL Editor**. Isinya membuat tabel `progress` beserta
+   aturan agar setiap orang hanya bisa membaca dan mengubah datanya sendiri.
+3. Salin `.env.example` menjadi `.env.local`, lalu isi **Project URL** dan **publishable key**.
+4. Di Supabase, buka **Authentication > URL Configuration**. Isi **Site URL** dan **Redirect URLs** dengan alamat
+   website, misalnya `http://localhost:5173/`. Tautan konfirmasi email kembali ke alamat ini.
+5. Jalankan ulang `npm run dev`.
+
+> **Jangan pernah** menaruh `secret` atau `service_role` key di project ini. Publishable key memang terbaca di website
+> yang sudah di-build; data pengguna dilindungi aturan akses di database.
+
+Cara kerjanya:
+
+- Kemajuan yang dikumpulkan sebelum login **dipindahkan ke akun baru** saat pertama kali masuk. Akun yang sudah
+  punya data tidak ditimpa.
+- Tiap akun disimpan terpisah, juga di komputer yang dipakai bergantian. Setelah **Keluar**, salinan akun dihapus
+  dari browser jika sudah tersimpan.
+- Jika koneksi gagal, data tetap ada di browser dan dikirim lagi.
+- Jika dua perangkat dipakai **bersamaan**, simpanan yang paling akhir bisa menimpa yang lain.
+- Poin dihitung di browser, jadi **jangan dipakai sebagai nilai resmi**.
+
+Tanpa `.env.local`, halaman Masuk menampilkan login contoh.
 
 ## Fitur Jelajah
 
@@ -167,8 +197,9 @@ terbaik Kuis Ruang (30%). Status **Mahir** membutuhkan penguasaan minimal 85% da
 **Lencana ruang** diraih jika semua objek ditemukan, semua permainan selesai, dan Kuis Ruang minimal 70%. Ada juga
 lencana untuk menjelajahi daerah, diorama, dan meluluskan modul.
 
-> Kemajuan disimpan **di browser yang dipakai**. Kemajuan tidak berpindah ke perangkat lain, dan hilang jika data
-> browser dihapus atau tombol **Atur ulang kemajuan** digunakan.
+> Tanpa login, kemajuan disimpan **di browser yang dipakai**: tidak berpindah ke perangkat lain, dan hilang jika data
+> browser dihapus. Dengan akun, kemajuan tersimpan di akun. Tombol **Atur ulang kemajuan** juga menghapus data akun
+> jika sedang masuk.
 
 ## Halaman lainnya
 
@@ -180,18 +211,18 @@ lencana untuk menjelajahi daerah, diorama, dan meluluskan modul.
 | `#/cultures` | Cerita dan linimasa |
 | `#/gallery` | Galeri budaya |
 | `#/about` | Keterangan, keterbatasan, dan kredit |
-| `#/masuk` | Halaman login contoh. Dibuka lewat tombol **Masuk** di menu atas |
+| `#/masuk` | Daftar dan masuk. Dibuka lewat tombol **Masuk** di menu atas |
 | `#/admin` | Dashboard admin contoh (lihat di bawah) |
 
 ### Login dan admin contoh (demo)
 
-Tombol **Masuk** di menu atas membuka dua akun contoh: **Pengunjung** dan **Admin**. Username dan password demo **tampil di halaman login** dan sudah terisi,
-tinggal tekan **Masuk**. Login tidak membuat akun sungguhan, dan kemajuan belajar tetap tersimpan di browser.
+Admin tetap **contoh**, dibuka lewat tautan **Admin demo**. Akunnya tampil di halaman dan sudah terisi. Login contoh
+untuk Pengunjung hanya muncul jika Supabase belum diatur.
 
 Dashboard admin menunjukkan bagaimana pengelolaan materi bisa terlihat. Isinya ringkasan materi, tabel 33 daerah dengan pencarian, daftar entri yang belum punya foto,
 dan contoh formulir ubah.
 
-> **Ini bukan sistem login yang aman.** Website tidak punya server, sehingga pemeriksaan akun terjadi di browser dan
+> **Login admin ini bukan sistem yang aman.** Admin tidak memakai server, sehingga pemeriksaan akun terjadi di browser dan
 > bisa dilewati. Perubahan hanya tersimpan sebagai draf di tab yang sedang dibuka, tidak mengubah website. Jangan
 > memakai kata sandi sungguhan. Admin yang sebenarnya membutuhkan server, database, dan autentikasi.
 
@@ -226,7 +257,7 @@ di repository ini.
 src/pages        satu file untuk tiap halaman
 src/components   bagian tampilan (map, exploration, region, learn, credits)
 src/data         seluruh materi dan data foto
-src/lib          alamat halaman, poin dan kemajuan, kuis, suara
+src/lib          alamat halaman, poin dan kemajuan, akun (supabase.ts), kuis, suara
 src/three        scene dan model 3D
 public           foto, audio, dan data medan peta
 scripts          alat bantu yang dijalankan manual
