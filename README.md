@@ -44,6 +44,13 @@ Games only pick exhibits, so they play the same on the 2D board that appears whe
 or when the visitor turns 3D off. A new exhibit needs one entry in `arena.ts`; its model is an artefact, an
 instrument, a landmark miniature, or a dish photo. Instrument sounds are synthesized.
 
+## Typography
+
+The type system lives in the `@theme` block of `src/styles.css`: two self-hosted families (Literata for headings,
+Source Sans 3 for text and interface), one size scale with nothing under 13px, moderate weights, and width-matched
+local fallbacks. Components use the scale steps (`text-xs` to `text-7xl`) and the `.display`, `.eyebrow`, `.btn`,
+and `.chip` classes; avoid arbitrary sizes, forced capitals, and wide tracking.
+
 ## Pictures
 
 | File | What to edit there |
