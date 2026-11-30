@@ -83,6 +83,7 @@ export function Footer() {
         <div className="text-sm leading-relaxed opacity-70">
           <p>Materi bersifat pengantar dan belum melalui tinjauan ahli. Praktik adat dapat berbeda antardaerah maupun antarkeluarga.</p>
           <p className="mt-3"><a className="underline" href={href('/about')}>Sumber, kredit foto, dan keterbatasan</a></p>
+          <p className="mt-2"><a className="underline" href={href('/admin')}>Admin (demo)</a></p>
         </div>
       </div>
     </footer>

@@ -12,6 +12,7 @@ const PAGES = {
   '/gallery': lazy(() => import('./pages/Gallery')),
   '/learn': lazy(() => import('./pages/Learn')),
   '/about': lazy(() => import('./pages/About')),
+  '/admin': lazy(() => import('./pages/Admin')),
 };
 
 export default function App() {
