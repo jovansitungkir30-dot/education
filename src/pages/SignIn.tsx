@@ -16,7 +16,7 @@ export default function SignIn() {
         {account ? (
           <div className="paper mx-auto flex max-w-md flex-col gap-3 rounded-xl p-6 sm:p-8">
             <h2 className="m-0 text-3xl">Halo, {account.name}</h2>
-            <p className="m-0">Anda masuk dalam mode demo. Kemajuan belajar tetap disimpan di browser ini, bukan di akun.</p>
+            <p className="m-0 text-sm">Akun demo</p>
             {role === 'admin' ? <a className="btn btn-terra" href={href('/admin')}>Buka dashboard admin</a> : <a className="btn btn-terra" href={href('/learn')}>Mulai belajar</a>}
             {role !== 'admin' && <a className="btn btn-line" href={href('/learn', { view: 'progress' })}>Lihat kemajuan saya</a>}
             <button type="button" className="btn btn-line" onClick={signOut}>Keluar</button>

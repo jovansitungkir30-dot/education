@@ -116,7 +116,7 @@ function Dashboard({ onLeave }: { onLeave: () => void }) {
         <p className="m-0">Masuk sebagai <strong>{DEMO_ACCOUNTS.admin.name}</strong></p>
         <button type="button" className="btn btn-line" onClick={onLeave}>Keluar</button>
       </div>
-      <DemoNote>Angka di bawah dibaca dari data website. Perubahan hanya berupa draf di tab ini dan tidak mengubah website.</DemoNote>
+      <DemoNote>Perubahan tidak disimpan ke website.</DemoNote>
 
       <dl className="m-0 grid grid-cols-2 gap-3 md:grid-cols-3">
         {stats.map(([label, value]) => (

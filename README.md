@@ -185,8 +185,8 @@ lencana untuk menjelajahi daerah, diorama, dan meluluskan modul.
 
 ### Login dan admin contoh (demo)
 
-Tombol **Masuk** di menu atas membuka dua akun contoh: **Pengunjung** dan **Admin**. Akunnya **sudah terisi**, tinggal
-tekan tombol masuk. Login tidak membuat akun sungguhan, dan kemajuan belajar tetap tersimpan di browser.
+Tombol **Masuk** di menu atas membuka dua akun contoh: **Pengunjung** dan **Admin**. Username dan password demo **tampil di halaman login** dan sudah terisi,
+tinggal tekan **Masuk**. Login tidak membuat akun sungguhan, dan kemajuan belajar tetap tersimpan di browser.
 
 Dashboard admin menunjukkan bagaimana pengelolaan materi bisa terlihat. Isinya ringkasan materi, tabel 33 daerah dengan pencarian, daftar entri yang belum punya foto,
 dan contoh formulir ubah.

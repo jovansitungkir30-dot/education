@@ -1,4 +1,4 @@
-/** The demo sign-in form. The sample account is already filled in, so no one needs to type a password. */
+/** The demo sign-in form. The sample account is shown and already filled in. */
 import { useState } from 'react';
 import { DEMO_ACCOUNTS, type Role } from '../data/adminDemo';
 import { useSession } from '../lib/session';
@@ -43,17 +43,20 @@ export default function SignInForm({ only, onDone }: { only?: Role; onDone?: (ro
           ))}
         </div>
       )}
-      <DemoNote>Akun contoh sudah terisi. Login ini hanya percontohan dan tidak aman untuk data asli, jadi jangan masukkan kata sandi sungguhan.</DemoNote>
+      <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-3 rounded-lg border border-dashed border-ink/40 bg-cream px-3 py-2 text-sm" aria-label="Akun demo">
+        <dt>Username</dt><dd className="m-0 font-semibold">{DEMO_ACCOUNTS[role].user}</dd>
+        <dt>Password</dt><dd className="m-0 font-semibold">{DEMO_ACCOUNTS[role].password}</dd>
+      </dl>
       <label className="flex flex-col gap-1 text-sm font-semibold">
-        Nama pengguna
+        Username
         <input className="min-h-11 rounded-lg border border-ink/30 bg-white px-3 text-base" value={user} autoComplete="off" onChange={(e) => { setUser(e.target.value); setFailed(false); }} />
       </label>
       <label className="flex flex-col gap-1 text-sm font-semibold">
-        Kata sandi
+        Password
         <input type="password" className="min-h-11 rounded-lg border border-ink/30 bg-white px-3 text-base" value={password} autoComplete="off" onChange={(e) => { setPassword(e.target.value); setFailed(false); }} />
       </label>
-      <p role="alert" className="m-0 text-sm font-semibold text-terracotta-700 empty:hidden">{failed ? 'Nama pengguna atau kata sandi tidak cocok dengan akun contoh.' : ''}</p>
-      <button type="submit" className="btn btn-terra">Masuk sebagai {DEMO_ACCOUNTS[role].label.toLowerCase()}</button>
+      <p role="alert" className="m-0 text-sm font-semibold text-terracotta-700 empty:hidden">{failed ? 'Username atau password salah.' : ''}</p>
+      <button type="submit" className="btn btn-terra">Masuk</button>
       <a className="text-sm underline" href={href('/')}>{only ? 'Kembali ke website' : 'Lanjut tanpa login'}</a>
     </form>
   );
