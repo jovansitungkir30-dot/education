@@ -99,7 +99,7 @@ const miniature = (area: string, rest: Omit<Exhibit, 'id' | 'name' | 'model' | '
 export const TOPICS: Topic[] = [
   {
     id: 'arsitektur', title: 'Rumah Adat', room: 'Halaman Rumah Adat', theme: 'halaman', badge: 'Penjelajah Arsitektur Tradisional',
-    intro: 'Empat bangunan dari komunitas yang berbeda berdiri di satu halaman. Perhatikan atap, tiang, dan ruang di bawahnya.',
+    intro: 'Empat bangunan adat dari komunitas yang berbeda.',
     goals: ['Membedakan bentuk atap rumah Toba, Karo, dan Nias', 'Mengenali fungsi tiang dan penopang', 'Menghubungkan bangunan dengan komunitasnya'],
     matching: 'Seret nama ke bangunannya.', namesWhileMatching: false,
     note: 'Model disederhanakan dan bukan replika. Bangunan-bangunan ini tidak berada di satu tempat yang sama.',
@@ -146,7 +146,7 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'bunyi', title: 'Alat Musik', room: 'Panggung Bunyi', theme: 'panggung', badge: 'Penjelajah Alat Musik Budaya',
-    intro: 'Enam alat musik dari Toba, Mandailing, Simalungun, dan Nias. Ketuk bagiannya untuk membunyikan.',
+    intro: 'Enam alat musik dari Toba, Mandailing, Simalungun, dan Nias.',
     goals: ['Mengenali bentuk tiap alat', 'Membedakan cara memainkan: dipukul atau dipetik', 'Menghubungkan alat dengan komunitasnya'],
     matching: 'Seret nama ke alat musiknya.', namesWhileMatching: false,
     note: 'Bunyi disintesis komputer, bukan rekaman alat asli. Nada dan ukuran model bersifat ilustratif.',
@@ -197,7 +197,7 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'pamer', title: 'Benda Budaya', room: 'Ruang Pamer Benda', theme: 'pamer', badge: 'Detektif Warisan',
-    intro: 'Empat benda di ruang pamer, masing-masing dengan cara pakai dan cerita yang berbeda.',
+    intro: 'Empat benda budaya beserta konteksnya.',
     goals: ['Mengenali benda dari bentuknya', 'Memahami konteks pemakaiannya', 'Membedakan fakta dari rancangan model'],
     matching: 'Seret nama ke bendanya.', namesWhileMatching: false,
     note: 'Pola kain dan ornamen pada model adalah rancangan sendiri, bukan salinan motif asli.',
@@ -238,7 +238,7 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'kuliner', title: 'Kuliner', room: 'Pasar Rasa', theme: 'pasar', badge: 'Penjelajah Kuliner',
-    intro: 'Enam lapak dengan sajian dari komunitas dan daerah yang berbeda. Foto di tiap lapak adalah foto asli dengan kreditnya.',
+    intro: 'Enam sajian dari komunitas dan daerah yang berbeda.',
     goals: ['Mengenali sajian dari tampilannya', 'Mengetahui bahan atau cara pembuatan yang khas', 'Menghubungkan sajian dengan konteks yang disebut sumber'],
     matching: 'Seret daerah atau komunitas ke sajiannya.', namesWhileMatching: true,
     note: 'Pasangan daerah menunjuk konteks yang disebut sumber. Banyak sajian juga dikenal dan dibuat di luar daerah itu.',
@@ -283,7 +283,7 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'lanskap', title: 'Landmark dan Wilayah', room: 'Meja Miniatur Wilayah', theme: 'miniatur', badge: 'Penjelajah Lanskap Budaya',
-    intro: 'Enam miniatur landmark dari enam wilayah. Amati bentuknya, lalu tempatkan pada wilayah yang benar.',
+    intro: 'Enam landmark dari enam wilayah.',
     goals: ['Mengenali landmark dari bentuknya', 'Menghubungkan landmark dengan wilayah', 'Mengetahui jenis dan latar tiap landmark'],
     matching: 'Seret nama wilayah ke miniaturnya.', namesWhileMatching: true,
     note: 'Miniatur adalah penggambaran sederhana, bukan model berskala.',
@@ -339,5 +339,5 @@ export const topicById = (id: string | null) => TOPICS.find((t) => t.id === id);
 /** One extra question per room that works differently from picking or judging. */
 export const SPECIAL: Record<string, { kind: 'order'; q: string; steps: string[]; why: string } | { kind: 'sound'; targets: string[]; q: string }> = {
   kuliner: { kind: 'order', q: 'Urutkan garis besar memasak arsik.', steps: FOODS.arsik.steps!, why: 'Bumbu dihaluskan, dilumurkan dan didiamkan, lalu dimasak pelan sampai kuahnya hampir habis.' },
-  bunyi: { kind: 'sound', targets: ['aramba', 'garantung', 'hasapi'], q: 'Dengarkan bunyinya, lalu ketuk alat yang menurutmu memainkannya.' },
+  bunyi: { kind: 'sound', targets: ['aramba', 'garantung', 'hasapi'], q: 'Dengarkan bunyinya, lalu pilih alat yang memainkannya.' },
 };
