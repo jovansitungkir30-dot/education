@@ -414,6 +414,20 @@ function Camera({ id, reset }: { id: Instrument['id']; reset: number }) {
   return <OrbitControls ref={controls} enablePan={false} minDistance={4} maxDistance={40} minPolarAngle={0.3} maxPolarAngle={1.62} minAzimuthAngle={-1.1} maxAzimuthAngle={1.1} />;
 }
 
+/** One instrument on its own, so other 3D scenes can place it. */
+export function InstrumentModel({ instrument, ...common }: Common & { instrument: Instrument }) {
+  return (
+    <>
+      {instrument.id === 'gordang' && <GordangSet {...common} instrument={instrument} />}
+      {instrument.id === 'taganing' && <TaganingSet {...common} instrument={instrument} />}
+      {instrument.id === 'garantung' && <GarantungSet {...common} instrument={instrument} />}
+      {instrument.id === 'hasapi' && <HasapiModel {...common} />}
+      {instrument.id === 'aramba' && <ArambaModel {...common} />}
+      {instrument.id === 'gondra' && <GondraModel {...common} />}
+    </>
+  );
+}
+
 export default function InstrumentStage({ instrument, hits, onPlay, reset, fallback }: Common & { instrument: Instrument; reset: number; fallback: ReactNode }) {
   const common = { hits, onPlay };
   useEffect(() => () => { document.body.style.cursor = ''; }, []);
@@ -425,12 +439,7 @@ export default function InstrumentStage({ instrument, hits, onPlay, reset, fallb
       <directionalLight position={[-8, 6, -4]} intensity={1.1} color="#a9cfe0" />
       <directionalLight position={[2, 3, 10]} intensity={0.7} color="#fff" />
       <group key={instrument.id}>
-        {instrument.id === 'gordang' && <GordangSet {...common} instrument={instrument} />}
-        {instrument.id === 'taganing' && <TaganingSet {...common} instrument={instrument} />}
-        {instrument.id === 'garantung' && <GarantungSet {...common} instrument={instrument} />}
-        {instrument.id === 'hasapi' && <HasapiModel {...common} />}
-        {instrument.id === 'aramba' && <ArambaModel {...common} />}
-        {instrument.id === 'gondra' && <GondraModel {...common} />}
+        <InstrumentModel instrument={instrument} {...common} />
       </group>
       {/* Museum plinth. */}
       <mesh position={[0, -0.22, 0]} receiveShadow><cylinderGeometry args={[7, 7.15, 0.4, 72]} /><meshStandardMaterial color="#33261c" roughness={0.95} /></mesh>
