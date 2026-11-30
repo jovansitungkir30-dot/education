@@ -136,9 +136,6 @@ pemeriksaannya. Foto mencantumkan pembuat dan lisensinya.
 - **Tanpa login:** kemajuan tersimpan di browser yang dipakai.
 - **Akun demo:** tersedia di halaman **Masuk**, termasuk contoh **dashboard admin**. Ini hanya peragaan di browser,
   bukan sistem keamanan, dan perubahan admin tidak mengubah website.
-- **Daftar dengan email (opsional):** untuk menyimpan poin dan kemajuan per akun memakai Supabase. Fitur ini perlu
-  [diatur terlebih dahulu](docs/pengembang.md#akun-dan-database). Tanpa pengaturan itu, halaman Masuk menampilkan
-  akun demo.
 
 ## Teknologi
 
@@ -149,8 +146,6 @@ pemeriksaannya. Foto mencantumkan pembuat dan lisensinya.
 | Tailwind CSS | Tampilan |
 | Framer Motion | Animasi |
 | Vite | Menjalankan dan mem-build project |
-| Supabase (opsional) | Akun serta penyimpanan poin dan kemajuan |
-
 Model 3D dibuat langsung dengan kode, tanpa file model dari luar. Panduan teknis ada di
 [docs/pengembang.md](docs/pengembang.md).
 
