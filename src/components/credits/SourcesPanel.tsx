@@ -51,7 +51,7 @@ export default function SourcesPanel({ open, onClose, references, photos: all, a
 
       {tab === 'ref' && (
         <div className="mt-4">
-          <p className="mt-0 text-sm">Status pemeriksaan tertera di tiap sumber. Belum ditinjau ahli.</p>
+          <p className="mt-0 text-sm">Materi belum melalui tinjauan ahli.</p>
           {GROUPS.map(([label, types]) => {
             const list = references.filter((r) => types.includes(SOURCES[r].type));
             if (!list.length) return null;

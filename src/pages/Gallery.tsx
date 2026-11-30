@@ -95,7 +95,7 @@ export default function Gallery() {
   return (
     <div className="min-h-dvh bg-[radial-gradient(ellipse_at_50%_0%,#2b4a3b,#0a1812_70%)] pt-30 pb-20">
       <div className="wrap">
-        <SectionHead as="h1" eyebrow="Galeri budaya virtual" title="Susuri lorong panjang">
+        <SectionHead as="h1" eyebrow="Galeri budaya virtual" title="Lorong galeri">
           Gulir atau geser ke samping, lalu pilih karya untuk membacanya. Anda sudah melihat {state.visited.gallery.length} dari {GALLERY.length}.
         </SectionHead>
         <div className="mt-7 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Ruang galeri">

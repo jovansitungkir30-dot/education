@@ -49,7 +49,7 @@ function Viewer({ requested }: { requested: string | null }) {
   return (
     <section id="artifacts" className="pt-30 pb-20">
       <div className="wrap">
-        <SectionHead as="h1" eyebrow="Jelajahi artefak budaya" title="Putar dan amati dari dekat">
+        <SectionHead as="h1" eyebrow="Jelajahi artefak budaya" title="Artefak budaya 3D">
           Model disederhanakan, bukan replika.
         </SectionHead>
         <div className="mt-8 flex gap-2 overflow-x-auto pb-3" role="group" aria-label="Pilih artefak">

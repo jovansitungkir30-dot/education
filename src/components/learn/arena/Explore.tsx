@@ -70,7 +70,7 @@ export default function Explore({ topic, onDone }: { topic: Topic; onDone: () =>
         {!current ? (
           <>
             <h3 className="m-0 text-2xl">Mulai menjelajah</h3>
-            <p className="m-0">Ketuk objek atau tombol bernomor di ruangan. Setiap objek baru menyalakan lentera dan menambah poin.</p>
+            <p className="m-0">Pilih objek atau nomornya.</p>
             {found.length === topic.exhibits.length && <button type="button" className="btn btn-terra" onClick={onDone}>Lanjut ke permainan berikutnya →</button>}
           </>
         ) : (

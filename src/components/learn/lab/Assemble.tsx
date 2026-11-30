@@ -59,7 +59,7 @@ function Bench({ model }: { model: BuildId }) {
         </div>
       </div>
       <div className="paper flex flex-col gap-3 p-5">
-        <h3 className="m-0 text-2xl">{done ? 'Rumahnya berdiri!' : 'Bagian mana berikutnya?'}</h3>
+        <h3 className="m-0 text-2xl">{done ? 'Rumah selesai dirakit' : 'Bagian mana berikutnya?'}</h3>
         <p className="m-0 text-sm font-bold">{placed.length}/{parts.length} terpasang · {slips} salah pasang</p>
         <p role="status" className={`m-0 min-h-14 rounded-md border-l-4 px-3 py-2 text-sm ${!note ? 'border-ink/20 bg-white/60' : note.ok ? 'border-emerald-600 bg-emerald-50' : 'border-red-600 bg-red-50'}`}>
           {note?.text ?? 'Seret bagian ke meja rakit, atau ketuk. Mulai dari yang bisa berdiri sendiri.'}
@@ -85,7 +85,7 @@ function Bench({ model }: { model: BuildId }) {
           </>
         )}
         <button type="button" className={`btn ${done ? 'btn-terra' : 'btn-line'}`} onClick={restart}>Bongkar dan ulangi</button>
-        <p className="m-0 text-xs opacity-70">Urutan mengikuti tumpuan pada model sederhana ini, bukan tata cara membangun menurut adat.</p>
+        <p className="m-0 text-xs opacity-70">Urutan mengikuti struktur model, bukan tata cara adat.</p>
       </div>
       {drag && <div className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-1/2 rotate-2 rounded-lg border-2 border-terracotta-500 bg-cream px-3 py-2 text-sm font-extrabold text-ink shadow-2xl" style={{ left: drag.x, top: drag.y }}>{parts.find((p) => p.id === drag.item)!.name}</div>}
     </div>

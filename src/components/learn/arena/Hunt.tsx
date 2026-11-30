@@ -77,7 +77,7 @@ export default function Hunt({ topic, round, onDone, onAgain }: { topic: Topic; 
             <p className="m-0 text-sm opacity-75">Ketuk objeknya di ruangan.</p>
             <div role="status" className="min-h-24">
               {solved ? (
-                <Feedback tone="right" title={`Ketemu: ${target.name}`}>{target.praise}</Feedback>
+                <Feedback tone="right" title={`Ditemukan: ${target.name}`}>{target.praise}</Feedback>
               ) : misses.length > 0 ? (
                 <Feedback key={misses.length} tone="wrong" title="Belum yang itu">{helped ? 'Objek yang disorot biru adalah jawabannya. Ketuk untuk memastikan.' : target.hint}</Feedback>
               ) : null}

@@ -100,8 +100,8 @@ export default function Learn({ params }: { params: URLSearchParams }) {
     <div className="pt-30 pb-20">
       <div className="wrap">
         {!(tab === 'arena' && params.get('topik')) && (
-          <SectionHead as="h1" eyebrow="Mode belajar" title="Belajar sambil bermain">
-            Masuk ke ruang 3D, temukan objeknya, lalu uji dirimu.
+          <SectionHead as="h1" eyebrow="Belajar" title="Mode belajar">
+            Permainan 3D, jalur jelajah, dan modul.
           </SectionHead>
         )}
         <div ref={body} className="mt-8 flex scroll-mt-24 flex-wrap gap-2" role="group" aria-label="Bagian mode belajar">

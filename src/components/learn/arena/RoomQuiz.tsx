@@ -125,7 +125,7 @@ export default function RoomQuiz({ topic, round, onAgain, onJump }: { topic: Top
         <h3 className="m-0 text-2xl">{items.length} tantangan di {topic.room}</h3>
         <ul className="m-0 list-disc pl-5 text-sm">
           <li>Jawab dengan mengetuk objek di ruangan.</li>
-          <li>Nilai pernyataan saat kamera terbang ke sebuah objek.</li>
+          <li>Nilai pernyataan tentang objek yang disorot.</li>
           {SPECIAL[topic.id]?.kind === 'sound' && <li>Satu tantangan memakai bunyi. Nyalakan suara perangkat.</li>}
           {SPECIAL[topic.id]?.kind === 'order' && <li>Satu tantangan menyusun langkah.</li>}
         </ul>
@@ -147,7 +147,7 @@ export default function RoomQuiz({ topic, round, onAgain, onJump }: { topic: Top
             {percent >= PASS_MARK && <Burst />}
             <p className="eyebrow m-0 text-terracotta-700">Hasil Kuis Ruang</p>
             <p className="m-0 font-display text-5xl anim-pop">{percent}%</p>
-            <p className="m-0">{percent === 100 ? 'Sempurna. Semua tepat pada percobaan pertama.' : percent >= PASS_MARK ? 'Bagus! Pemahamanmu tentang ruang ini kuat.' : 'Awal yang baik. Jelajahi lagi objek di bawah ini, lalu coba ulang.'}</p>
+            <p className="m-0">{percent === 100 ? 'Semua tepat pada percobaan pertama.' : percent >= PASS_MARK ? 'Hasil baik.' : 'Pelajari kembali objek di bawah ini, lalu coba lagi.'}</p>
             <p className="m-0 text-sm">Tepat di percobaan pertama: {points.filter((p) => p === 100).length}/{items.length} · Penguasaan ruang: <strong>{status.mastery}% ({status.level})</strong></p>
             {status.complete && (
               <div className="anim-badge rounded-xl border-2 border-gold-700 bg-cream p-4 text-center">
@@ -159,7 +159,7 @@ export default function RoomQuiz({ topic, round, onAgain, onJump }: { topic: Top
             {!status.complete && <p className="m-0 text-sm">Lencana “{topic.badge}”: objek {status.found}/{topic.exhibits.length}, permainan {status.done.length}/{status.games.length}, nilai kuis {status.best ?? 0}% (perlu {PASS_MARK}%).</p>}
             {review.length > 0 && (
               <div>
-                <h4 className="m-0 mb-1 text-lg">Layak dipelajari lagi</h4>
+                <h4 className="m-0 mb-1 text-lg">Perlu dipelajari ulang</h4>
                 <ul className="m-0 p-0">{[...new Set(review)].map((e) => <li key={e.id} className="list-none border-t border-ink/15 py-2 text-sm"><strong>{e.name}. </strong>{e.praise}</li>)}</ul>
               </div>
             )}
@@ -210,7 +210,7 @@ export default function RoomQuiz({ topic, round, onAgain, onJump }: { topic: Top
 
           <div role="status" className="min-h-20">
             {outcome && item.type === 'pick' && <Feedback tone="right" title={`Tepat: ${item.target.name}`}>{item.target.praise}</Feedback>}
-            {outcome && item.type === 'claim' && <Feedback tone={outcome} title={outcome === 'right' ? 'Penilaianmu tepat' : `Belum tepat. Pernyataan itu ${item.target.claim.truth ? 'benar' : 'keliru'}`}>{item.target.claim.why}</Feedback>}
+            {outcome && item.type === 'claim' && <Feedback tone={outcome} title={outcome === 'right' ? 'Penilaian tepat' : `Belum tepat. Pernyataan itu ${item.target.claim.truth ? 'benar' : 'keliru'}`}>{item.target.claim.why}</Feedback>}
             {outcome && item.type === 'order' && <Feedback tone="right" title="Urutannya pas">{item.why}</Feedback>}
             {!outcome && misses.length > 0 && (
               <Feedback key={misses.length} tone="wrong" title={item.type === 'order' ? 'Langkah itu belum waktunya' : 'Belum yang itu'}>

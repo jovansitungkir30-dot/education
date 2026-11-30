@@ -76,8 +76,8 @@ function Hero() {
       <motion.div style={{ y: textY, opacity: textFade }} className="wrap pointer-events-none relative flex h-full flex-col justify-end pb-20 lg:justify-center lg:pb-0">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, delay: 0.15 }} className="max-w-xl [text-shadow:0_2px_16px_rgb(0_0_0/0.45)]">
           <p className="eyebrow text-gold-300">Atlas budaya Sumatera Utara</p>
-          <h1 className="mt-4 mb-0 text-4xl leading-[1.02] sm:text-6xl xl:text-7xl">33 wilayah, banyak suara</h1>
-          <p className="mt-5 max-w-lg text-base leading-relaxed text-cream sm:text-lg">Putar model 3D, cicipi ceritanya, mainkan alat musiknya.</p>
+          <h1 className="mt-4 mb-0 text-4xl leading-[1.02] sm:text-6xl xl:text-7xl">Budaya 33 kabupaten dan kota</h1>
+          <p className="mt-5 max-w-lg text-base leading-relaxed text-cream sm:text-lg">Jelajahi peta 3D, kuliner, tradisi, dan alat musik Sumatera Utara.</p>
           <div className="pointer-events-auto mt-7 flex flex-wrap gap-3">
             <button type="button" className="btn btn-gold" onClick={() => go('/explore')}>Jelajahi peta</button>
             <button type="button" className="btn btn-line text-ivory" onClick={() => go('/learn')}>Mulai belajar</button>
@@ -96,9 +96,9 @@ function Hero() {
 /** Editorial spread of finds from different parts of the province. */
 const FINDS = [
   { photo: 'fahombo', kind: 'Tradisi · Nias', title: 'Melompati batu', text: 'Dahulu penanda kedewasaan, kini simbol budaya.', area: 'nias-selatan', span: 'md:col-span-2 md:row-span-2' },
-  { photo: 'bika', kind: 'Kuliner · Medan', title: 'Bika Ambon', text: 'Namanya Ambon, rumahnya Medan.', area: 'kota-medan', span: '' },
-  { photo: 'pelleng', kind: 'Kuliner · Pakpak', title: 'Pelleng', text: 'Nasi kuning pedas yang membawa doa.', area: 'pakpak-bharat', span: '' },
-  { photo: 'gubang', kind: 'Seni · Asahan', title: 'Tari Gubang', text: 'Legendanya bermula dari nelayan yang menanti angin.', area: 'asahan', span: 'md:col-span-2' },
+  { photo: 'bika', kind: 'Kuliner · Medan', title: 'Bika Ambon', text: 'Kue kuning berongga khas Kota Medan.', area: 'kota-medan', span: '' },
+  { photo: 'pelleng', kind: 'Kuliner · Pakpak', title: 'Pelleng', text: 'Nasi kuning pedas khas Pakpak.', area: 'pakpak-bharat', span: '' },
+  { photo: 'gubang', kind: 'Seni · Asahan', title: 'Tari Gubang', text: 'Tari Melayu dari Asahan.', area: 'asahan', span: 'md:col-span-2' },
   { photo: 'ulos', kind: 'Tradisi · Toba', title: 'Mangulosi', text: 'Kain sebagai ungkapan berkat.', area: 'toba', span: '' },
   { photo: 'cimpa', kind: 'Kuliner · Karo', title: 'Cimpa', text: 'Penganan penting di acara adat Karo.', area: 'karo', span: 'md:col-span-3' },
 ];
@@ -113,7 +113,7 @@ export default function Home() {
 
       <section className="paper py-20" aria-labelledby="temuan">
         <div className="wrap">
-          <h2 id="temuan" className="display mt-0 mb-2">Temuan dari berbagai penjuru</h2>
+          <h2 id="temuan" className="display mt-0 mb-2">Sorotan budaya</h2>
           <p className="mt-0 max-w-[62ch]">Pilih satu, lalu buka wilayahnya.</p>
           <div className="mt-8 grid auto-rows-[15rem] gap-3 md:grid-cols-4">
             {FINDS.map((f, i) => {
@@ -140,8 +140,8 @@ export default function Home() {
         <div className="wrap grid items-center gap-10 lg:grid-cols-[1fr_1.1fr]">
           <div>
             <p className="eyebrow m-0 text-gold-300">Ruang alat musik 3D</p>
-            <h2 id="bunyi" className="display mt-2 mb-4">Pukul, petik, dengarkan</h2>
-            <p className="mt-0 max-w-[52ch] leading-relaxed opacity-85">Mainkan tiap alat dengan caranya. Bunyinya buatan komputer.</p>
+            <h2 id="bunyi" className="display mt-2 mb-4">Mainkan alat musik</h2>
+            <p className="mt-0 max-w-[52ch] leading-relaxed opacity-85">Bunyi dibuat oleh komputer.</p>
             <ul className="mt-5 mb-0 grid grid-cols-2 gap-x-4 p-0">
               {INSTRUMENTS.map((x) => (
                 <li key={x.id} className="list-none border-t border-ivory/20"><a className="flex min-h-14 flex-col justify-center py-2 hover:text-gold-300" href={href('/alat-musik', { id: x.id })}><span className="font-display text-xl">{x.name}</span><span className="text-xs opacity-75">{x.community}</span></a></li>
@@ -157,7 +157,7 @@ export default function Home() {
 
       <section className="paper py-20" aria-labelledby="jalur">
         <div className="wrap">
-          <h2 id="jalur" className="display mt-0 mb-6">Atau ikuti satu perjalanan</h2>
+          <h2 id="jalur" className="display mt-0 mb-6">Jalur belajar</h2>
           <ol className="m-0 grid gap-x-10 p-0 md:grid-cols-2">
             {JOURNEYS.map((j, i) => (
               <li key={j.id} className="list-none border-t border-ink/20">

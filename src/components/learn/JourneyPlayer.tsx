@@ -85,7 +85,7 @@ export default function JourneyPlayer({ journey }: { journey: Journey }) {
           <article key={at} className="animate-[rise_0.4s_ease-out]">
             <p className="eyebrow m-0 text-terracotta-700">Perhentian {at + 1} dari {journey.stations.length}</p>
             <h2 className="mt-1 mb-2 text-4xl">{station.title}</h2>
-            <p className="mt-0 max-w-[65ch] border-l-4 border-terracotta-500 pl-4 text-lg"><strong>Mengapa penting: </strong>{station.why}</p>
+            <p className="mt-0 max-w-[65ch] border-l-4 border-terracotta-500 pl-4 text-lg">{station.why}</p>
             <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
               <div className="min-w-0">
                 {station.photo && (
@@ -109,7 +109,7 @@ export default function JourneyPlayer({ journey }: { journey: Journey }) {
                 <a className="btn btn-line mt-5" href={href(station.more.path, station.more.params)}>{station.more.label} →</a>
               </div>
               <div className="min-w-0 rounded-xl border-2 border-ink/15 bg-white/55 p-5 lg:self-start">
-                <p className="eyebrow mt-0 mb-3 text-terracotta-700">Giliran Anda</p>
+                <p className="eyebrow mt-0 mb-3 text-terracotta-700">Pertanyaan</p>
                 <Question ask={station.ask} result={results[at]} onAnswer={answer} />
                 <div className="mt-5 flex flex-wrap gap-2">
                   {at > 0 && <button type="button" className="btn btn-line" onClick={() => goTo(at - 1)}>← Sebelumnya</button>}

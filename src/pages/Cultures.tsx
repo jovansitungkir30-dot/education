@@ -97,7 +97,7 @@ export default function Cultures({ params }: { params: URLSearchParams }) {
     <>
       <section className="pt-30 pb-14">
         <div className="wrap">
-          <SectionHead as="h1" eyebrow="Budaya dan cerita" title="Cerita yang Membentuk Identitas">
+          <SectionHead as="h1" eyebrow="Budaya dan cerita" title="Cerita rakyat dan sejarah">
             Label membedakan sejarah, legenda, dan tafsiran.
           </SectionHead>
           <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-3 p-0">

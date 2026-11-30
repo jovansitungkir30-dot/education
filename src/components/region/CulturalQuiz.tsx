@@ -55,10 +55,10 @@ export default function CulturalQuiz({ areaId, onJump }: { areaId: string; onJum
     <div ref={box} tabIndex={-1} className="max-w-3xl scroll-mt-28 outline-none">
       {stage === 'intro' && (
         <div className="rounded-xl bg-forest-900 p-6 text-ivory sm:p-8">
-          <p className="eyebrow m-0 text-gold-300">Cek pemahaman · bukan ujian</p>
-          <h3 className="mt-2 mb-3 text-3xl">Seberapa kenal Anda dengan {name} sekarang?</h3>
-          <p className="mt-0 max-w-[58ch] leading-relaxed">Kuis ini menguatkan yang baru Anda jelajahi: {topics.map((t) => ABOUT_TOPIC[t]).join(', ')}. Setiap jawaban disertai penjelasan, jadi salah pun tetap belajar.</p>
-          <p className="max-w-[58ch] text-sm opacity-80">{items.length} soal, tanpa batas waktu. Di akhir Anda melihat bagian mana yang layak dibaca lagi. Tidak ada materi yang dikunci.</p>
+          <p className="eyebrow m-0 text-gold-300">Kuis wilayah</p>
+          <h3 className="mt-2 mb-3 text-3xl">Uji pemahaman tentang {name}</h3>
+          <p className="mt-0 max-w-[58ch] leading-relaxed">Topik: {topics.map((t) => ABOUT_TOPIC[t]).join(', ')}.</p>
+          <p className="max-w-[58ch] text-sm opacity-80">{items.length} soal, tanpa batas waktu.</p>
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" className="btn btn-gold" onClick={start}>Mulai {items.length} soal</button>
             {best !== undefined && <span className="text-sm font-bold">Nilai terbaik Anda: {best}%</span>}
@@ -89,17 +89,17 @@ export default function CulturalQuiz({ areaId, onJump }: { areaId: string; onJum
       {stage === 'result' && (
         <div role="status" className="rounded-xl border-2 border-gold-700 bg-cream p-6 sm:p-8">
           <p className="m-0 font-display text-4xl">Anda benar {right} dari {items.length}</p>
-          <p className="mt-2 text-lg">{right === items.length ? `Mantap. Anda sudah mengenal ${name} dengan baik.` : right >= items.length * 0.6 ? 'Dasarnya sudah kuat. Tinggal beberapa bagian untuk dikuatkan.' : 'Ini awal yang baik. Baca lagi bagian di bawah, lalu coba ulang.'}</p>
+          <p className="mt-2 text-lg">{right === items.length ? 'Semua jawaban tepat.' : right >= items.length * 0.6 ? 'Hasil baik. Beberapa bagian dapat dibaca ulang.' : 'Baca kembali bagian di bawah, lalu coba lagi.'}</p>
           <div className="grid gap-6 sm:grid-cols-2">
             <div>
-              <h4 className="mt-2 mb-2 text-xl">Yang sudah Anda pahami</h4>
+              <h4 className="mt-2 mb-2 text-xl">Jawaban tepat</h4>
               <ul className="m-0 list-disc pl-5 text-sm">
                 {items.filter((_, i) => results[i]).map((x, i) => <li key={i}>{x.ask.q}</li>)}
-                {!right && <li>Belum ada, dan tidak apa-apa.</li>}
+                {!right && <li>Belum ada.</li>}
               </ul>
             </div>
             <div>
-              <h4 className="mt-2 mb-2 text-xl">Layak dijelajahi lagi</h4>
+              <h4 className="mt-2 mb-2 text-xl">Perlu dibaca ulang</h4>
               {missed.length ? (
                 <div className="flex flex-wrap gap-2">
                   {[...new Map(missed.map((x) => [x.section, x])).values()].map((x) => <button key={x.section} type="button" className="chip bg-ivory" onClick={() => onJump(x.section)}>{x.topic}: {ABOUT_TOPIC[x.topic]}</button>)}

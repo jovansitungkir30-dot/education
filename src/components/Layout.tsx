@@ -81,7 +81,7 @@ export function Footer() {
           ))}
         </ul>
         <div className="text-sm leading-relaxed opacity-70">
-          <p>Pengantar, belum ditinjau ahli. Adat bisa berbeda antarkampung dan keluarga.</p>
+          <p>Materi bersifat pengantar dan belum melalui tinjauan ahli. Praktik adat dapat berbeda antardaerah maupun antarkeluarga.</p>
           <p className="mt-3"><a className="underline" href={href('/about')}>Sumber, kredit foto, dan keterbatasan</a></p>
         </div>
       </div>

@@ -68,7 +68,7 @@ function Intro({ topic }: { topic: Topic }) {
       <div className="paper rounded-xl p-5">
         <p className="eyebrow m-0 text-terracotta-700">Pengantar</p>
         <p className="mt-2 leading-relaxed">{topic.intro}</p>
-        <h3 className="mb-2 text-xl">Yang akan kamu pelajari</h3>
+        <h3 className="mb-2 text-xl">Tujuan belajar</h3>
         <ul className="m-0 list-disc space-y-1 pl-5 text-sm">{topic.goals.map((g) => <li key={g}>{g}</li>)}</ul>
         <button type="button" className="btn btn-terra mt-4 w-full" onClick={() => open(topic.id, 'jelajah')}>Mulai menjelajah →</button>
         <p className="mb-0 text-xs opacity-75">{topic.note}</p>

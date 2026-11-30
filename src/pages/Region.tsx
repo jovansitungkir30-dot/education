@@ -348,7 +348,7 @@ function RegionalExplorer({ district }: { district: District }) {
       <div className="bg-forest-900 py-12 text-ivory">
         <div className={`${body} grid gap-10 md:grid-cols-2`}>
           <div>
-            <h2 className="mt-0 mb-3 text-3xl">Lanjutkan ke wilayah terdekat</h2>
+            <h2 className="mt-0 mb-3 text-3xl">Wilayah terdekat</h2>
             <ul className="m-0 p-0">
               {nearby(id).map((d) => (
                 <li key={d.id} className="list-none border-t border-ivory/20">
@@ -361,7 +361,7 @@ function RegionalExplorer({ district }: { district: District }) {
             </ul>
           </div>
           <div>
-            <h2 className="mt-0 mb-3 text-3xl">Atau ikuti jalur tema</h2>
+            <h2 className="mt-0 mb-3 text-3xl">Jalur tema</h2>
                         <div className="flex flex-wrap gap-2">
               {themes.map((t) => <a key={t.id} className="chip" href={href('/wilayah', { tema: t.id })}>{t.name} ({t.areas.length})</a>)}
             </div>

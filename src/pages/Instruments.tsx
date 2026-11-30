@@ -72,7 +72,7 @@ export default function Instruments({ params }: { params: URLSearchParams }) {
       <div className="bg-forest-950 pt-22">
         <div className="wrap">
           <p className="eyebrow m-0 text-gold-300">Ruang alat musik</p>
-          <h1 className="mt-1 mb-2 text-4xl sm:text-5xl">Mainkan, lalu pahami caranya</h1>
+          <h1 className="mt-1 mb-2 text-4xl sm:text-5xl">Alat musik tradisional</h1>
           <p className="m-0 max-w-2xl text-sm opacity-80">Bentuk dan cara main mengikuti sumber. <strong>Bunyinya disintesis komputer</strong>, bukan rekaman alat musik asli.</p>
           <div className="mt-4 flex gap-2 overflow-x-auto pb-2" role="group" aria-label="Pilih alat musik">
             {INSTRUMENTS.map((x) => (
@@ -121,7 +121,7 @@ export default function Instruments({ params }: { params: URLSearchParams }) {
             <dl className="m-0 max-w-[62ch] space-y-5 leading-[1.75]">
               <div><dt className="font-extrabold">Cara memainkan</dt><dd className="m-0">{instrument.how}<SourceLinks ids={instrument.sources} /></dd></div>
               <div><dt className="font-extrabold">Konteks budaya</dt><dd className="m-0">{instrument.context}</dd></div>
-              <div className="border-l-4 border-terracotta-500 bg-cream py-2 pr-3 pl-4"><dt className="font-extrabold">Yang bisa Anda pelajari dari simulasi</dt><dd className="m-0">{instrument.teaches}</dd></div>
+              <div className="border-l-4 border-terracotta-500 bg-cream py-2 pr-3 pl-4"><dt className="font-extrabold">Yang dipelajari</dt><dd className="m-0">{instrument.teaches}</dd></div>
               <div className="text-sm opacity-80"><dt className="font-extrabold">Batas simulasi</dt><dd className="m-0">{instrument.limits}</dd></div>
             </dl>
             <button type="button" className="btn btn-line mt-5" onClick={() => setPanel({})}>Sumber &amp; Kredit</button>
