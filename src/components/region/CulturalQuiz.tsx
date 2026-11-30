@@ -109,7 +109,7 @@ export default function CulturalQuiz({ areaId, onJump }: { areaId: string; onJum
           </div>
           <div className="mt-6 flex flex-wrap gap-3 border-t border-ink/20 pt-4">
             <a className="btn btn-terra" href={href('/wilayah', { id: next.id })}>Lanjut ke {next.name}: {LANDMARKS[next.id].name} →</a>
-            <a className="btn btn-line" href={href('/learn')}>Ikuti jalur belajar</a>
+            <a className="btn btn-line" href={href('/learn', { view: 'jalur' })}>Ikuti jalur belajar</a>
             <button type="button" className="btn btn-line" onClick={start}>Ulangi kuis</button>
           </div>
         </div>

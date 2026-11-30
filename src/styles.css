@@ -89,3 +89,19 @@
 }
 .hero-outline { stroke-dasharray: 1; animation: draw-outline 2.2s ease-out both; }
 @keyframes draw-outline { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Learning game feedback */
+@keyframes pop { 0% { transform: scale(0.96); } 55% { transform: scale(1.05); } 100% { transform: scale(1); } }
+@keyframes nudge { 0%, 100% { translate: 0; } 20% { translate: -7px; } 40% { translate: 6px; } 60% { translate: -4px; } 80% { translate: 2px; } }
+@keyframes badge-in { 0% { transform: scale(0.4) rotate(-12deg); opacity: 0; } 70% { transform: scale(1.08) rotate(3deg); opacity: 1; } 100% { transform: none; } }
+@keyframes fall { 0% { transform: translateY(-1rem) rotate(0); opacity: 1; } 100% { transform: translateY(13rem) rotate(560deg); opacity: 0; } }
+.anim-pop { animation: pop 0.4s ease-out; }
+.anim-shake { animation: nudge 0.45s ease-in-out; }
+.anim-badge { animation: badge-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.burst { position: absolute; inset: 0 0 auto; height: 0; pointer-events: none; }
+.burst span { position: absolute; top: 0; width: 8px; height: 13px; border-radius: 2px; opacity: 0; animation: fall 1.7s ease-in forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-pop, .anim-shake, .anim-badge { animation: none; }
+  .burst { display: none; }
+}
+

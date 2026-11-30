@@ -1,14 +1,19 @@
 /** "Cari di Model": read a clue, then tap the matching numbered dot on the 3D model. */
 import { useState } from 'react';
 import { ARTIFACTS, type Artifact } from '../../../data/artifacts';
+import { gameKey } from '../../../lib/arenaProgress';
 import { useProgress } from '../../../lib/progress';
 import ArtifactViewer, { type ViewCommand } from '../../../three/ArtifactViewer';
 import { shuffle } from '../questions';
 
-/** Models with enough marked parts to make a real choice. */
-const MODELS = ARTIFACTS.filter((a) => a.hotspots.length >= 3);
+/** Which models belong to which room. Each has at least three marked parts, so there is a real choice. */
+const ROOMS: Record<string, string[]> = {
+  arsitektur: ['rumah-bolon', 'siwaluh-jabu', 'omo-sebua'],
+  bunyi: ['gondang'],
+  pamer: ['ulos', 'sigale-gale', 'hombo-batu'],
+};
 
-function Hunt({ artifact }: { artifact: Artifact }) {
+function Search({ artifact, topic }: { artifact: Artifact; topic: string }) {
   const { visit } = useProgress();
   const [round, setRound] = useState(0);
   const order = shuffle(artifact.hotspots.map((_, i) => i), `${artifact.id}-${round}`);
@@ -28,7 +33,10 @@ function Hunt({ artifact }: { artifact: Artifact }) {
   const advance = () => {
     setPicked(null);
     setStep(step + 1);
-    if (step + 1 === order.length) visit('lesson', `lab-cari-${artifact.id}`);
+    if (step + 1 === order.length) {
+      visit('lesson', `lab-cari-${artifact.id}`);
+      visit('lesson', gameKey(topic, 'bagian'));
+    }
   };
   const restart = () => {
     setRound((r) => r + 1);
@@ -78,19 +86,20 @@ function Hunt({ artifact }: { artifact: Artifact }) {
   );
 }
 
-export default function FindPart() {
-  const [id, setId] = useState(MODELS[0].id);
+export default function FindPart({ topic }: { topic: string }) {
+  const models = ROOMS[topic].map((m) => ARTIFACTS.find((a) => a.id === m)!);
+  const [id, setId] = useState(models[0].id);
   const { state } = useProgress();
   return (
     <>
       <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Pilih model">
-        {MODELS.map((a) => (
+        {models.map((a) => (
           <button key={a.id} type="button" className="chip" aria-pressed={a.id === id} onClick={() => setId(a.id)}>
             {state.visited.lesson.includes(`lab-cari-${a.id}`) ? '✓ ' : ''}{a.name}
           </button>
         ))}
       </div>
-      <Hunt key={id} artifact={MODELS.find((a) => a.id === id)!} />
+      <Search key={id} topic={topic} artifact={models.find((a) => a.id === id)!} />
     </>
   );
 }

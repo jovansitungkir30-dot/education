@@ -50,7 +50,7 @@ export default function JourneyPlayer({ journey }: { journey: Journey }) {
     <div className="paper min-h-dvh pb-16 text-ink">
       <header className="bg-forest-900 pt-24 pb-5 text-ivory">
         <div className="wrap">
-          <a className="inline-flex min-h-11 items-center text-sm font-bold text-gold-300 hover:underline" href={href('/learn')}>← Semua jalur</a>
+          <a className="inline-flex min-h-11 items-center text-sm font-bold text-gold-300 hover:underline" href={href('/learn', { view: 'jalur' })}>← Semua jalur</a>
           <h1 className="mt-1 mb-3 text-3xl sm:text-4xl">{journey.title}</h1>
           <ol className="m-0 flex gap-1.5 overflow-x-auto p-0 pb-1" aria-label="Perhentian">
             {journey.stations.map((s, i) => {

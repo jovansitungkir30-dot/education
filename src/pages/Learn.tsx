@@ -1,4 +1,4 @@
-/** Learning mode: guided journeys first, with the longer modules and personal progress alongside. */
+/** Learning mode: the 3D game rooms first, with guided journeys, longer modules, and personal progress alongside. */
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import Activity from '../components/Activity';
 import CulturalGalleryImage from '../components/learn/StationImage';
@@ -11,8 +11,8 @@ import { MODULES, type Module } from '../data/modules';
 import { go, href } from '../lib/router';
 import { passedModules, useProgress } from '../lib/progress';
 
-/** The 3D code is downloaded only when this tab is opened. */
-const Lab3D = lazy(() => import('../components/learn/lab/Lab3D'));
+/** The games are downloaded only when a room view is opened. */
+const ArenaHub = lazy(() => import('../components/learn/arena/ArenaHub'));
 
 export const stationKey = (journey: string, n: number) => `jalur-${journey}-${n}`;
 
@@ -82,7 +82,8 @@ export default function Learn({ params }: { params: URLSearchParams }) {
   const passed = passedModules(state);
   const journey = journeyById(params.get('jalur'));
   const requested = MODULES.find((m) => m.id === params.get('module'));
-  const tab = params.get('view') === 'lab' ? 'lab' : params.get('view') === 'progress' ? 'kemajuan' : requested || params.get('view') === 'modul' ? 'modul' : 'jalur';
+  const view = params.get('view');
+  const tab = view === 'progress' ? 'kemajuan' : requested || view === 'modul' ? 'modul' : view === 'jalur' ? 'jalur' : 'arena';
   const module = requested ?? MODULES[0];
   const locked = passed.length < module.requires && !passed.includes(module.id);
   const body = useRef<HTMLDivElement>(null);
@@ -98,35 +99,25 @@ export default function Learn({ params }: { params: URLSearchParams }) {
   return (
     <div className="pt-30 pb-20">
       <div className="wrap">
-        <SectionHead as="h1" eyebrow="Mode belajar" title="Pilih satu perjalanan">
-          Lihat, bandingkan, urutkan, dan tunjuk di peta.
-        </SectionHead>
+        {!(tab === 'arena' && params.get('topik')) && (
+          <SectionHead as="h1" eyebrow="Mode belajar" title="Belajar sambil bermain">
+            Masuk ke ruang 3D, temukan objeknya, lalu uji dirimu.
+          </SectionHead>
+        )}
         <div ref={body} className="mt-8 flex scroll-mt-24 flex-wrap gap-2" role="group" aria-label="Bagian mode belajar">
-          <button type="button" className="chip" aria-pressed={tab === 'jalur'} onClick={() => go('/learn')}>Jalur jelajah ({JOURNEYS.length})</button>
-          <button type="button" className="chip" aria-pressed={tab === 'lab'} onClick={() => go('/learn', { view: 'lab' })}>✦ Lab 3D interaktif</button>
+          <button type="button" className="chip" aria-pressed={tab === 'arena'} onClick={() => go('/learn', { view: 'arena' })}>✦ Arena 3D</button>
+          <button type="button" className="chip" aria-pressed={tab === 'jalur'} onClick={() => go('/learn', { view: 'jalur' })}>Jalur jelajah ({JOURNEYS.length})</button>
           <button type="button" className="chip" aria-pressed={tab === 'modul'} onClick={() => go('/learn', { view: 'modul' })}>Modul mendalam ({passed.length}/{MODULES.length})</button>
           <button type="button" className="chip" aria-pressed={tab === 'kemajuan'} onClick={() => go('/learn', { view: 'progress' })}>Kemajuan dan lencana</button>
         </div>
 
         <div className="mt-7">
-          {tab === 'jalur' && (
-            <>
-              <a href={href('/learn', { view: 'lab' })} className="group mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border-2 border-gold-700 bg-forest-800 p-5 hover:border-gold-300">
-                <span>
-                  <span className="eyebrow block text-gold-300">Baru</span>
-                  <span className="block font-display text-3xl group-hover:text-gold-300">Lab 3D: rakit, cari, dan tebak</span>
-                  <span className="mt-1 block opacity-80">Belajar sambil bermain dengan model rumah adat, alat musik, dan benda budaya.</span>
-                </span>
-                <span className="btn btn-gold">Coba sekarang →</span>
-              </a>
-              <JourneyList />
-            </>
-          )}
-          {tab === 'lab' && (
-            <Suspense fallback={<p role="status">Memuat lab 3D…</p>}>
-              <Lab3D game={params.get('main')} />
+          {tab === 'arena' && (
+            <Suspense fallback={<p role="status">Menyiapkan Arena 3D…</p>}>
+              <ArenaHub params={params} />
             </Suspense>
           )}
+          {tab === 'jalur' && <JourneyList />}
           {tab === 'kemajuan' && <Achievements />}
           {tab === 'modul' && (
             <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
