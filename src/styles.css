@@ -14,23 +14,89 @@
   --color-gold-500: #c9a24b;
   --color-gold-700: #75591b;
   --color-ink: #1e1a14;
-  --font-display: "Fraunces Variable", Georgia, serif;
-  --font-sans: "Manrope Variable", system-ui, sans-serif;
+
+  /*
+   * Typography. Two families: Literata for headings and display figures, Source Sans 3 for reading and interface.
+   * Each stack ends in a width-matched local fallback, so text barely moves while the web font loads and the
+   * site stays readable if it never does.
+   */
+  --font-display: "Literata Variable", "Literata Fallback", Georgia, serif;
+  --font-sans: "Source Sans 3 Variable", "Source Sans Fallback", system-ui, sans-serif;
+  --font-body: var(--font-sans);
+
+  /* The whole scale lives here; components only use these steps. Nothing is set below 13px. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.5;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.55;
+  --text-xl: 1.3125rem;
+  --text-xl--line-height: 1.4;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.32;
+  --text-3xl: clamp(1.5625rem, 1.35rem + 0.9vw, 1.8125rem);
+  --text-3xl--line-height: 1.25;
+  --text-4xl: clamp(1.75rem, 1.45rem + 1.3vw, 2.25rem);
+  --text-4xl--line-height: 1.2;
+  --text-5xl: clamp(2rem, 1.55rem + 1.9vw, 2.75rem);
+  --text-5xl--line-height: 1.15;
+  --text-6xl: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
+  --text-6xl--line-height: 1.12;
+  --text-7xl: clamp(2.25rem, 1.45rem + 3.4vw, 3.75rem);
+  --text-7xl--line-height: 1.08;
+
+  /* Roles, expressed in the steps above. */
+  --text-display: var(--text-7xl);
+  --text-h1: var(--text-6xl);
+  --text-h2: var(--text-4xl);
+  --text-h3: var(--text-2xl);
+  --text-h4: var(--text-xl);
+  --text-body-lg: var(--text-lg);
+  --text-body: var(--text-base);
+  --text-body-sm: var(--text-sm);
+  --text-caption: var(--text-xs);
+  --text-label: var(--text-sm);
+
+  /* Weights are deliberately moderate; 700 is kept for rare emphasis. */
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 650;
+  --font-weight-extrabold: 700;
+
+  /* Reading rhythm. */
+  --leading-reading: 1.68;
 }
+
+@font-face { font-family: "Source Sans Fallback"; src: local("Arial"); size-adjust: 92.8%; }
+@font-face { font-family: "Literata Fallback"; src: local("Georgia"); size-adjust: 105.8%; }
 
 @layer base {
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--color-forest-950); color: var(--color-ivory); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-  h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.015em; text-wrap: balance; }
+  body { margin: 0; background: var(--color-forest-950); color: var(--color-ivory); font-family: var(--font-body); font-size: var(--text-body); line-height: var(--text-base--line-height); font-kerning: normal; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { font-family: var(--font-display); font-optical-sizing: auto; font-variant-numeric: lining-nums; text-wrap: balance; }
+  h1 { font-size: var(--text-h1); line-height: 1.12; font-weight: 500; letter-spacing: -0.012em; }
+  h2 { font-size: var(--text-h2); line-height: 1.2; font-weight: 500; letter-spacing: -0.008em; }
+  h3 { font-size: var(--text-h3); line-height: 1.3; font-weight: 600; letter-spacing: 0; }
+  h4 { font-size: var(--text-h4); line-height: 1.35; font-weight: 600; letter-spacing: 0; }
+  p, li, dd, figcaption { text-wrap: pretty; }
+  strong, b { font-weight: var(--font-weight-bold); }
+  small { font-size: var(--text-caption); }
+  input, select, textarea, button { font: inherit; letter-spacing: inherit; }
   :focus-visible { outline: 2px solid var(--color-gold-500); outline-offset: 3px; }
   ::selection { background: var(--color-terracotta-500); color: var(--color-ivory); }
 }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
-  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.28em]; }
-  .display { font-family: var(--font-display); @apply text-4xl leading-[1.05] sm:text-6xl; }
-  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent px-6 py-2.5 text-sm font-bold tracking-wide transition disabled:cursor-not-allowed disabled:opacity-40; }
+  /* A short line above a heading that carries real information (position, category, community). Sentence case. */
+  .eyebrow { font-size: var(--text-label); line-height: 1.4; font-weight: 600; letter-spacing: 0.01em; }
+  .display { font-family: var(--font-display); font-optical-sizing: auto; font-size: var(--text-h1); line-height: 1.12; font-weight: 500; letter-spacing: -0.012em; text-wrap: balance; }
+  .display-hero { font-size: var(--text-display); line-height: 1.08; }
+  .font-display { font-optical-sizing: auto; font-variant-numeric: lining-nums; }
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-transparent px-6 py-2.5 text-base leading-snug font-semibold transition disabled:cursor-not-allowed disabled:opacity-40; }
   .btn-gold { @apply bg-gold-500 text-forest-950 hover:bg-gold-300; }
   .btn-terra { @apply bg-terracotta-500 text-ivory hover:bg-terracotta-700; }
   .btn-line { @apply border-current/40 hover:border-current hover:bg-current/10; }
@@ -63,7 +129,7 @@
 
 /* Atlas overlays */
 .hud { background: rgb(246 240 225 / 0.96); color: var(--color-forest-950); border: 1px solid rgb(30 26 20 / 0.14); box-shadow: 0 8px 24px rgb(0 0 0 / 0.28); }
-.map-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; cursor: pointer; border-radius: 0.5rem; background: rgb(246 240 225 / 0.97); color: var(--color-forest-950); font-weight: 800; box-shadow: 0 6px 16px rgb(0 0 0 / 0.28); transition: background-color .15s; }
+.map-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; cursor: pointer; border-radius: 0.5rem; background: rgb(246 240 225 / 0.97); color: var(--color-forest-950); font-weight: 600; box-shadow: 0 6px 16px rgb(0 0 0 / 0.28); transition: background-color .15s; }
 .map-btn:hover { background: var(--color-cream); }
 .map-btn[aria-pressed="true"] { background: var(--color-gold-300); }
 .paper .map-btn { background: #fff; }
