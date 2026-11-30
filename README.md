@@ -31,6 +31,19 @@ A link's basis is `daerah` (a source names the area), `komunitas` (through a com
 research target. `python scripts/header-images.py` rebuilds missing header backdrops in `public/headers`
 (Sentinel-2 cloudless 2016 by EOX, CC BY 4.0, contains modified Copernicus Sentinel data; highlights damped).
 
+## Arena 3D (learning mode)
+
+| File | What it holds |
+| --- | --- |
+| `src/data/arena.ts` | Five rooms: exhibits, clues, hints, matching tags, mini questions, statements. Restates researched material only |
+| `src/three/arena/ArenaScene.tsx` | The shared 3D room: plinths, camera, reactions, confetti, lanterns |
+| `src/components/learn/arena` | `Arena` (3D or 2D board) and the games: explore, hunt, match, guess, room quiz |
+| `src/lib/arenaProgress.ts` | Progress keys, mastery, and room badges, stored in the site's one progress record |
+
+Games only pick exhibits, so they play the same on the 2D board that appears when WebGL is missing, fails, is lost,
+or when the visitor turns 3D off. A new exhibit needs one entry in `arena.ts`; its model is an artefact, an
+instrument, a landmark miniature, or a dish photo. Instrument sounds are synthesized.
+
 ## Pictures
 
 | File | What to edit there |
