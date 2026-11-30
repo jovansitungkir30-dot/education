@@ -56,7 +56,7 @@ Cara kerjanya:
 - Jika dua perangkat dipakai **bersamaan**, simpanan yang paling akhir bisa menimpa yang lain.
 - Poin dihitung di browser, jadi **jangan dipakai sebagai nilai resmi**.
 
-Tanpa `.env.local`, halaman Masuk menampilkan login contoh.
+Tanpa `.env.local`, halaman Masuk langsung menampilkan akun demo.
 
 ## Fitur Jelajah
 
@@ -216,8 +216,8 @@ lencana untuk menjelajahi daerah, diorama, dan meluluskan modul.
 
 ### Login dan admin contoh (demo)
 
-Admin tetap **contoh**, dibuka lewat tautan **Admin demo**. Akunnya tampil di halaman dan sudah terisi. Login contoh
-untuk Pengunjung hanya muncul jika Supabase belum diatur.
+**Akun demo** (Pengunjung dan Admin) dibuka lewat tombol **Pakai akun demo** di halaman Masuk. Akunnya tampil di
+halaman dan sudah terisi. Akun demo hanya berjalan di browser dan tidak memakai database. Admin tetap contoh.
 
 Dashboard admin menunjukkan bagaimana pengelolaan materi bisa terlihat. Isinya ringkasan materi, tabel 33 daerah dengan pencarian, daftar entri yang belum punya foto,
 dan contoh formulir ubah.

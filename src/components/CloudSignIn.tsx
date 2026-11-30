@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { explain, signIn, signUp } from '../lib/supabase';
 import { href } from '../lib/router';
 
-export default function CloudSignIn({ notice }: { notice?: string | null }) {
+export default function CloudSignIn({ notice, onDemo }: { notice?: string | null; onDemo: () => void }) {
   const [mode, setMode] = useState<'masuk' | 'daftar'>('masuk');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -50,10 +50,8 @@ export default function CloudSignIn({ notice }: { notice?: string | null }) {
       </label>
       <p role="alert" className="m-0 text-sm font-semibold text-terracotta-700 empty:hidden">{error}</p>
       <button type="submit" className="btn btn-terra" disabled={busy}>{busy ? 'Memproses…' : mode === 'masuk' ? 'Masuk' : 'Daftar'}</button>
-      <div className="flex justify-between gap-3 text-sm">
-        <a className="underline" href={href('/')}>Lanjut tanpa login</a>
-        <a className="underline" href={href('/admin')}>Admin demo</a>
-      </div>
+      <button type="button" className="btn btn-line" onClick={onDemo}>Pakai akun demo</button>
+      <a className="text-sm underline" href={href('/')}>Lanjut tanpa login</a>
     </form>
   );
 }
