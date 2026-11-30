@@ -2,7 +2,7 @@ import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { CitationContext } from './credits/citations';
 import { motion } from 'framer-motion';
 import { KNOWLEDGE, type Fact, type Knowledge } from '../data/types';
-import { SOURCES, CHECK_LABEL, checkOf, type SourceId } from '../data/sources';
+import { SOURCES, type SourceId } from '../data/sources';
 import { photo, type PhotoId } from '../data/photos';
 
 const TONE: Record<Knowledge, string> = {
@@ -34,7 +34,7 @@ export function SourceLinks({ ids }: { ids: SourceId[] }) {
       </span>
     );
   }
-  if (!ids.length) return <p className="mt-1 text-xs italic opacity-70">Belum ada sumber. Menunggu tinjauan ahli.</p>;
+  if (!ids.length) return <p className="mt-1 text-xs italic opacity-70">Sumber belum dilampirkan.</p>;
   return (
     <p className="mt-1 text-xs opacity-75">
       Sumber:{' '}
@@ -44,7 +44,6 @@ export function SourceLinks({ ids }: { ids: SourceId[] }) {
           <a className="underline underline-offset-2 hover:opacity-100" href={SOURCES[id].url} target="_blank" rel="noreferrer">
             {SOURCES[id].publisher}
           </a>
-          {checkOf(id) !== 'read' && <span> ({CHECK_LABEL[checkOf(id)]})</span>}
         </span>
       ))}
     </p>
@@ -55,7 +54,7 @@ export function SourceLinks({ ids }: { ids: SourceId[] }) {
 export function ReviewNote({ className = '' }: { className?: string }) {
   return (
     <p className={`rounded-lg border border-dashed border-current/35 px-3 py-2 text-xs leading-relaxed opacity-80 ${className}`}>
-      Belum ditinjau ahli. Cek sumber untuk rincian.
+      Belum melalui tinjauan ahli.
     </p>
   );
 }
@@ -74,9 +73,8 @@ export function Credit({ id, className = '' }: { id: PhotoId; className?: string
   const p = photo(id);
   return (
     <span className={`text-[11px] leading-snug opacity-80 ${className}`}>
-      Foto: <a className="underline" href={p.page} target="_blank" rel="noreferrer">{p.author}</a>,{' '}
+      Foto: <a className="underline" href={p.page} target="_blank" rel="noreferrer">{p.author}</a> ·{' '}
       {p.licenseUrl ? <a className="underline" href={p.licenseUrl} target="_blank" rel="noreferrer">{p.license}</a> : p.license}
-      , via Wikimedia Commons
     </span>
   );
 }

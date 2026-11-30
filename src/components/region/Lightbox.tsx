@@ -7,8 +7,8 @@ export function Attribution({ item }: { item: MediaItem }) {
   if (!item.page) return <span className="text-xs leading-snug opacity-75">Gambar buatan RuangNusantara</span>;
   return (
     <span className="text-xs leading-snug opacity-75">
-      Foto: <a className="underline" href={item.page} target="_blank" rel="noreferrer">{item.author}</a>,{' '}
-      {item.licenseUrl ? <a className="underline" href={item.licenseUrl} target="_blank" rel="noreferrer">{item.license}</a> : item.license}, via {item.source ?? 'Wikimedia Commons'} (ukuran diubah)
+      Foto: <a className="underline" href={item.page} target="_blank" rel="noreferrer">{item.author}</a> ·{' '}
+      {item.licenseUrl ? <a className="underline" href={item.licenseUrl} target="_blank" rel="noreferrer">{item.license}</a> : item.license}
     </span>
   );
 }
